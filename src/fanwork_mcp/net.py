@@ -32,9 +32,23 @@ MIN_INTERVAL = {
 }
 # On HTTP 429, wait for Retry-After (when it is at most this many seconds) and retry once.
 MAX_RETRY_AFTER = 30.0
+# The MediaWiki Action API (api.php: Wikidata, Fandom, wiki.gg) reports errors inside an HTTP 200 body,
+# {"error": {"code": ..., "info": ...}}. Such a body is never cached; these codes are retried once after
+# the host interval (Wikidata answered 'cirrussearch-too-busy-error' during the 2026-12-17 eval).
+RETRY_API_ERRORS = frozenset({"cirrussearch-too-busy-error", "maxlag", "ratelimited"})
 DEFAULT_INTERVAL = 0.5
 
 DAY = 86400
+
+
+class APIError(httpx.HTTPError):
+    """An error reported inside a successful HTTP response. Never cached."""
+
+
+def _api_error(url: str, body: Any) -> dict[str, Any] | None:
+    if urlsplit(url).path.endswith("/api.php") and isinstance(body, dict) and isinstance(body.get("error"), dict):
+        return body["error"]
+    return None
 
 
 def cache_dir() -> Path:
@@ -83,7 +97,8 @@ class Fetcher:
         headers: dict[str, str] | None = None,
         as_json: bool = True,
     ) -> Any:
-        """GET with cache. Returns parsed JSON (as_json) or text. Raises httpx.HTTPStatusError on 4xx/5xx."""
+        """GET with cache. Returns parsed JSON (as_json) or text. Raises httpx.HTTPStatusError on 4xx/5xx
+        and APIError (an httpx.HTTPError) when an api.php body reports an error; errors are never cached."""
         path = self._key(url, params)
         if ttl > 0 and path.exists():
             try:
@@ -93,19 +108,25 @@ class Fetcher:
             except (ValueError, KeyError):
                 pass
         host = urlsplit(url).hostname or ""
-        await self._wait_turn(host)
-        resp = await self._client_get().get(url, params=params, headers=headers)
-        if resp.status_code == 429:
-            try:
-                delay = float(resp.headers.get("retry-after", ""))
-            except ValueError:
-                delay = MAX_RETRY_AFTER + 1
-            if delay <= MAX_RETRY_AFTER:
-                await asyncio.sleep(delay)
-                await self._wait_turn(host)
-                resp = await self._client_get().get(url, params=params, headers=headers)
-        resp.raise_for_status()
-        body = resp.json() if as_json else resp.text
+        for attempt in (1, 2):
+            await self._wait_turn(host)
+            resp = await self._client_get().get(url, params=params, headers=headers)
+            if resp.status_code == 429:
+                try:
+                    delay = float(resp.headers.get("retry-after", ""))
+                except ValueError:
+                    delay = MAX_RETRY_AFTER + 1
+                if delay <= MAX_RETRY_AFTER:
+                    await asyncio.sleep(delay)
+                    await self._wait_turn(host)
+                    resp = await self._client_get().get(url, params=params, headers=headers)
+            resp.raise_for_status()
+            body = resp.json() if as_json else resp.text
+            err = _api_error(url, body) if as_json else None
+            if err is None:
+                break
+            if attempt == 2 or err.get("code") not in RETRY_API_ERRORS:
+                raise APIError(f"{host}: {err.get('code')}: {err.get('info', '')}"[:240])
         if ttl > 0:
             path.write_text(json.dumps({"t": time.time(), "url": str(resp.url), "body": body}, ensure_ascii=False), encoding="utf-8")
         return body

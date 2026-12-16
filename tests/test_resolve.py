@@ -8,6 +8,7 @@ import json
 from fnmatch import fnmatch
 
 import anyio
+import httpx
 import pytest
 
 from fanwork_mcp import kb, net, search, server
@@ -208,3 +209,19 @@ def test_sub_works_of_one_series_are_not_rival_franchises():
     assert sc["result"] == "not_covered" and sc["copyright"] == "fate/stay_night"
     assert sc["evidence"]["best_other_franchise"] is None
 
+
+def test_wikidata_busy_error_is_not_cached_as_no_match(monkeypatch, tmp_path):
+    # Bug found in the held-out eval (2026-12-17): Wikidata answered a search with HTTP 200 and
+    # {"error": {"code": "cirrussearch-too-busy-error"}}; the fetcher cached it for 7 days and the name
+    # looked unknown. Such errors are now retried once, then raised, and never cached.
+    monkeypatch.setenv("FANWORK_CACHE_DIR", str(tmp_path))
+    monkeypatch.setitem(net.MIN_INTERVAL, "www.wikidata.org", 0)
+    busy = {"error": {"code": "cirrussearch-too-busy-error", "info": "Search is currently too busy."}}
+    replies = [busy, busy, {"search": [{"id": "Q1"}]}]
+    fetch = net.Fetcher()
+    fetch._client = httpx.AsyncClient(transport=httpx.MockTransport(lambda request: httpx.Response(200, json=replies.pop(0))))
+    params = {"action": "wbsearchentities", "search": "마키마", "format": "json"}
+    with pytest.raises(net.APIError, match="too-busy"):
+        run(fetch.get, wikidata.API, params)
+    assert not list((tmp_path / "http").glob("*.json")) and len(replies) == 1  # tried twice, cached nothing
+    assert run(fetch.get, wikidata.API, params) == {"search": [{"id": "Q1"}]}
