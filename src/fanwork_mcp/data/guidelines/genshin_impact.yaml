@@ -6,14 +6,15 @@ id: genshin_impact
 names: {en: "Genshin Impact", ja: "原神", ko: "원신"}
 aliases: ["genshin", "原神", "원신", "げんしん", "genshin impact"]
 kind: game
-retrieved: "2026-12-16"
+retrieved: "2026-12-17"
 status: verified
 rights_holders:
   - "HoYoverse (posts by the Genshin Impact Project Team; legal notice text reads \"© All rights reserved by miHoYo\")"
 summary: >-
-  Global (excluding mainland China): fan works non-commercial with a legal notice; videos may earn money
-  only via platform partner programs; voice/music materials non-commercial only; online merch up to 500
-  units (individuals) or 200 (groups) per item without declaration.
+  Outside mainland China (recorded for KR, GLOBAL and, for the legal FAQ, JP): fan works non-commercial
+  with a legal notice; videos may earn money only via platform partner programs; voice/music materials
+  non-commercial only; light hobby merch sold online needs no declaration up to 500 units (individuals) or
+  200 (groups) per item, while figures always need authorisation. Japan also follows COGNOSPHERE's guideline.
 search:
   danbooru_copyright: [genshin_impact]
   wiki_api: "https://genshin-impact.fandom.com/api.php"
@@ -23,7 +24,7 @@ search:
 
 documents:
   - id: genshin_legal_faq_zh_tw
-    regions: [GLOBAL]
+    regions: [KR, GLOBAL, JP]
     title: "常見法律問題 (Genshin Impact legal FAQ, zh-tw)"
     publisher: "Genshin Impact Official (HoYoLAB)"
     scope: title
@@ -31,7 +32,11 @@ documents:
     applicability_note: >-
       Read in Traditional Chinese; the same FAQ exists in French (https://www.hoyolab.com/article/142895) and
       Indonesian (https://www.hoyolab.com/article/143067). An English version was not located on 2026-12-16.
-      Scope stated in the post: the Genshin Impact project excluding the Chinese mainland.
+      Scope stated in the post (see scope_quotes): the Genshin Impact project excluding the Chinese mainland.
+      No other region is excluded, so it is applied to KR, GLOBAL and JP; in JP it applies together with
+      COGNOSPHERE's Japanese guideline and the stricter verdict wins.
+    scope_quotes:
+      - {lang: zh-tw, text: "本公告中的米哈遊專案、米哈遊產品、米哈遊素材、米哈遊遊戲等均限定於米哈遊《原神》專案（排除中國大陸地區）"}
     sources:
       - url: "https://www.hoyolab.com/article/143098"
         lang: zh-tw
@@ -88,18 +93,27 @@ documents:
       ai_generated_content:
         verdict: unspecified
         summary: "AI generation is not mentioned."
-      ai_training_voice_clone:
+      ai_voice_clone:
         verdict: unspecified
-        summary: "AI training and voice cloning are not mentioned; the non-commercial limit and voice-actor confirmation for character voices are related context."
+        summary: "Voice cloning is not mentioned; the non-commercial limit and voice-actor confirmation for character voices are related context."
         related:
           - {lang: zh-tw, text: "且您的使用如涉及配音人員的授權，提請自行與該遊戲角色配音人員確認。", why: "rule on character voice use; it does not mention AI"}
+      ai_training:
+        verdict: unspecified
+        summary: "AI training is not mentioned."
 
   - id: genshin_merch_authorization
-    regions: [GLOBAL]
+    regions: [KR, GLOBAL]
     title: "Important Information on Merchandising Authorization"
     publisher: "Genshin Impact Official (HoYoLAB)"
     scope: title
     page_updated: "posted 2021-11-09 (replaces the May 2021 Overseas Fan-Made Merchandising Guide, https://www.hoyolab.com/article/381519)"
+    applicability_note: >-
+      The post's only regional wording is "Overseas" (outside mainland China); it names no excluded country.
+      Applied to KR and GLOBAL. Whether it also covers Japan is not stated, so JP is left to COGNOSPHERE's
+      Japanese guideline (reported as an open question).
+    scope_quotes:
+      - {lang: en, text: "Main Categories of Genshin Impact Overseas Merchandising Authorization"}
     sources:
       - url: "https://www.hoyolab.com/article/1372702"
         lang: en
@@ -115,7 +129,11 @@ documents:
         verdict: conditional
         summary: "Light hobby merchandise sold online needs no declaration up to 500 units per item for an individual content creator, or 200 for a group; above that, apply for authorization (genshin_brand@hoyoverse.com). Figures intended for sale always need authorization. Fan novels need no declaration, for profit or not."
         conditions: ["individual: up to 500 units per item", "group: up to 200 units per item", "figures/Nendoroid-style items: authorization before sale", "no official source material"]
-        thresholds: {individual: 500, group: 200, inclusive: true}
+        thresholds:
+          individual: 500
+          group: 200
+          inclusive: true
+          within_note: "This covers light hobby goods offered for sale online only. Figures (figures, Nendoroid-style plastic figures, capsule toys, resin dolls) still need authorisation before sale, and official source material may not be used or retouched."
         quotes:
           - {lang: en, text: "3) Light hobby merchandise products created and offered for sale online by individuals are not subject to any declaration when the quantity of products does not exceed 500 units (inclusive of 500 units); if this number exceeds 500 units, an application for prior authorization through official channels is required."}
           - {lang: en, text: "2) Light hobby merchandise products created and offered for sale online by a fan group are not subject to any declaration when the quantity of products does not exceed 200 units (inclusive of 200 units); if this number exceeds 200 units, an application for prior authorization through official channels is required."}

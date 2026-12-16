@@ -2,73 +2,139 @@
  "https://bluearchive.jp/fankit/guidelines": {
   "sha256": "cd10a277c12fdeca3e6e998bb5d10932ae28b3a603920e973598270c376a473c",
   "chars": 1432,
-  "fetched": "2026-12-16",
+  "fetched": "2026-12-17",
   "method": "browser"
+ },
+ "https://form.cygames.co.jp/streaming_guidelines/": {
+  "sha256": "c78026b16b9f3a8946c7aac6b4e5e76747b65924ff7c1d1dd1fdd694861df083",
+  "chars": 1838,
+  "fetched": "2026-12-17",
+  "method": "static"
  },
  "https://hololivepro.com/en/terms/": {
   "sha256": "0f7df08419b27a93328f092fbbe3c32fa2c1d0e89e639316de7523858512fc6c",
   "chars": 27163,
-  "fetched": "2026-12-16",
+  "fetched": "2026-12-17",
   "method": "static"
  },
  "https://hololivepro.com/terms/": {
   "sha256": "3a415b660bbebde1dd34ec92044296243cf1534be9d78c621bcf7acd3950b211",
   "chars": 11197,
-  "fetched": "2026-12-16",
+  "fetched": "2026-12-17",
+  "method": "static"
+ },
+ "https://hsr.hoyoverse.com/en-us/news/125457": {
+  "sha256": "c8e1d88c700c3b550e178ea6878e8ac0d2b0462ba941987656c7a580e51995fc",
+  "chars": 25091,
+  "fetched": "2026-12-17",
+  "method": "browser"
+ },
+ "https://m.cafe.daum.net/umamusume-kor/Z4os/6": {
+  "sha256": "96b7fbbf76faf2d200ce15ed4c4f36f775533aeeeb6f8461843c28d422c1a7fa",
+  "chars": 1068,
+  "fetched": "2026-12-17",
   "method": "static"
  },
  "https://m.nexon.com/terms/716": {
   "sha256": "f56a9635a4a5950b8daaa134f67e68fdf7f2262930347a2c17d3260febc86c57",
   "chars": 4745,
-  "fetched": "2026-12-16",
+  "fetched": "2026-12-17",
+  "method": "static"
+ },
+ "https://member.nexon.com/policy/policywrapper.aspx?policytype=37&date=20240913&policypage=true": {
+  "sha256": "8026c46f812dab4ef0a9d32805ab9acf64b0c6a90991eb8e165ce9e61e645ae8",
+  "chars": 2540,
+  "fetched": "2026-12-17",
+  "method": "static"
+ },
+ "https://store.steampowered.com/news/app/1973530/view/1811772772271621": {
+  "sha256": "0fd837f033ad53f381deb674d7eb06b8442db32b4db161fe1bd3b6c4928f077a",
+  "chars": 1137,
+  "fetched": "2026-12-17",
+  "method": "steam_news"
+ },
+ "https://touhou-project.news/guideline/": {
+  "sha256": "9e469114f603ee07f498bf15f098d070f5e7d6dd82e7eb9be70b1cf01f8a4af4",
+  "chars": 1561,
+  "fetched": "2026-12-17",
+  "method": "browser"
+ },
+ "https://touhou-project.news/guideline_videoposting/": {
+  "sha256": "8838632430763e8985afd5bb5b780ddbc9957ecb49b502bb6024c135a7531f35",
+  "chars": 987,
+  "fetched": "2026-12-17",
+  "method": "browser"
+ },
+ "https://touhou-project.news/guidelines_en/": {
+  "sha256": "5552568f04eef63c399499177547de4ad0561dc0c6faacdd0f8076af05aae31e",
+  "chars": 3218,
+  "fetched": "2026-12-17",
+  "method": "browser"
+ },
+ "https://umamusume.com/fan-createdguide/": {
+  "sha256": "b37834b37dcd545864967f558259455f486f04bb73c01a48a523ee2b71091918",
+  "chars": 2146,
+  "fetched": "2026-12-17",
   "method": "static"
  },
  "https://umamusume.jp/derivativework_guidelines/": {
   "sha256": "381b22d564cef0ae7bd9c20d69e6af72024cdaac0da7844e1f5bfa9cc9509c23",
   "chars": 772,
-  "fetched": "2026-12-16",
+  "fetched": "2026-12-17",
   "method": "static"
+ },
+ "https://umamusume.jp/news/detail?id=107": {
+  "sha256": "52e710a88957b8b28a0fc48694288977ef0d07fd5c48513c259553f9bd58e466",
+  "chars": 2159,
+  "fetched": "2026-12-17",
+  "method": "browser"
  },
  "https://www.anycolor.co.jp/guidelines/": {
   "sha256": "5af97a8cd3d6b4bd9fd7070f6a0a082c33318a81df1eba9ff20fb813666ff26e",
   "chars": 5686,
-  "fetched": "2026-12-16",
+  "fetched": "2026-12-17",
+  "method": "static"
+ },
+ "https://www.anycolor.co.jp/guidelines/en/": {
+  "sha256": "ba5754e40816e3027249f3f9fa5125e9e751cc78a7f369f5f01bd0af94715d09",
+  "chars": 15380,
+  "fetched": "2026-12-17",
+  "method": "static"
+ },
+ "https://www.anycolor.co.jp/guidelines/kr/": {
+  "sha256": "e3daa7289b4bc2bd950a9abada213784d3a340cf4cc5851ff6419f8a7f84ffc6",
+  "chars": 6373,
+  "fetched": "2026-12-17",
   "method": "static"
  },
  "https://www.hoyolab.com/article/1075362": {
   "sha256": "2a62ef77bbb0f45b7e61fc335ae6e2189dd1ec0b436db01bcf6d9e16005acbf7",
   "chars": 1775,
-  "fetched": "2026-12-16",
+  "fetched": "2026-12-17",
   "method": "hoyolab"
  },
  "https://www.hoyolab.com/article/1372702": {
   "sha256": "9a81c2b8c63c4bc7828f86ad37ba54825ec08b7cecfdced4046e82c208e07ac1",
   "chars": 14793,
-  "fetched": "2026-12-16",
+  "fetched": "2026-12-17",
   "method": "hoyolab"
  },
  "https://www.hoyolab.com/article/143098": {
   "sha256": "34ecb102e95a81dc636ff9201254739d517226684fe3f8525128b3bd8e29cf57",
   "chars": 3120,
-  "fetched": "2026-12-16",
-  "method": "hoyolab"
- },
- "https://www.hoyolab.com/article/17883171": {
-  "sha256": "e2ac59f291ec333cebc882670e2d9968a52e6ead2be20b0043e1f1253fe9f352",
-  "chars": 23905,
-  "fetched": "2026-12-16",
+  "fetched": "2026-12-17",
   "method": "hoyolab"
  },
  "https://www.hoyolab.com/article/30075725": {
   "sha256": "ce67e88a31a848e1cd941d5f81947b715af568cec27a176c29d23394ccf2c67d",
   "chars": 23888,
-  "fetched": "2026-12-16",
+  "fetched": "2026-12-17",
   "method": "hoyolab"
  },
  "https://x.com/ProjMoonStudio/status/1629085462236397573": {
   "sha256": "a65bf78617354059e1b1a57aad3166d88607ce1a1c8cbeaa5b37a3bc8b77d0ce",
   "chars": 282,
-  "fetched": "2026-12-16",
+  "fetched": "2026-12-17",
   "method": "x_syndication"
  }
 }

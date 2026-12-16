@@ -5,14 +5,15 @@ id: zenless_zone_zero
 names: {en: "Zenless Zone Zero", ja: "ゼンレスゾーンゼロ", ko: "젠레스 존 제로"}
 aliases: ["zzz", "ゼンゼロ", "젠존제", "绝区零", "zenless"]
 kind: game
-retrieved: "2026-12-16"
+retrieved: "2026-12-17"
 status: verified
 rights_holders:
   - "HoYoverse (the guide is issued by the Zenless Zone Zero Project Team; legal notice text reads \"© All rights reserved by miHoYo\")"
 summary: >-
   Global guide: non-commercial fan works with a legal notice; videos may earn money only through
   platform partner programs; voice/music materials stay non-commercial; merch under 300 pieces per
-  single category needs no authorisation. Japan and mainland China are excluded from this guide.
+  single category needs no authorisation (garage kits from official graphics still do). Japan and
+  mainland China are excluded from this guide, which is therefore recorded for KR and GLOBAL.
 search:
   danbooru_copyright: [zenless_zone_zero]
   wiki_api: "https://zenless-zone-zero.fandom.com/api.php"
@@ -22,12 +23,14 @@ search:
 
 documents:
   - id: zzz_fan_creations_guide_v1
-    regions: [GLOBAL]
+    regions: [KR, GLOBAL]
     title: "Zenless Zone Zero Fan Creations Guide v1.0"
     publisher: "Zenless Zone Zero Project Team (HoYoverse)"
     scope: title
     page_updated: "Issued on: 06/20/2024"
-    applicability_note: "The guide states it does not apply to the Simplified Chinese version in the Chinese mainland or the Japanese version published in Japan."
+    applicability_note: "The guide states it does not apply to the Simplified Chinese version in the Chinese mainland or the Japanese version published in Japan (see scope_quotes). Korea is not excluded, so it is applied to KR and GLOBAL; JP follows COGNOSPHERE's Japanese guideline."
+    scope_quotes:
+      - {lang: en, text: "the provisions of this announcement are not applicable to the Simplified Chinese version of Zenless Zone Zero (i.e. \"绝区零\") published in the Chinese mainland or the Japanese version of Zenless Zone Zero published in Japan."}
     sources:
       - url: "https://www.hoyolab.com/article/30075725"
         lang: en
@@ -90,11 +93,16 @@ documents:
       merch_sales:
         verdict: conditional
         summary: "Individuals and teams may sell original fan merchandise without authorization while each single-category product stays under 300 pieces; 300 or more requires authorization before production. Fan fiction publications need no authorization whether for profit or not."
-        conditions: ["fewer than 300 pieces per single product category", "original fan art, not official material", "not in the name of a company/studio"]
-        thresholds: {any: 300, inclusive: false}
+        conditions: ["fewer than 300 pieces per single product category", "original fan art, not official material", "not in the name of a company/studio", "garage kits/figures based on official graphics: free display, gifts and exchanges only unless authorised"]
+        thresholds:
+          any: 300
+          inclusive: false
+          within_note: "Garage kits and figures made from official graphics may still not be sold without authorisation, official materials may not be extracted or copied and sold, and sales in the name of a company or studio are not covered."
         quotes:
           - {lang: en, text: "with the number of single-category products sold being less than [300] (exclusive) pieces."}
           - {lang: en, text: "with the sale quantity of single-category products greater than or equal to [300] pieces."}
+          - {lang: en, text: "A. Yes. However, such garage kit models are limited to the purposes of free display, gift presenting, and exchanges between fellow enthusiasts only, and no fees shall be charged for any reason."}
+          - {lang: en, text: "Any commercialization involving sales shall be authorized and declared in accordance with the provisions of this announcement."}
       commissions:
         verdict: unspecified
         summary: "Paid commissions are not addressed."
@@ -109,10 +117,13 @@ documents:
       ai_generated_content:
         verdict: unspecified
         summary: "AI generation is not mentioned in the guide text read on 2026-12-16."
-      ai_training_voice_clone:
+      ai_voice_clone:
         verdict: unspecified
-        summary: "AI training and voice cloning are not mentioned. The voice-actor authorization and non-commercial limits on character dubbing are shown as related context."
+        summary: "Voice cloning is not mentioned. The voice-actor authorization and non-commercial limits on character dubbing are shown as related context."
         related:
           - {lang: en, text: "you are requested to confirm with the dubbing personnel and obtain adequate, legal, and valid authorization for your use of personal contents and related rights such as the voice of the dubbing personnel.", why: "rule on using character dubbing; it does not mention AI"}
+      ai_training:
+        verdict: unspecified
+        summary: "AI training is not mentioned."
 
   - include: cognosphere_jp

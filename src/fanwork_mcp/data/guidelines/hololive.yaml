@@ -4,7 +4,7 @@ id: hololive
 names: {en: "hololive production", ja: "ホロライブプロダクション", ko: "홀로라이브 프로덕션"}
 aliases: ["hololive", "ホロライブ", "홀로라이브", "holostars", "ホロスターズ", "hololive en", "hololive id", "holoen", "cover corp", "カバー"]
 kind: vtuber_agency
-retrieved: "2026-12-16"
+retrieved: "2026-12-17"
 status: verified
 rights_holders:
   - "COVER Corp. (カバー株式会社)"
@@ -66,13 +66,18 @@ documents:
           - {lang: en, text: "Please limit your creation of Derivative Works to fan or hobby activities."}
       clips:
         verdict: conditional
-        summary: "Clips of streams are allowed and may be monetised: credit the source URL and title first in the description, wait until the VOD is public, never register clips in Content ID. Members-only and paid content are excluded."
-        conditions: ["source URL and title at the start of the description", "upload only after the stream ends and the VOD is public", "no Content ID registration", "no members-only, concert or other paid content"]
+        summary: "Clips of streams are allowed and may be monetised: credit the source URL and title first in the description, wait until the VOD is public, never register clips in Content ID. Members-only and paid content are excluded. Third-party content inside the clip (a game, music or other IP shown on stream) follows its own rights holder's terms, and monetisation presupposes that those terms are not breached. COVER asks clip makers to register their clip channel (the JP text is a request; the EN text says creators 'may register'); registered channels get a deletion request before a takedown."
+        conditions: ["source URL and title at the start of the description", "upload only after the stream ends and the VOD is public", "no Content ID registration", "no members-only, concert or other paid content", "register the clip channel with COVER through the official form (requested in the JP text; optional wording in the EN text)", "third-party content in the clip: follow that rights holder's terms; monetised clips must not conflict with them"]
         quotes:
           - {lang: en, text: "A URL link to the original source stream or video"}
           - {lang: en, text: "Please refrain from uploading clips before the source stream ends and the VOD is made public."}
           - {lang: en, text: "The Clip and Overall Guidelines do not apply to clips featuring paid content, i.e., members-only videos, concert footage, etc."}
           - {lang: en, text: "* We forbid the registration of any created or submitted clips with Content ID, or any other automated identification system, as your own work."}
+          - {lang: ja, text: "切り抜き動画を制作される皆様は、当社に対し、下記のフォームからご自身の切り抜き動画チャンネルを登録するようお願いいたします。"}
+          - {lang: en, text: "All individuals and/or groups involved in the creation of clips featuring our talent and/or content may register their clip channels with our company using the form linked below."}
+          - {lang: en, text: "For instance, we will contact you to request a voluntary deletion before initiating any takedown processes, making it possible to avoid any penalties from the platform."}
+          - {lang: en, text: "Should the clip contain any third-party IPs, copyrights, or such, please ensure that you follow the rights holder's guidelines and/or terms of use."}
+          - {lang: ja, text: "投稿プラットフォームの利用規約、元動画に含まれる第三者コンテンツ権利者の利用規約等その他関係する規約に抵触しないことを前提に"}
       official_art:
         verdict: conditional
         summary: "Using COVER content as-is, or with modifications lacking creative input, is not a derivative work and falls outside the guideline's permission."
@@ -119,9 +124,14 @@ documents:
       ai_generated_content:
         verdict: unspecified
         summary: "AI-generated visuals are not mentioned in the guideline text read on 2026-12-16."
-      ai_training_voice_clone:
+      ai_voice_clone:
         verdict: prohibited
         summary: "Extracting talents' voices from COVER songs for speech generation is refused. Voice cloning from other sources (streams, clips) is not separately addressed."
         quotes:
           - {lang: en, text: "Furthermore, we do not allow extraction of our talents’ voices from our songs to be used in speech generation, and do not consider this to be derivative work."}
           - {lang: ja, text: "なお、当社楽曲から所属タレントの音声を抽出しセリフ生成をしたものは二次的楽曲著作物に該当しないものとし、お断りしております。"}
+      ai_training:
+        verdict: unspecified
+        summary: "AI training on COVER material is not addressed as such. The only AI-related clause refuses extracting talents' voices from songs for speech generation (see ai_voice_clone); it is shown as related context, not as a training ban."
+        related:
+          - {lang: en, text: "Furthermore, we do not allow extraction of our talents’ voices from our songs to be used in speech generation, and do not consider this to be derivative work.", why: "about speech generation from song vocals, not about training in general"}

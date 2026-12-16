@@ -10,7 +10,8 @@ applicability_note: >-
   Posted on HoYoLAB by the Japanese Honkai Impact 3rd account. Its text says it covers the games and
   content distributed by 株式会社COGNOSPHERE and applies to activity in Japan. The Global guides for
   Honkai: Star Rail and Zenless Zone Zero exclude the Japanese versions; whether each title also has its
-  own Japanese guideline was not confirmed on 2026-12-16.
+  own Japanese guideline was not confirmed on 2026-12-16. For Genshin Impact the zh-tw legal FAQ, whose
+  scope excludes only the Chinese mainland, also applies in Japan.
 sources:
   - url: "https://www.hoyolab.com/article/1075362"
     lang: ja
@@ -86,8 +87,13 @@ rules:
   ai_generated_content:
     verdict: unspecified
     summary: "AI generation is not mentioned in the guideline text read on 2026-12-16."
-  ai_training_voice_clone:
+  ai_voice_clone:
     verdict: unspecified
-    summary: "AI training and voice cloning are not mentioned. Direct secondary use of official audio is prohibited in general (shown as related context)."
+    summary: "Voice cloning is not mentioned. Direct secondary use of official audio is prohibited in general (shown as related context)."
     related:
       - {lang: ja, text: "公式作品 (イラスト、動画、音声、楽曲、ロゴ、マーク、漫画、等)を直接二次利用すること(著作権侵害)あるいはスキャン・トレース等を行い使用すること", why: "general rule on official audio; not an AI rule"}
+  ai_training:
+    verdict: unspecified
+    summary: "AI training is not mentioned. Direct secondary use of official works is prohibited in general (shown as related context)."
+    related:
+      - {lang: ja, text: "公式作品 (イラスト、動画、音声、楽曲、ロゴ、マーク、漫画、等)を直接二次利用すること(著作権侵害)あるいはスキャン・トレース等を行い使用すること", why: "general rule on official works; not an AI rule"}
