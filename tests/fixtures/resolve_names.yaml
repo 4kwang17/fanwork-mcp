@@ -1,0 +1,98 @@
+# Pre-registered fixture for character-name resolution in check_use_case.
+#
+# Committed before any resolver code change (see `git log -- tests/fixtures/resolve_names.yaml`).
+# Do not edit labels after looking at resolver output; add new names in a new, dated block instead.
+#
+# Labelling criterion (applied by a human, by intent, not by running the resolver):
+#   "what a fan typing this name most plausibly means; label needs_choice when two franchises are both plausible"
+#
+# Label forms
+#   copyright: [tags]        one franchise, given as Danbooru copyright tag(s) of the character's own work.
+#   choice: [[tags], [tags]] two or more franchises are both plausible -> the right answer is needs_choice.
+#
+# Expected outcome (computed by scripts/eval_resolve.py against whatever knowledge base is present,
+# so the expected IP follows the KB when new IPs are added):
+#   1. If kb.find_ip(q) matches, the KB itself lists q as an IP name/alias: expect a verdict under that IP.
+#   2. copyright label: expect a verdict under the first KB IP whose danbooru_copyright contains one of
+#      the listed tags; if no KB IP has one, expect not_covered (no verdict).
+#   3. choice label: expect needs_choice listing every labelled franchise (no verdict).
+#
+# Call under test: server.check_use_case(q, ["sells_merch"]) (the critic's probe call, 2026-12-17).
+# tags: probe = one of the critic's 21 probe names at 0f6b427; collab = Blue Archive collaboration guest
+# (SchaleDB DevName CH9996-CH9999) or a Danbooru collaboration variant; ko_covered = Korean name of a covered
+# character outside Blue Archive; uncovered = character of a franchise with no KB record on 2026-12-17;
+# covered_jaen = Japanese or English name of a covered character.
+
+criterion: "what a fan typing this name most plausibly means; label needs_choice when two franchises are both plausible"
+labelled_on: "2026-12-17"
+base_commit: 0f6b427
+# Pre-registered dominance ratio R: an exact-name match resolves only if its Danbooru post count is at least
+# R times the best exact-name match from any other franchise. Must equal fanwork_mcp.search.DOMINANCE_RATIO.
+dominance_ratio: 4
+
+names:
+  # --- the critic's 21 probe names -------------------------------------------------------------
+  - {q: "Hatsune Miku", lang: en, copyright: [vocaloid], tags: [probe, collab, uncovered]}
+  - {q: "御坂美琴", lang: ja, copyright: [toaru_majutsu_no_index, toaru_kagaku_no_railgun], tags: [probe, collab, uncovered]}
+  - {q: "Rem", lang: en, copyright: ["re:zero_kara_hajimeru_isekai_seikatsu"], tags: [probe, uncovered]}
+  - {q: "Frieren", lang: en, copyright: [sousou_no_frieren], tags: [probe, uncovered]}
+  - {q: "프리렌", lang: ko, copyright: [sousou_no_frieren], tags: [probe, uncovered]}
+  - {q: "Miku", lang: en, copyright: [vocaloid], tags: [probe, uncovered]}
+  - {q: "Asuna", lang: en, choice: [[blue_archive], [sword_art_online]], tags: [probe]}
+  - {q: "Yuuka", lang: en, choice: [[blue_archive], [touhou]], tags: [probe]}
+  - {q: "Reimu", lang: en, copyright: [touhou], tags: [probe, uncovered]}
+  - {q: "Aqua", lang: en, choice: [[hololive], ["kono_subarashii_sekai_ni_shukufuku_wo!"]], tags: [probe]}
+  - {q: "Anya", lang: en, choice: [[spy_x_family], [hololive, hololive_indonesia]], tags: [probe]}
+  - {q: "Saber", lang: en, copyright: ["fate_(series)", "fate/stay_night"], tags: [probe, uncovered]}
+  - {q: "Megumin", lang: en, copyright: ["kono_subarashii_sekai_ni_shukufuku_wo!"], tags: [probe, uncovered]}
+  - {q: "Marisa", lang: en, copyright: [touhou], tags: [probe, uncovered]}
+  - {q: "렘", lang: ko, copyright: ["re:zero_kara_hajimeru_isekai_seikatsu"], tags: [probe, uncovered]}
+  - {q: "Amiya", lang: en, copyright: [arknights], tags: [probe, uncovered]}
+  - {q: "Makima", lang: en, copyright: [chainsaw_man], tags: [probe, uncovered]}
+  - {q: "Ishmael", lang: en, copyright: [limbus_company, project_moon], tags: [probe, covered_jaen]}
+  - {q: "Kafka", lang: en, copyright: ["honkai:_star_rail"], tags: [probe, covered_jaen]}
+  - {q: "Nahida", lang: en, copyright: [genshin_impact], tags: [probe, covered_jaen]}
+  - {q: "Gura", lang: en, copyright: [hololive, hololive_english], tags: [probe, covered_jaen]}
+
+  # --- Blue Archive collaboration guests (EN and JA) and one Danbooru collab variant ---------------
+  - {q: "初音ミク", lang: ja, copyright: [vocaloid], tags: [collab, uncovered]}
+  - {q: "Misaka Mikoto", lang: en, copyright: [toaru_majutsu_no_index, toaru_kagaku_no_railgun], tags: [collab, uncovered]}
+  - {q: "Shokuhou Misaki", lang: en, copyright: [toaru_majutsu_no_index, toaru_kagaku_no_railgun], tags: [collab, uncovered]}
+  - {q: "食蜂操祈", lang: ja, copyright: [toaru_majutsu_no_index, toaru_kagaku_no_railgun], tags: [collab, uncovered]}
+  - {q: "Saten Ruiko", lang: en, copyright: [toaru_kagaku_no_railgun, toaru_majutsu_no_index], tags: [collab, uncovered]}
+  - {q: "佐天涙子", lang: ja, copyright: [toaru_kagaku_no_railgun, toaru_majutsu_no_index], tags: [collab, uncovered]}
+  - {q: "Saber (honkai: Star Rail)", lang: en, copyright: ["fate_(series)", "fate/stay_night"], tags: [collab, uncovered]}
+
+  # --- Korean names of covered characters outside Blue Archive --------------------------------------
+  - {q: "우사다 페코라", lang: ko, copyright: [hololive], tags: [ko_covered]}
+  - {q: "페코라", lang: ko, copyright: [hololive], tags: [ko_covered]}
+  - {q: "후리나", lang: ko, copyright: [genshin_impact], tags: [ko_covered], note: "critic probe spelling; the official KR name is 푸리나"}
+  - {q: "푸리나", lang: ko, copyright: [genshin_impact], tags: [ko_covered]}
+  - {q: "나히다", lang: ko, copyright: [genshin_impact], tags: [ko_covered]}
+  - {q: "라이덴 쇼군", lang: ko, copyright: [genshin_impact], tags: [ko_covered]}
+  - {q: "카프카", lang: ko, copyright: ["honkai:_star_rail"], tags: [ko_covered]}
+  - {q: "반디", lang: ko, copyright: ["honkai:_star_rail"], tags: [ko_covered], note: "KR name of Firefly"}
+  - {q: "엘렌 조", lang: ko, copyright: [zenless_zone_zero], tags: [ko_covered]}
+  - {q: "가우르 구라", lang: ko, copyright: [hololive, hololive_english], tags: [ko_covered]}
+  - {q: "호쇼 마린", lang: ko, copyright: [hololive], tags: [ko_covered]}
+  - {q: "이스마엘", lang: ko, copyright: [limbus_company, project_moon], tags: [ko_covered]}
+  - {q: "골드쉽", lang: ko, copyright: [umamusume], tags: [ko_covered]}
+  - {q: "츠키노 미토", lang: ko, copyright: [nijisanji], tags: [ko_covered]}
+
+  # --- Japanese / English names of covered characters ----------------------------------------------
+  - {q: "Hoshino", lang: en, copyright: [blue_archive], tags: [covered_jaen]}
+  - {q: "小鳥遊ホシノ", lang: ja, copyright: [blue_archive], tags: [covered_jaen]}
+  - {q: "호시노", lang: ko, copyright: [blue_archive], tags: [covered_ba_ko]}
+  - {q: "Shiroko", lang: en, copyright: [blue_archive], tags: [covered_jaen]}
+  - {q: "Usada Pekora", lang: en, copyright: [hololive], tags: [covered_jaen]}
+  - {q: "兎田ぺこら", lang: ja, copyright: [hololive], tags: [covered_jaen]}
+  - {q: "Houshou Marine", lang: en, copyright: [hololive], tags: [covered_jaen]}
+  - {q: "Gold Ship", lang: en, copyright: [umamusume], tags: [covered_jaen]}
+  - {q: "ゴールドシップ", lang: ja, copyright: [umamusume], tags: [covered_jaen]}
+  - {q: "Furina", lang: en, copyright: [genshin_impact], tags: [covered_jaen]}
+  - {q: "雷電将軍", lang: ja, copyright: [genshin_impact], tags: [covered_jaen]}
+  - {q: "Firefly", lang: en, copyright: ["honkai:_star_rail"], tags: [covered_jaen]}
+  - {q: "Ellen Joe", lang: en, copyright: [zenless_zone_zero], tags: [covered_jaen]}
+  - {q: "Tsukino Mito", lang: en, copyright: [nijisanji], tags: [covered_jaen]}
+  - {q: "月ノ美兎", lang: ja, copyright: [nijisanji], tags: [covered_jaen]}
+  - {q: "イシュメール", lang: ja, copyright: [limbus_company, project_moon], tags: [covered_jaen]}

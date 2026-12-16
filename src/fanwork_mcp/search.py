@@ -19,6 +19,11 @@ OUT_OF_SCOPE = (
     "(official sites, official YouTube/X accounts, official fan kits) for reference material."
 )
 
+# Pre-registered (tests/fixtures/resolve_names.yaml, 2026-12-17) before any resolver change:
+# an exact-name match resolves only if its Danbooru post count is at least R times the best
+# exact-name match from any other franchise; otherwise the caller gets needs_choice.
+DOMINANCE_RATIO = 4
+
 _HANGUL = re.compile(r"[가-힣]")
 _KANA_KANJI = re.compile(r"[぀-ヿ一-鿿]")
 
