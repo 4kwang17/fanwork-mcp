@@ -21,6 +21,7 @@ TAGS = {  # name: (post_count, category, aliases)
     "frieren": (9000, CH, []), "kazami_yuuka": (20646, CH, []), "yuuka_(blue_archive)": (19785, CH, []),
     "hoshino_(blue_archive)": (16265, CH, ["takanashi_hoshino"]), "hoshino_ai": (2431, CH, []),
     "amiya_(arknights)": (30000, CH, []), "doctor_(arknights)": (20000, CH, []), "usada_pekora": (12227, CH, []),
+    "elysia_(honkai_impact)": (14764, CH, []),
     "arknights": (247556, CR, []), "vocaloid": (217528, CR, []), "blue_archive": (900000, CR, []),
     "rabbit_girl": (100000, GEN, []), "electricity": (30000, GEN, []),
 }
@@ -37,8 +38,10 @@ RELATED = {  # character tag: [(copyright, frequency)]
     "hoshino_ai": [("oshi_no_ko", 1.0)],
     "usada_pekora": [("hololive", 1.0), ("hololive_english", 0.0338)],
     "amiya_(arknights)": [],  # too few posts in the sample: the wiki is the fallback
+    "elysia_(honkai_impact)": [("honkai_(series)", 0.9998), ("honkai_impact_3rd", 0.9997)],
 }
-IMPLIES = {"honkai:_star_rail": ["honkai_(series)"], "fate/stay_night": ["fate_(series)"]}
+IMPLIES = {"honkai:_star_rail": ["honkai_(series)"], "fate/stay_night": ["fate_(series)"],
+           "honkai_impact_3rd": ["honkai_(series)"]}
 WIKI = [
     {"title": "misaka_mikoto", "other_names": ["御坂美琴", "超電磁砲"],
      "body": "[[electricity]] user from [[ToAru Majutsu no Index]]."},
@@ -125,7 +128,7 @@ def check(name, render=False):
 
 def test_m1_collab_guests_never_resolve_to_the_host_game():
     for name, copyright_tag in (("Hatsune Miku", "vocaloid"), ("御坂美琴", "toaru_majutsu_no_index"),
-                                ("Saber (honkai: Star Rail)", "fate_(series)")):
+                                ("Saber (honkai: Star Rail)", "fate/stay_night")):
         _, sc = check(name)
         assert sc["result"] == "not_covered" and sc["verdict"] is None and sc["copyright"] == copyright_tag, name
         res = run(search.character_resources, name)
@@ -186,3 +189,11 @@ def test_ja_name_prefers_full_name_over_ship_or_nickname():
     assert search._pick_names(["博丽灵梦", "博麗霊夢", "霊夢", "青霊夢", "レイマリ"])["ja"] == "博麗霊夢"
     assert search._pick_names(["雷电将军", "雷電将軍", "雷電将軍(原神)", "雷神バアル"])["ja"] == "雷電将軍"
     assert search._pick_names(["ホシノ(ブルアカ)", "ホシノ", "小鳥遊ホシノ", "타카나시호시노"]) == {"ja": "小鳥遊ホシノ", "ko": "타카나시호시노"}
+
+
+def test_umbrella_copyright_is_not_shown_instead_of_the_work():
+    # Bug found on the held-out names (2026-12-17): Elysia's not_covered answer and issue URL named
+    # honkai_(series), the umbrella tag on 99.98% of her posts, instead of her game honkai_impact_3rd.
+    _, sc = check("Elysia")
+    assert sc["result"] == "not_covered" and sc["copyright"] == "honkai_impact_3rd"
+    assert "Coverage%20request%3A%20honkai_impact_3rd" in sc["issue_url"]

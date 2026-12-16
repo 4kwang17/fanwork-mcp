@@ -15,6 +15,8 @@ mean, so it is conservative:
   neither a parent nor a sub-work of it (Danbooru implications) is a collaboration guest: its
   rights stay with the uncovered franchise, so the answer is not_covered (e.g. Saber in Honkai:
   Star Rail). SchaleDB collaboration guests (DevName CH99xx) are never Blue Archive candidates.
+* The copyright named in a not_covered answer is the most specific own copyright: one that no
+  other own copyright implies (honkai_impact_3rd, not its umbrella honkai_(series)).
 * When the matches span two or more franchises, the most-posted match must have at least
   DOMINANCE_RATIO times the Danbooru posts of the best match from any other franchise;
   otherwise the result is needs_choice and no verdict is issued.
@@ -175,6 +177,20 @@ def issue_url(query: str, copyright_tag: str | None, tag: str | None) -> str:
 
 # ----------------------------------------------------------------------------- franchise
 
+async def _most_specific(tags: list[str]) -> str:
+    """First tag that no other listed tag implies: the work, not its umbrella series.
+
+    Elysia's own copyrights are honkai_(series) (99.98% of posts) and honkai_impact_3rd; the
+    second implies the first, so the work is honkai_impact_3rd.
+    """
+    if len(tags) < 2:
+        return tags[0]
+    parents: set[str] = set()
+    for t in tags:
+        parents.update(await danbooru.implied_by(t))
+    return next((t for t in tags if t not in parents), tags[0])
+
+
 async def franchise_from_related(rel: list[dict[str, Any]]) -> dict[str, Any] | None:
     """Own franchise of a character tag from Danbooru related copyright tags (with frequencies)."""
     if not rel:
@@ -184,7 +200,7 @@ async def franchise_from_related(rel: list[dict[str, Any]]) -> dict[str, Any] | 
     kb_own = [(t, ip) for t, ip in covered if ip is not None]
     other = [t for t, ip in covered if ip is None]
     if not kb_own:
-        return {"copyright": own[0], "copyrights": own, "ip": None, "collab_in": None}
+        return {"copyright": await _most_specific(own), "copyrights": own, "ip": None, "collab_in": None}
     if other:
         kb_tags = {t for t, _ in kb_own}
         parents: set[str] = set()
@@ -198,7 +214,7 @@ async def franchise_from_related(rel: list[dict[str, Any]]) -> dict[str, Any] | 
                 continue  # sub-work of the covered work
             guest_of.append(t)
         if guest_of:
-            return {"copyright": guest_of[0], "copyrights": own, "ip": None, "collab_in": kb_own[0][1].id}
+            return {"copyright": await _most_specific(guest_of), "copyrights": own, "ip": None, "collab_in": kb_own[0][1].id}
     return {"copyright": kb_own[0][0], "copyrights": own, "ip": kb_own[0][1].id, "collab_in": None}
 
 
