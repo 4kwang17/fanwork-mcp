@@ -43,7 +43,7 @@ h1 {{ font-size: 66px; margin: 0; letter-spacing: -1px; }}
 <div class="q">"May I do <b>this</b> with <b>that IP</b><br>in <b>this region</b>?"<br>A cited verdict per activity,<br>for agents. No LLM inside.</div>
 <div class="row">{stamps}</div>
 </div>
-<div class="foot">{n_ips} JP/KR game &amp; VTuber IPs · JP / KR / GLOBAL · MIT</div>
+<div class="foot">{n_ips} game &amp; VTuber IPs · JP / KR / GLOBAL · MIT</div>
 <div class="grid"><img src="{GRID.as_uri()}"></div>
 </div></body></html>"""
 

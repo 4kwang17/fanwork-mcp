@@ -1,7 +1,7 @@
 [project]
 name = "fanwork-mcp"
 version = "0.2.0"
-description = "MCP server: check a planned fan work (二次創作 / 2차 창작) against the official guidelines of JP/KR game and VTuber IPs, with one cited verdict per activity and region."
+description = "MCP server: check a planned fan work (二次創作 / 2차 창작) against the official guidelines of 9 game and VTuber IPs, with one cited verdict per activity and region (JP / KR / GLOBAL)."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
