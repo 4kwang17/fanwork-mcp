@@ -25,7 +25,13 @@ MIN_INTERVAL = {
     "hololivepro.com": 1.0,
     "bbs-api-os.hoyolab.com": 1.0,
     "cdn.syndication.twimg.com": 1.0,
+    # Wikimedia's 2026 API rate limits (https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits,
+    # read 2026-12-17): 10 requests/minute for unidentified clients. A compliant User-Agent must carry
+    # contact details, which this generic one deliberately does not, so stay at 10/minute.
+    "www.wikidata.org": 6.0,
 }
+# On HTTP 429, wait for Retry-After (when it is at most this many seconds) and retry once.
+MAX_RETRY_AFTER = 30.0
 DEFAULT_INTERVAL = 0.5
 
 DAY = 86400
@@ -89,6 +95,15 @@ class Fetcher:
         host = urlsplit(url).hostname or ""
         await self._wait_turn(host)
         resp = await self._client_get().get(url, params=params, headers=headers)
+        if resp.status_code == 429:
+            try:
+                delay = float(resp.headers.get("retry-after", ""))
+            except ValueError:
+                delay = MAX_RETRY_AFTER + 1
+            if delay <= MAX_RETRY_AFTER:
+                await asyncio.sleep(delay)
+                await self._wait_turn(host)
+                resp = await self._client_get().get(url, params=params, headers=headers)
         resp.raise_for_status()
         body = resp.json() if as_json else resp.text
         if ttl > 0:
