@@ -25,6 +25,10 @@ fanwork-mcp answers two questions for fan creators (二次創作 / 2차 창작):
 
 The guideline knowledge base is hand-transcribed from official pages with verbatim excerpts and URLs.
 Anything a guideline does not address is reported as "unspecified" — never treat that as permission.
+A character name is only turned into a verdict when it clearly belongs to one covered IP. Otherwise
+check_use_case answers result="needs_choice" (several franchises share the name: ask the user, then call
+again with ip=) or result="not_covered" (the character's franchise has no record: no verdict, never
+permission). Relay those answers as they are instead of guessing an IP.
 You (the client model) supply judgement through structured inputs such as `transformative`,
 `creator_type` and `merch_units`; the server itself makes no LLM calls. Always pass on the disclaimer:
 this is not legal advice.
@@ -36,6 +40,8 @@ mcp = MCPServer("fanwork", instructions=INSTRUCTIONS, version="0.1.0")
 
 IpId = Annotated[str, Field(description="IP id from list_ips (e.g. 'blue_archive', 'hololive', 'genshin_impact') or a name/alias in EN/JA/KO such as 'ブルアカ' or '원신'.")]
 Region = Literal["ALL", "KR", "JP", "GLOBAL"]
+REGION_HELP = ("KR = Korea, JP = Japan, GLOBAL = every other region (US, EU, TW, SEA and so on use GLOBAL). "
+               "ALL reports every region group separately.")
 Rating = Literal["g", "s", "q", "e"]
 
 
@@ -74,7 +80,7 @@ def list_ips() -> dict[str, Any]:
 @mcp.tool(title="Get an IP's fan-work guideline")
 def get_guideline(
     ip: IpId,
-    region: Annotated[Region, Field(description="Only documents that apply to this region. ALL = every document.")] = "ALL",
+    region: Annotated[Region, Field(description="Only documents that apply to this region. " + REGION_HELP)] = "ALL",
     rule: Annotated[str | None, Field(description=f"Optional single rule key: one of {', '.join(kb.RULE_KEYS)}.")] = None,
 ) -> dict[str, Any]:
     """Return the structured guideline record for one IP: rights holders, official URLs per region,
@@ -107,21 +113,32 @@ def get_guideline(
 
 @mcp.tool(title="Check a fan-work use case against official guidelines")
 async def check_use_case(
-    ip_or_character: Annotated[str, Field(description="IP id/name ('blue_archive', 'ホロライブ') or a character name in EN/JA/KO ('Hoshino', '小鳥遊ホシノ', '호시노'); characters are resolved to their IP.")],
+    ip_or_character: Annotated[str, Field(description=(
+        "IP id/name ('blue_archive', 'ホロライブ') or a character name in EN/JA/KO ('Hoshino', '小鳥遊ホシノ', '호시노'). "
+        "A character is resolved to its IP only when that is unambiguous; otherwise the result is needs_choice or "
+        "not_covered with no verdict."))],
     activities: Annotated[list[checker.Activity], Field(description=(
         "What the project does. monetized_video/monetized_shorts = ad revenue; uses_game_footage = gameplay or stream footage; "
-        "stream_clips = VTuber clip (切り抜き) channels; uses_official_art/voice/music = official assets used directly; "
+        "stream_clips = VTuber clip (切り抜き) channels; uses_official_art = official artwork/sprites used directly; "
+        "uses_official_voice/uses_official_music = official voice lines or music used as material in the work (BGM, "
+        "voice clips, remixes); game audio that is only heard inside gameplay footage is covered by uses_game_footage, "
+        "so do not add these for it; "
         "sells_merch = doujin/goods sales; commissions = paid commissions; corporate_use = made/funded by a company; "
         "fan_game; ai_generated_visuals; ai_voice_clone = synthetic voice of a character/talent; ai_training = training on official material."), min_length=1)],
-    region: Annotated[Region, Field(description="Where the work is published/sold. ALL reports every region group separately.")] = "ALL",
+    region: Annotated[Region, Field(description="Where the work is published or sold. " + REGION_HELP)] = "ALL",
     creator_type: Annotated[Literal["individual", "group", "company"], Field(description="'company' also checks corporate-use rules.")] = "individual",
     merch_units: Annotated[int | None, Field(description="Planned units per merch item, compared with quantity limits (HoYoverse titles).", ge=0)] = None,
     transformative: Annotated[bool | None, Field(description=(
-        "Your judgement: true = official material is substantially transformed with creative input; false = used as-is "
-        "or with trivial edits (crop, recolour, re-upload). null = unknown; the guideline's default reading is used."))] = None,
+        "Leave null unless the user described how official material (art, sprites, voice, music, footage) is used. "
+        "Then: true = substantially transformed with creative input; false = used as-is or with trivial edits "
+        "(crop, recolour, re-upload). null = the guideline's default reading is used. Drawing a character yourself "
+        "says nothing about this field."))] = None,
     notes: Annotated[str | None, Field(description="Free-text context echoed back in the report (not interpreted).")] = None,
     render: Annotated[bool, Field(description="Also render the report as a stamped review-sheet PNG (needs Chrome/Chromium) and return it as an image.")] = False,
     output_dir: Annotated[str | None, Field(description="Folder for rendered files (default: the fanwork-mcp cache folder /reports).")] = None,
+    ip: Annotated[str | None, Field(description=(
+        "Only when ip_or_character is a character name: the IP id the user means, e.g. after a needs_choice answer "
+        "('Yuuka' with ip='blue_archive'). Leave null otherwise."))] = None,
 ) -> CallToolResult:
     """Check a planned fan work against the official fan-work guidelines of its IP.
 
@@ -131,18 +148,33 @@ async def check_use_case(
     text, prohibited-content clauses, caveats for publisher-wide documents, a staleness warning when
     the snapshot is older than 180 days, and a not-legal-advice disclaimer. 'unspecified' means the
     guideline does not address it: ask the rights holder rather than assuming permission.
+
+    Character names never get a verdict under a guessed IP. result='needs_choice' (no verdict, no render):
+    exact-name matches span several franchises and none has 4x the Danbooru posts of the next; ask the
+    user and call again with ip=. result='not_covered' (no verdict): the character's own franchise
+    (Danbooru copyright) has no record here; it carries the covered IP ids and a prefilled issue URL.
     """
     target = kb.find_ip(ip_or_character)
     character = None
+    resolution = None
     if target is None:
-        found = await search.search_character(ip_or_character, limit=1)
-        cand = next(iter(found["candidates"]), None)
-        if not cand or not cand.get("ip"):
-            raise ToolError(f"Could not resolve {ip_or_character!r} to an IP in the knowledge base. Use list_ips or pass the IP id.")
+        res = await search.resolve(ip_or_character, ip=ip)
+        if res["status"] == "error":
+            raise ToolError(res["error"])
+        if res["status"] in ("needs_choice", "not_covered"):
+            return _no_verdict(res, render)
+        if res["status"] != "resolved":
+            raise ToolError(_not_found_message(ip_or_character, res))
+        cand = res["candidate"]
         target = kb.load_all()[cand["ip"]["id"]]
         character = {"name": cand["name"], "names": cand["names"], "danbooru_tag": cand.get("danbooru_tag")}
+        resolution = {"query": ip_or_character, "status": "resolved", "matched_by": cand["matched_by"],
+                      "danbooru_post_count": cand.get("danbooru_post_count"), "danbooru_copyright": cand.get("danbooru_copyright"),
+                      "evidence": res.get("evidence"), "other_matches": res.get("other_matches"), "errors": res.get("errors")}
     report = checker.check_use_case(target, list(activities), region=region, creator_type=creator_type,
                                     merch_units=merch_units, transformative=transformative, notes=notes, character=character)
+    if resolution:
+        report["name_resolution"] = resolution
     content: list[Any] = []
     if render:
         from .render import render_png
@@ -155,6 +187,61 @@ async def check_use_case(
         content.append(Image(path=paths["png"]).to_image_content())
     content.insert(0, TextContent(type="text", text=json.dumps(report, ensure_ascii=False, indent=1)))
     return CallToolResult(content=content, structured_content=report)
+
+
+def _no_verdict(res: dict[str, Any], render: bool) -> CallToolResult:
+    q = res["query"]
+    if res["status"] == "needs_choice":
+        n = len({c["ip"] if c["ip"] != "not covered" else c["copyright"] for c in res["choices"]})
+        payload: dict[str, Any] = {
+            "result": "needs_choice",
+            "verdict": None,
+            "query": q,
+            "message": (f"{q!r} matches characters from {n} franchises and none is dominant "
+                        f"(a match needs {res['ratio']:g}x the Danbooru posts of the next franchise). No verdict was issued. "
+                        "Ask the user which character they mean, then call check_use_case again with ip=<id> "
+                        "(choices marked 'not covered' have no guideline record)."),
+            "choices": res["choices"],
+            "evidence": res.get("evidence"),
+        }
+        if res.get("reason"):
+            payload["reason"] = res["reason"]
+    else:
+        c = res["candidate"]
+        payload = {
+            "result": "not_covered",
+            "verdict": None,
+            "query": q,
+            "character": {k: c.get(k) for k in ("name", "names", "danbooru_tag", "danbooru_post_count")},
+            "copyright": c.get("danbooru_copyright"),
+            "message": (f"{q!r} resolves to {c['name']} from the Danbooru copyright {c.get('danbooru_copyright')!r}, which has no "
+                        "record in the fan-work guideline knowledge base. No verdict was issued: this is not permission. "
+                        "Read that rights holder's own guideline, or request coverage with issue_url."),
+            "covered_ips": sorted(kb.load_all()),
+            "issue_url": res.get("issue_url"),
+            "evidence": res.get("evidence"),
+        }
+        if c.get("collab_guest_in"):
+            payload["collaboration"] = (f"Also appears in {c['collab_guest_in']} as a collaboration character; that IP's "
+                                        "guideline is not applied to a guest from another franchise.")
+        if res.get("other_matches"):
+            payload["other_matches"] = res["other_matches"]
+    if res.get("collab_appearances"):
+        payload["collab_appearances"] = res["collab_appearances"]
+    if render:
+        payload["rendered"] = None
+        payload["render_note"] = "Nothing was rendered because no verdict was issued."
+    payload["errors"] = res.get("errors", [])
+    payload["disclaimer"] = checker.DISCLAIMER
+    return CallToolResult(content=[TextContent(type="text", text=json.dumps(payload, ensure_ascii=False, indent=1))],
+                          structured_content=payload)
+
+
+def _not_found_message(query: str, res: dict[str, Any]) -> str:
+    why = res.get("reason") or "no exact name match in SchaleDB, the hololive talent list, Danbooru or Wikidata (ko/ja)"
+    errs = f" Source errors: {'; '.join(res['errors'])}." if res.get("errors") else ""
+    return (f"Could not resolve {query!r} to a character ({why}).{errs} Try the full name or another spelling (EN/JA/KO), "
+            f"call search_character, or pass an IP id. Covered IPs: {', '.join(kb.load_all())}.")
 
 
 @mcp.tool(title="Re-fetch an IP's official guideline pages and detect changes")
@@ -175,9 +262,11 @@ async def search_character(
     limit: Annotated[int, Field(ge=1, le=10)] = 5,
 ) -> dict[str, Any]:
     """Resolve a character name/alias to candidate characters with their IP, names in EN/JA/KO,
-    Danbooru tag and post count. Sources: SchaleDB (Blue Archive students), hololive official talent
-    list, Danbooru wiki other-names and tag search. Use the result's ip.id with check_use_case and the
-    danbooru_tag with tag_info.
+    Danbooru tag, post count and own franchise (Danbooru copyright). Sources: SchaleDB (Blue Archive
+    students), hololive official talent list, Danbooru wiki other-names and tag names (exact name
+    matches only), and Wikidata for Korean/Japanese names nothing else matched. 'resolution' says
+    what check_use_case would do: resolved, needs_choice, not_covered or not_found. Use ip.id with
+    check_use_case and danbooru_tag with tag_info.
     """
     return await search.search_character(query, ip=ip, limit=limit)
 
