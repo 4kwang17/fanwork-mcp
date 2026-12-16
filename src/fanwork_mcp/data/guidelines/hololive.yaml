@@ -1,0 +1,127 @@
+# hololive production (COVER Corp.) fan-work rules.
+# Quotes copied from the official pages in `sources` on the `retrieved` date.
+id: hololive
+names: {en: "hololive production", ja: "ホロライブプロダクション", ko: "홀로라이브 프로덕션"}
+aliases: ["hololive", "ホロライブ", "홀로라이브", "holostars", "ホロスターズ", "hololive en", "hololive id", "holoen", "cover corp", "カバー"]
+kind: vtuber_agency
+retrieved: "2026-12-16"
+status: verified
+rights_holders:
+  - "COVER Corp. (カバー株式会社)"
+summary: >-
+  One worldwide guideline set (JP/EN/ID pages) with add-ons for clips, music, fan games, events,
+  cosplay and activity outside Japan. Clips and music covers may be monetised under conditions;
+  corporate or business use is refused.
+search:
+  danbooru_copyright: [hololive, hololive_english, hololive_indonesia, holostars, hololive_dev_is]
+  wiki_api: "https://virtualyoutuber.fandom.com/api.php"
+  official_links:
+    - {label: "Talent list (official)", url: "https://hololive.hololivepro.com/en/talents"}
+    - {label: "Derivative Works Guidelines (EN)", url: "https://hololivepro.com/en/terms/"}
+    - {label: "二次創作ガイドライン (JP)", url: "https://hololivepro.com/terms/"}
+    - {label: "Clip channel registration and fan-game support are linked from the guideline page", url: "https://hololivepro.com/en/terms/"}
+
+documents:
+  - id: cover_derivative_works
+    regions: [ALL]
+    title: "Derivative Works Guidelines / 二次創作ガイドライン"
+    publisher: "COVER Corp."
+    scope: agency
+    page_updated: "2026.08.31 update (printed on the EN page)"
+    sources:
+      - url: "https://hololivepro.com/en/terms/"
+        lang: en
+        fetch: static
+        anchor_start: "COVER Corp. (hereinafter to be referred to as"
+        anchor_end_regex: "\\d{4}\\.\\d{2}\\.\\d{2} update"
+      - url: "https://hololivepro.com/terms/"
+        lang: ja
+        fetch: static
+        anchor_start: "カバー株式会社（以下「当社」とします）"
+        anchor_end_regex: "\\d{4}年\\d{1,2}月\\d{1,2}日改訂"
+    credits:
+      - text: "Clips: put the source stream/video URL and its title at the start of the description."
+        quote: {lang: en, text: "A URL link to the original source stream or video"}
+      - text: "Music derivative works: 'Song: <title> / Artist: <artist>' (example given: Song: Shiny Smily Story, Artist: hololive IDOL PROJECT)."
+        quote: {lang: ja, text: "二次的楽曲著作物の投稿に際しては、下記のクレジット表記をしてください。"}
+    prohibited_content:
+      - {lang: en, text: "Content that is falsely represented as official, or can be misinterpreted or mistaken as official"}
+      - {lang: en, text: "Content that is contradictory to public order and morality, or exceeds what is socially acceptable"}
+      - {lang: en, text: "Content that includes matters pertaining to any particular ideology, belief, religion, or politics"}
+      - {lang: en, text: "The publication and distribution of Derivative Digital Games containing adult content are strictly prohibited."}
+    rules:
+      non_commercial_fan_works:
+        verdict: allowed
+        summary: "Fan works that follow the Overall Guidelines need no permission, as long as they stay fan/hobby activity and add creative input."
+        conditions: ["fan or hobby activity", "adds creative input (as-is use is outside the guideline)", "not by or paid for by a company"]
+        quotes:
+          - {lang: en, text: "When creating derivative works that comply with these Overall Guidelines, there is no need to contact us for permission."}
+          - {lang: en, text: "Please limit your creation of Derivative Works to fan or hobby activities."}
+      monetized_video:
+        verdict: conditional
+        summary: "Clips and music derivative works may use partner-program ad revenue under their add-on guidelines. For other fan videos the Overall Guidelines only say 'fan or hobby activities' and do not mention ad revenue."
+        conditions: ["clip: follow the Clip Guidelines", "music: follow the Music Guidelines", "other fan videos: ad revenue not addressed"]
+        quotes:
+          - {lang: en, text: "We will not interfere with the use of partner programs or creator programs on video sharing sites such as YouTube, Niconico, etc., any advertising revenue earned thereof, or any other monetization schemes offered by such sites, provided that the aforementioned guidelines, said sharing sites’ terms of use, and all third-party guidelines are adhered to, and no IPs or copyrights are infringed upon."}
+          - {lang: en, text: "Please limit your creation of Derivative Works to fan or hobby activities."}
+      clips:
+        verdict: conditional
+        summary: "Clips of streams are allowed and may be monetised: credit the source URL and title first in the description, wait until the VOD is public, never register clips in Content ID. Members-only and paid content are excluded."
+        conditions: ["source URL and title at the start of the description", "upload only after the stream ends and the VOD is public", "no Content ID registration", "no members-only, concert or other paid content"]
+        quotes:
+          - {lang: en, text: "A URL link to the original source stream or video"}
+          - {lang: en, text: "Please refrain from uploading clips before the source stream ends and the VOD is made public."}
+          - {lang: en, text: "The Clip and Overall Guidelines do not apply to clips featuring paid content, i.e., members-only videos, concert footage, etc."}
+          - {lang: en, text: "* We forbid the registration of any created or submitted clips with Content ID, or any other automated identification system, as your own work."}
+      official_art:
+        verdict: conditional
+        summary: "Using COVER content as-is, or with modifications lacking creative input, is not a derivative work and falls outside the guideline's permission."
+        transformative_verdict: conditional
+        copy_verdict: prohibited
+        quotes:
+          - {lang: en, text: "We do not consider the use of our content as is, or with modifications lacking creative input, to be classified as derivative works. Such use does not fall within the scope of these guidelines."}
+      official_voice:
+        verdict: conditional
+        summary: "Talent voices appear legitimately in clips under the Clip Guidelines. Extracting talents' voices from songs for speech generation is refused."
+        conditions: ["inside a clip that follows the Clip Guidelines"]
+        quotes:
+          - {lang: en, text: "Furthermore, we do not allow extraction of our talents’ voices from our songs to be used in speech generation, and do not consider this to be derivative work."}
+      official_music:
+        verdict: conditional
+        summary: "Covers, adaptations and remixes of listed original songs may be posted and monetised on sharing sites, with credit, no Content ID claims, and except the songs in the appendix. Monetisation is off when using the piapro source files. Physical sales and streaming-service distribution are outside the guideline."
+        conditions: ["credit Song/Artist", "song not in the appendix exclusion list", "posted on a sharing site, not sold physically", "no Content ID registration"]
+        quotes:
+          - {lang: en, text: "We allow covers, adaptations, and remixes of Applicable Music"}
+          - {lang: en, text: "We will not interfere with the use of partner programs or creator programs on sharing sites, or any advertising revenue earned thereof."}
+          - {lang: en, text: "When using these sound source files, the monetization feature will not be available."}
+      merch_sales:
+        verdict: conditional
+        summary: "Doujin-style activity within a fan/hobby scope; business-purpose activity is refused. Figures, garage kits and other 3D works may only be sold through the rights-clearance routes (event one-day licences etc.)."
+        conditions: ["fan/hobby scale", "3D works: event one-day licence or approved platform"]
+        quotes:
+          - {lang: ja, text: "いわゆる同人活動や趣味の範囲でお願いいたします。"}
+          - {lang: en, text: "you must comply with all applicable rights-clearance requirements, including the rules of events and sales platforms designated or approved by us, applicable licensing procedures, and event-specific or one-day licensing systems."}
+      commissions:
+        verdict: unspecified
+        summary: "Paid commissions are not addressed."
+      corporate_use:
+        verdict: prohibited
+        summary: "Activity for business purposes or by a corporate entity is prohibited, including when a company pays production costs for work released under a person's name. (Music covers by people who work at a company are allowed under the Music Guidelines.)"
+        quotes:
+          - {lang: en, text: "We prohibit activities conducted for business purposes or by a corporate entity, including, without limitation, cases where a corporate entity bears the production costs or assumes responsibility for the activity, even if the activity is carried out under an individual’s name."}
+      fan_games:
+        verdict: conditional
+        summary: "Free fan games follow the Overall Guidelines; paid fan games need holo Indie screening and approval. Adult fan games are prohibited."
+        conditions: ["paid release only via holo Indie approval", "no adult content"]
+        quotes:
+          - {lang: en, text: "If you intend to release a Derivative Digital Game for a fee, you must apply to the fan game support program “holo Indie” described below and obtain approval through its registration and screening process before release."}
+          - {lang: en, text: "The publication and distribution of Derivative Digital Games containing adult content are strictly prohibited."}
+      ai_generated_content:
+        verdict: unspecified
+        summary: "AI-generated visuals are not mentioned in the guideline text read on 2026-12-16."
+      ai_training_voice_clone:
+        verdict: prohibited
+        summary: "Extracting talents' voices from COVER songs for speech generation is refused. Voice cloning from other sources (streams, clips) is not separately addressed."
+        quotes:
+          - {lang: en, text: "Furthermore, we do not allow extraction of our talents’ voices from our songs to be used in speech generation, and do not consider this to be derivative work."}
+          - {lang: ja, text: "なお、当社楽曲から所属タレントの音声を抽出しセリフ生成をしたものは二次的楽曲著作物に該当しないものとし、お断りしております。"}

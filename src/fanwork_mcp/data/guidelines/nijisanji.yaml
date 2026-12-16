@@ -1,0 +1,102 @@
+# NIJISANJI (ANYCOLOR Inc.) fan-work rules.
+# Quotes copied from the official page in `sources` on the `retrieved` date (Japanese page;
+# the English "ANYCOLOR guideline" URL returned 404 on that day).
+id: nijisanji
+names: {en: "NIJISANJI", ja: "にじさんじ", ko: "니지산지"}
+aliases: ["nijisanji", "にじさんじ", "니지산지", "nijisanji en", "anycolor", "にじさんじen"]
+kind: vtuber_agency
+retrieved: "2026-12-16"
+status: verified
+rights_holders:
+  - "ANYCOLOR Inc. (ANYCOLOR株式会社)"
+summary: >-
+  Worldwide guideline for individuals and unincorporated groups. Fan works need no application;
+  hobby-scale doujin sales are fine; monetisation beyond that needs prior approval, and the guideline
+  says it does not grant permission to monetise fan works of ANYCOLOR content. Clip channels must register.
+search:
+  danbooru_copyright: [nijisanji, nijisanji_en]
+  wiki_api: "https://virtualyoutuber.fandom.com/api.php"
+  official_links:
+    - {label: "NIJISANJI official site", url: "https://www.nijisanji.jp/"}
+    - {label: "ANYCOLOR二次創作ガイドライン", url: "https://www.anycolor.co.jp/guidelines/"}
+
+documents:
+  - id: anycolor_guidelines
+    regions: [ALL]
+    title: "ANYCOLOR二次創作ガイドライン"
+    publisher: "ANYCOLOR株式会社"
+    scope: agency
+    page_updated: "2019年6月17日 制定 … 2025年5月23日 改定 (printed on the page)"
+    sources:
+      - url: "https://www.anycolor.co.jp/guidelines/"
+        lang: ja
+        fetch: static
+        anchor_start: "はじめに"
+        anchor_end_regex: "\\d{4}年\\d{1,2}月\\d{1,2}日\\s+改定\\s+日本語"
+    credits:
+      - text: "Clips: put the URL of the source stream/archive in the description; register the clip channel first."
+        quote: {lang: ja, text: "みなさまが「切り抜き動画」を投稿する際には、概要欄等のわかりやすい箇所に、「切り抜き動画」の元となった配信及びアーカイブのURLの貼付をお願いいたします。"}
+    prohibited_content:
+      - {lang: ja, text: "当社の公式作品であるとの誤解を招くような表現は、禁止します。"}
+      - {lang: ja, text: "(3)公序良俗に反するまたは反社会的な表現を含むもの"}
+      - {lang: ja, text: "(4)特定の思想・信条または宗教的、政治的メッセージを内容とする表現を含むもの"}
+      - {lang: ja, text: "他の事業の宣伝や広告を行う目的で、二次創作作品を利用することはできません。"}
+    rules:
+      non_commercial_fan_works:
+        verdict: allowed
+        summary: "Fan works that follow the guideline need no application or notice to ANYCOLOR."
+        conditions: ["individual or unincorporated group", "adds new creativity (plain copies are outside the guideline)"]
+        quotes:
+          - {lang: ja, text: "本ガイドラインの内容に沿う形であれば、本コンテンツの二次創作作品の公開についての当社への申請や連絡は不要です。"}
+      monetized_video:
+        verdict: conditional
+        summary: "The guideline states it does not mean monetised posting of fan works of ANYCOLOR-owned content is permitted, and asks that monetisation beyond the hobby-scale sales of Article 7 not be done without prior approval. ANYCOLOR may ask for any use to stop."
+        conditions: ["prior approval from ANYCOLOR for monetisation beyond Article 7", "may be asked to stop at any time"]
+        quotes:
+          - {lang: ja, text: "なお、このことは、当社が独占的に著作権を有するコンテンツの二次創作作品の収益化投稿を許可することを意味するものではなく、当社が必要と判断した場合には、第８条第３項に基づき本コンテンツの利用の中止を求めることがございますので、その点もご留意ください。）"}
+          - {lang: ja, text: "第７条で定める範囲を超える収益化を目的とする本コンテンツの利用（販売行為及びその準備行為を含みます。）を、当社の事前の承認なく行うことは、お控えください。"}
+      clips:
+        verdict: conditional
+        summary: "Clip channels must register through the NIJISANJI clip-channel form first and link the source stream/archive. Members-only videos and live event footage are outside the guideline. Misleading edits and thumbnails are prohibited. Clips of streams containing third-party works need those rights holders' permission, including for monetisation."
+        conditions: ["register the clip channel first", "link the source stream/archive", "no members-only or live-event footage", "no misleading edits/thumbnails"]
+        quotes:
+          - {lang: ja, text: "事前に「【にじさんじ】切り抜きチャンネル登録用フォーム」へのご登録をお願いいたします。"}
+          - {lang: ja, text: "みなさまが「切り抜き動画」を投稿する際には、概要欄等のわかりやすい箇所に、「切り抜き動画」の元となった配信及びアーカイブのURLの貼付をお願いいたします。"}
+      official_art:
+        verdict: conditional
+        summary: "Plain copies (or trimming/colour changes anyone could think of) are not fan works and are outside the guideline; selling items made that way is prohibited outright."
+        transformative_verdict: conditional
+        copy_verdict: prohibited
+        quotes:
+          - {lang: ja, text: "これを販売する行為は一切禁止します。"}
+      official_voice:
+        verdict: unspecified
+        summary: "Use of talents' voices outside clips is not addressed separately."
+      official_music:
+        verdict: unspecified
+        summary: "Music use is not addressed separately in this guideline."
+      merch_sales:
+        verdict: conditional
+        summary: "Doujinshi and fan goods may be sold within a hobby scope (e.g. Comiket, online) but not as a business; ANYCOLOR judges by quantity, price and nature. Figures and garage kits only at events with a one-day licence."
+        conditions: ["hobby scale, not a business", "no plain copies", "3D items only at one-day-licence events"]
+        quotes:
+          - {lang: ja, text: "コミックマーケットやインターネットを利用した同人誌や二次創作グッズの販売等のうち、みなさまの趣味の範囲内の活動であれば、本コンテンツの二次創作作品を販売することは可能です。"}
+          - {lang: ja, text: "当社の公式キャラクター及びこれに関連するイラストを原作品とするフィギュア、ガレージキットなどの立体物については、当社が各イベント主催者に対して、当日版権を許諾するイベントにおいてのみ販売いただけます。"}
+      commissions:
+        verdict: unspecified
+        summary: "Paid commissions are not addressed."
+      corporate_use:
+        verdict: conditional
+        summary: "The guideline covers individuals and unincorporated groups only; companies must ask individually."
+        conditions: ["individual inquiry to ANYCOLOR"]
+        quotes:
+          - {lang: ja, text: "本ガイドラインは、世界中の「個人」または「法人格を持たない団体」のみなさまの二次創作活動に適用されます。法人の方は個別にお問い合わせください"}
+      fan_games:
+        verdict: unspecified
+        summary: "Fan games are not mentioned."
+      ai_generated_content:
+        verdict: unspecified
+        summary: "AI generation is not mentioned in the guideline text read on 2026-12-16."
+      ai_training_voice_clone:
+        verdict: unspecified
+        summary: "AI training and voice cloning are not mentioned."

@@ -1,0 +1,26 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node (npm pack checks etc.)
+node_modules/
+
+# Local outputs and caches
+renders/
+reports/
+cache/
+*.log
+.env
+.env.*
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

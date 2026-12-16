@@ -1,0 +1,102 @@
+# Project Moon fan-work rules (Lobotomy Corporation, Library of Ruina, Limbus Company).
+# The official guideline is four images attached to an X post. Quotes were transcribed
+# from those images on the `retrieved` date (read at full size in a browser).
+id: project_moon
+names: {en: "Project Moon", ja: "Project Moon", ko: "프로젝트 문"}
+aliases: ["프로젝트문", "projectmoon", "projmoon", "limbus company", "림버스 컴퍼니", "림버스", "リンバスカンパニー", "library of ruina", "라이브러리 오브 루이나", "ルイナ", "lobotomy corporation", "로보토미 코퍼레이션", "ロボトミーコーポレーション", "pm"]
+kind: game
+retrieved: "2026-12-16"
+status: verified
+rights_holders:
+  - "Project Moon (South Korea)"
+summary: >-
+  Short, fan-friendly rules: fan works and sales by individuals are fine, mass production for
+  commercial purposes and direct use of official images in sold items are not; streaming and
+  monetisation of Project Moon's works are allowed.
+search:
+  danbooru_copyright: [project_moon, limbus_company, library_of_ruina, lobotomy_corporation]
+  wiki_api: "https://limbuscompany.wiki.gg/api.php"
+  official_links:
+    - {label: "Project Moon (official site)", url: "https://projectmoon.studio/"}
+    - {label: "Fanwork Guidelines (X post, 4 images)", url: "https://x.com/ProjMoonStudio/status/1629085462236397573"}
+
+documents:
+  - id: pm_fanwork_guidelines_2023
+    regions: [ALL]
+    title: "< Project Moon Fanwork Guidelines >"
+    publisher: "Project Moon"
+    scope: studio
+    page_updated: "posted 2023-02-24"
+    applicability_note: "Posted in English on @ProjMoonStudio. The images say the guidelines were based on the ones written for Lobotomy Corporation."
+    sources:
+      - url: "https://x.com/ProjMoonStudio/status/1629085462236397573"
+        lang: en
+        fetch: x_syndication
+        format: image
+    credits:
+      - text: "Recommended, not mandatory: mark the work as fanmade."
+        quote: {lang: en, text: "2. If possible, state that your work is fanmade."}
+    prohibited_content:
+      - {lang: en, text: "Works that seriously damage the image of Project Moon and those considered absolutely unacceptable by generally-held social standards will not be permitted."}
+      - {lang: en, text: "A7. Please ensure that only adults may access those works, and please refrain from sharing works that may be considered too controversial by generally-held social standards."}
+    rules:
+      non_commercial_fan_works:
+        verdict: allowed
+        summary: "Fan art and other derivative works are welcomed."
+        quotes:
+          - {lang: en, text: "We at Project Moon wholeheartedly wish for our passionate fans to enjoy creating art and other derivative works."}
+      monetized_video:
+        verdict: allowed
+        summary: "Streaming Project Moon's works and earning ads, donations and superchats is allowed. The guideline frames this as streaming/monetisation of the works; it has no separate rule for other fan videos."
+        quotes:
+          - {lang: en, text: "A1. Yes, you are allowed to stream Project Moon's creations and earn revenue through advertisements, viewer donations, superchats, and the like."}
+      game_footage:
+        verdict: allowed
+        summary: "Streaming and monetisation of Project Moon's works is one of the listed uses where official resources may be used."
+        quotes:
+          - {lang: en, text: "- Streaming and monetization of Project Moon's works"}
+      official_art:
+        verdict: conditional
+        summary: "Official image resources may not be used directly, except for personal possession, profile pictures/banners, and streaming/monetisation. Items made directly from official resources may not be sold."
+        conditions: ["personal possession, profile/banner decoration, or streaming", "never in items for sale"]
+        quotes:
+          - {lang: en, text: "1. You may not directly use official image resources belonging to Project Moon."}
+          - {lang: en, text: "To prevent such issues, we do not allow the selling of fanmade items created by directly using official resources."}
+      official_voice:
+        verdict: conditional
+        summary: "Q5 covers 'audio resources': most audio in Project Moon's works is royalty-free or licensed, Project Moon does not own it, and its copyright holder may hold you accountable."
+        conditions: ["follow the audio copyright holder's own guidelines"]
+        quotes:
+          - {lang: en, text: "Do note that a majority of the audio resources used in Project Moon's works are either royalty-free materials or commercial items that the company paid royalties to use, meaning that Project Moon does not own the copyright for them."}
+      official_music:
+        verdict: conditional
+        summary: "Same Q5 answer: follow the guidelines of the studios/creators who hold the audio rights; takedowns or muting are handled with the copyright holder, not Project Moon."
+        conditions: ["follow the audio copyright holder's own guidelines"]
+        quotes:
+          - {lang: en, text: "A5. You may use audio resources outside those from studios and creators contracted by Project Moon as long as the use adheres to their own guidelines, if there are any."}
+          - {lang: en, text: "If a problem occurs with your use of audio resources, its copyright holder may hold you accountable."}
+      merch_sales:
+        verdict: conditional
+        summary: "Individuals and non-business groups may sell and trade fan works (fanzines, prints, acrylic standees...). Mass production for commercial purposes, selling outside non-profit events at scale, items made directly from official images, and products that only use the logos are prohibited."
+        conditions: ["individual or non-registered group", "not mass-produced for commercial profit", "no official images in the item", "not a logo-only product"]
+        quotes:
+          - {lang: en, text: "A2. You are allowed to sell and trade your fanmade works. However, mass-producing items with a commercially charged purpose to sell them outside of non-profit events is prohibited."}
+          - {lang: en, text: "The creation and sale of fanmade work must not be done for commercial profit."}
+          - {lang: en, text: "A3. This is allowed for fan works when necessary. However, selling fanmade products that solely use the logos is prohibited."}
+      commissions:
+        verdict: unspecified
+        summary: "Paid commissions are not addressed."
+      corporate_use:
+        verdict: prohibited
+        summary: "The maker/seller must be an individual or a group not registered as a business and not affiliated with companies."
+        quotes:
+          - {lang: en, text: "The entity creating and selling fanmade works must be an individual or a group of individuals that are not registered for business, unaffiliated to corporate bodies or companies."}
+      fan_games:
+        verdict: unspecified
+        summary: "Fan games are not mentioned."
+      ai_generated_content:
+        verdict: unspecified
+        summary: "AI generation is not mentioned in the 2023 guideline images."
+      ai_training_voice_clone:
+        verdict: unspecified
+        summary: "AI training and voice cloning are not mentioned."

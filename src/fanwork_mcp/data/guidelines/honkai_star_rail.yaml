@@ -1,0 +1,118 @@
+# Honkai: Star Rail fan-work rules.
+# Quotes copied from the official HoYoLAB post in `sources` on the `retrieved` date.
+# (Generated from a shared template: the Honkai: Star Rail and the sibling HoYoverse guide use identical wording.)
+id: honkai_star_rail
+names: {en: "Honkai: Star Rail", ja: "崩壊：スターレイル", ko: "붕괴: 스타레일"}
+aliases: ["hsr", "star rail", "スタレ", "崩スタ", "스타레일", "붕스", "崩坏：星穹铁道", "honkai star rail"]
+kind: game
+retrieved: "2026-12-16"
+status: verified
+rights_holders:
+  - "HoYoverse (the guide is issued by the Honkai: Star Rail Project Team; legal notice text reads \"© All rights reserved by miHoYo\")"
+summary: >-
+  Global guide: non-commercial fan works with a legal notice; videos may earn money only through
+  platform partner programs; voice/music materials stay non-commercial; merch under 300 pieces per
+  single category needs no authorisation. Japan and mainland China are excluded from this guide.
+search:
+  danbooru_copyright: [honkai:_star_rail]
+  wiki_api: "https://honkai-star-rail.fandom.com/api.php"
+  official_links:
+    - {label: "Fan Creations Guide v1.0 (HoYoLAB)", url: "https://www.hoyolab.com/article/17883171"}
+    - {label: "Official site", url: "https://hsr.hoyoverse.com/"}
+
+documents:
+  - id: hsr_fan_creations_guide_v1
+    regions: [GLOBAL]
+    title: "Honkai: Star Rail Fan Creations Guide v1.0"
+    publisher: "Honkai: Star Rail Project Team (HoYoverse)"
+    scope: title
+    page_updated: "Issued on: 04/22/2023"
+    applicability_note: "The guide states it does not apply to the Simplified Chinese version in the Chinese mainland or the Japanese version published in Japan."
+    sources:
+      - url: "https://www.hoyolab.com/article/17883171"
+        lang: en
+        fetch: hoyolab
+    credits:
+      - text: "© All rights reserved by miHoYo. Other properties and any right, title, and interest thereof and therein (intellectual property rights included) not derived from Honkai: Star Rail belong to their respective owners."
+        note: "Required 'Legal Statement' for non-commercial personal use of game materials."
+        quote: {lang: en, text: "please place both our copyright logo (such as \"© All rights reserved by miHoYo\") as well as make the following statement: \"Other properties and any right, title, and interest thereof and therein (intellectual property rights included) not derived from Honkai: Star Rail belong to their respective owners.\""}
+      - text: "Authorized merchandise pages must show the words 'fan creation/fan-made'."
+        quote: {lang: en, text: "The words [fan creation/fan-made] must be clearly visible on the product page."}
+    prohibited_content:
+      - {lang: en, text: "(II) The content created shall not contain any inappropriate content (including, but not limited to, any controversial content or any content that may cause discomfort to others)"}
+      - {lang: en, text: "(III) The content of the creation shall not be registered as a trademark in any country or region"}
+    rules:
+      non_commercial_fan_works:
+        verdict: allowed
+        summary: "Non-commercial personal fan creations based on published game materials are not prohibited; place the Legal Statement; no simple copying."
+        conditions: ["non-commercial personal use", "Legal Statement placed", "not simple copying", "no unreleased/leaked material"]
+        quotes:
+          - {lang: en, text: "A1: We do not prohibit non-commercial personal use"}
+      monetized_video:
+        verdict: conditional
+        summary: "Videos and livestreams using in-game footage may make money only through partner programs on YouTube or other video/image sharing sites; no other profit methods."
+        conditions: ["platform partner program only (e.g. YouTube Partner Program)", "add your own creative ideas", "do not imply official endorsement"]
+        quotes:
+          - {lang: en, text: "The current profit-making methods specified by us are limited to \"partner programs on YouTube or other video and image sharing websites.\" We do not allow any other profit-making methods."}
+      game_footage:
+        verdict: conditional
+        summary: "In-game footage may be used in videos and streams if you add your own creative ideas and opinions; simple copying (trailers, BGM, gameplay sequences, art collections) is not allowed."
+        conditions: ["add your own creative ideas and opinions"]
+        transformative_verdict: conditional
+        copy_verdict: prohibited
+        quotes:
+          - {lang: en, text: "please be sure to add your own creative ideas and opinions to them. We do not allow simple copying without adding your own creative ideas and opinions"}
+      official_art:
+        verdict: conditional
+        summary: "Extracting or copying official materials (including screenshots) and selling them, or turning them into sold merchandise, is where the rights holder says it will defend its rights. Merch printed from screenshots is limited to gifts and exchanges."
+        conditions: ["not sold", "not simple copying"]
+        transformative_verdict: conditional
+        copy_verdict: prohibited
+        quotes:
+          - {lang: en, text: "1. Extracting (including screenshots, as defined below) or copying and selling official materials (including original paintings, models, CGs, characters, monsters, and scene elements, as defined below);"}
+          - {lang: en, text: "A. Yes. However, this kind of merchandise is limited to the purpose of gift presenting and exchanges between fellow enthusiasts, and it is not allowed to charge fees for any reason."}
+      official_voice:
+        verdict: conditional
+        summary: "Character dubbing, music and sound samples may only be used for non-commercial personal use, with the Legal Statement, and you are asked to obtain authorization from the voice actors."
+        conditions: ["non-commercial personal use only", "Legal Statement placed", "authorization from the dubbing personnel"]
+        flags: [non_commercial_only]
+        quotes:
+          - {lang: en, text: "If the Honkai: Star Rail materials used by you for fan creation involves character dubbing, character music, game music, sound samples, etc. in the game, please be aware that the aforementioned use shall be limited to non-commercial personal use"}
+          - {lang: en, text: "you are requested to confirm with the dubbing personnel and obtain adequate, legal, and valid authorization for your use of personal contents and related rights such as the voice of the dubbing personnel."}
+      official_music:
+        verdict: conditional
+        summary: "Game and character music may only be used for non-commercial personal use; musical works containing the game's music may not be sold or distributed commercially."
+        conditions: ["non-commercial personal use only", "Legal Statement placed"]
+        flags: [non_commercial_only]
+        quotes:
+          - {lang: en, text: "If the Honkai: Star Rail materials used by you for fan creation involves character dubbing, character music, game music, sound samples, etc. in the game, please be aware that the aforementioned use shall be limited to non-commercial personal use"}
+          - {lang: en, text: "you cannot sell or distribute, for commercial purposes, any musical works containing Honkai: Star Rail music or character music"}
+      merch_sales:
+        verdict: conditional
+        summary: "Individuals and teams may sell original fan merchandise without authorization while each single-category product stays under 300 pieces; 300 or more requires authorization before production. Fan fiction publications need no authorization whether for profit or not."
+        conditions: ["fewer than 300 pieces per single product category", "original fan art, not official material", "not in the name of a company/studio"]
+        thresholds: {any: 300, inclusive: false}
+        quotes:
+          - {lang: en, text: "with the number of single-category products sold being less than [300] (exclusive) pieces."}
+          - {lang: en, text: "with the sale quantity of single-category products greater than or equal to [300] pieces."}
+      commissions:
+        verdict: unspecified
+        summary: "Paid commissions are not addressed."
+      corporate_use:
+        verdict: prohibited
+        summary: "Mass production and sale of fan merchandise in the name of a company, studio or other legal entity is not permitted."
+        quotes:
+          - {lang: en, text: "It is not permitted to make profits, whether online or offline, by mass production and sale of fan-made merchandise in the name of a company, studio, or other legal entity."}
+      fan_games:
+        verdict: unspecified
+        summary: "Fan games are not addressed (plug-ins and private servers are prohibited, which is a different matter)."
+      ai_generated_content:
+        verdict: unspecified
+        summary: "AI generation is not mentioned in the guide text read on 2026-12-16."
+      ai_training_voice_clone:
+        verdict: unspecified
+        summary: "AI training and voice cloning are not mentioned. The voice-actor authorization and non-commercial limits on character dubbing are shown as related context."
+        related:
+          - {lang: en, text: "you are requested to confirm with the dubbing personnel and obtain adequate, legal, and valid authorization for your use of personal contents and related rights such as the voice of the dubbing personnel.", why: "rule on using character dubbing; it does not mention AI"}
+
+  - include: cognosphere_jp

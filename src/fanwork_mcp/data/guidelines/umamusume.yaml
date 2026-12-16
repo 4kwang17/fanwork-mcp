@@ -1,0 +1,87 @@
+# Uma Musume Pretty Derby (Cygames) fan-work rules.
+# Quotes copied from the official page in `sources` on the `retrieved` date.
+# The guideline is short: most activities are simply not addressed and are recorded as unspecified.
+id: umamusume
+names: {en: "Uma Musume Pretty Derby", ja: "ウマ娘 プリティーダービー", ko: "우마무스메 프리티 더비"}
+aliases: ["umamusume", "ウマ娘", "우마무스메", "우마무스메 프리티 더비", "uma musume", "赛马娘"]
+kind: game
+retrieved: "2026-12-16"
+status: verified
+rights_holders:
+  - "Cygames, Inc."
+summary: >-
+  Short guideline written with the racehorse-name holders: no sexual or violent depictions, nothing that
+  harms the horses' or characters' image, and nothing commercial beyond so-called doujin activity.
+search:
+  danbooru_copyright: [umamusume]
+  wiki_api: "https://umamusume.fandom.com/api.php"
+  official_links:
+    - {label: "Official portal (JP)", url: "https://umamusume.jp/"}
+    - {label: "二次創作ガイドライン", url: "https://umamusume.jp/derivativework_guidelines/"}
+
+documents:
+  - id: umamusume_derivative_guidelines
+    regions: [ALL]
+    title: "「ウマ娘 プリティーダービー」の二次創作のガイドライン"
+    publisher: "Cygames"
+    scope: title
+    applicability_note: "Japanese page on the official portal. An English-language version was not checked."
+    sources:
+      - url: "https://umamusume.jp/derivativework_guidelines/"
+        lang: ja
+        fetch: static
+        anchor_start: "「ウマ娘 プリティーダービー」の二次創作のガイドラインについてご案内いたします。"
+        anchor_end: "今後も皆様とともに競走馬やその活躍を応援してまいります。"
+    credits: []
+    credit_note: "No credit requirement is stated."
+    prohibited_content:
+      - {lang: ja, text: "暴力的・グロテスクなもの、または性的描写を含むもの"}
+      - {lang: ja, text: "本作品、または第三者の考え方や名誉などを害する目的のもの"}
+      - {lang: ja, text: "特定の政治・宗教・信条を支援する、または貶めるもの"}
+      - {lang: ja, text: "モチーフとなる競走馬のファンの皆様や馬主の皆様、および関係者の方々が不快に思われる表現、ならびに競走馬またはキャラクターのイメージを損なう表現は行わないようお願いいたします。"}
+    rules:
+      non_commercial_fan_works:
+        verdict: conditional
+        summary: "The guideline does not reject fan activity, but lists content not to publish (sexual or violent depictions, image-damaging works, commercial use beyond doujin activity). Cygames decides whether a work falls under these clauses."
+        conditions: ["no sexual, violent or grotesque depiction", "no harm to the racehorses' or characters' image", "within doujin activity"]
+        quotes:
+          - {lang: ja, text: "本ガイドラインは『ウマ娘』を応援していただいている皆様のファン活動自体を否定するものではございません。"}
+          - {lang: ja, text: "上記の条項に当てはまるかについては、最終的には当社の判断により決定させていただきます。"}
+      monetized_video:
+        verdict: unspecified
+        summary: "Ad revenue is not addressed. The guideline asks not to publish works for commercial use or profit beyond doujin activity; whether ad revenue counts is not stated."
+        related:
+          - {lang: ja, text: "商業利用または営利を目的とするもの（いわゆる「同人活動」の範囲を超えるもの）", why: "general limit on commercial use"}
+      merch_sales:
+        verdict: conditional
+        summary: "Only within so-called doujin activity; commercial or for-profit use beyond it is in the list of works not to publish."
+        conditions: ["within doujin activity"]
+        quotes:
+          - {lang: ja, text: "商業利用または営利を目的とするもの（いわゆる「同人活動」の範囲を超えるもの）"}
+      corporate_use:
+        verdict: unspecified
+        summary: "Companies are not addressed separately."
+      game_footage:
+        verdict: unspecified
+        summary: "Gameplay videos and streams are not addressed on this page."
+      official_art:
+        verdict: unspecified
+        summary: "Direct use of official assets is not addressed on this page."
+      official_voice:
+        verdict: unspecified
+        summary: "Voice use is not addressed on this page."
+      official_music:
+        verdict: unspecified
+        summary: "Music use is not addressed on this page."
+      commissions:
+        verdict: unspecified
+        summary: "Paid commissions are not addressed."
+      fan_games:
+        verdict: unspecified
+        summary: "Fan games are not addressed."
+      ai_generated_content:
+        verdict: unspecified
+        summary: "AI generation is not mentioned."
+      ai_training_voice_clone:
+        verdict: unspecified
+        summary: "AI training and voice cloning are not mentioned."

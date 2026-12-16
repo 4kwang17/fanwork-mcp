@@ -1,0 +1,93 @@
+# Shared Japanese guideline published by 株式会社COGNOSPHERE on HoYoLAB.
+# Included by genshin_impact.yaml, honkai_star_rail.yaml and zenless_zone_zero.yaml.
+id: cognosphere_jp
+regions: [JP]
+title: "二次創作に関するガイドライン"
+publisher: "株式会社COGNOSPHERE"
+scope: publisher-wide
+page_updated: "制定日 2020年7月22日 / 最終更新日 2024年7月25日 (printed on the page)"
+applicability_note: >-
+  Posted on HoYoLAB by the Japanese Honkai Impact 3rd account. Its text says it covers the games and
+  content distributed by 株式会社COGNOSPHERE and applies to activity in Japan. The Global guides for
+  Honkai: Star Rail and Zenless Zone Zero exclude the Japanese versions; whether each title also has its
+  own Japanese guideline was not confirmed on 2026-12-16.
+sources:
+  - url: "https://www.hoyolab.com/article/1075362"
+    lang: ja
+    fetch: hoyolab
+credits:
+  - text: "二次創作 (fan work) — state with the work that it is a fan work."
+    quote: {lang: ja, text: "前項のいずれかの活動を行う際は二次創作であることを創作物と共に明記してください。"}
+prohibited_content:
+  - {lang: ja, text: "有償無償に関わらず、事業性の高い営利目的での利用"}
+  - {lang: ja, text: "法令もしくは公序良俗に反するもの又はそのおそれのあるもの（反社会的な表現を含みます。）"}
+rules:
+  non_commercial_fan_works:
+    verdict: conditional
+    summary: "Individuals and unincorporated groups may make, exhibit, distribute and publish fan works for non-profit purposes only; cost recovery counts as non-profit."
+    conditions: ["individual or group without legal personality", "non-profit (cost recovery allowed)", "activity in Japan"]
+    quotes:
+      - {lang: ja, text: "個人または法人格のない団体は、非営利目的に限り、当社らのゲームを題材とした二次創作物の制作、展示、頒布および公開をすることができます。"}
+      - {lang: ja, text: "原材料費等の制作にかかった費用程度の対価を得る場合も非営利目的の範囲内とします。"}
+  monetized_video:
+    verdict: conditional
+    summary: "Let's-play streams and video uploads are free regardless of profit. Other fan works are limited to non-profit purposes; ad revenue on non-gameplay fan videos is not addressed."
+    conditions: ["counts as ゲーム実況 (let's-play) streaming or video", "none of the prohibited items"]
+    quotes:
+      - {lang: ja, text: "ゲーム実況配信及び動画投稿（これに関しては、以下の禁止事項に抵触しない限り、営利目的・非営利目的を問わず、自由に行っていただいて構いません。）"}
+  game_footage:
+    verdict: conditional
+    summary: "Allowed inside let's-play streams/videos. Direct secondary use of official video is in the prohibited list."
+    transformative_verdict: conditional
+    copy_verdict: prohibited
+    quotes:
+      - {lang: ja, text: "ゲーム実況配信及び動画投稿（これに関しては、以下の禁止事項に抵触しない限り、営利目的・非営利目的を問わず、自由に行っていただいて構いません。）"}
+      - {lang: ja, text: "公式作品 (イラスト、動画、音声、楽曲、ロゴ、マーク、漫画、等)を直接二次利用すること(著作権侵害)あるいはスキャン・トレース等を行い使用すること"}
+  official_art:
+    verdict: prohibited
+    summary: "Direct secondary use, scanning or tracing of official works (illustrations, logos, manga...) is prohibited."
+    transformative_verdict: conditional
+    copy_verdict: prohibited
+    quotes:
+      - {lang: ja, text: "公式作品 (イラスト、動画、音声、楽曲、ロゴ、マーク、漫画、等)を直接二次利用すること(著作権侵害)あるいはスキャン・トレース等を行い使用すること"}
+  official_voice:
+    verdict: prohibited
+    summary: "Direct secondary use of official audio is prohibited (outside let's-play videos)."
+    transformative_verdict: conditional
+    copy_verdict: prohibited
+    quotes:
+      - {lang: ja, text: "公式作品 (イラスト、動画、音声、楽曲、ロゴ、マーク、漫画、等)を直接二次利用すること(著作権侵害)あるいはスキャン・トレース等を行い使用すること"}
+  official_music:
+    verdict: prohibited
+    summary: "Direct secondary use of official music is prohibited (outside let's-play videos)."
+    transformative_verdict: conditional
+    copy_verdict: prohibited
+    quotes:
+      - {lang: ja, text: "公式作品 (イラスト、動画、音声、楽曲、ロゴ、マーク、漫画、等)を直接二次利用すること(著作権侵害)あるいはスキャン・トレース等を行い使用すること"}
+  merch_sales:
+    verdict: conditional
+    summary: "Doujinshi may be made, exhibited, distributed (頒布) and published on a non-profit basis. For goods the permitted list says 制作・展示・公開 (make, exhibit, publish) and does not list distribution or sale. Counterfeits of official goods are prohibited."
+    conditions: ["non-profit (cost recovery only)", "goods: sale/distribution not in the permitted list — ask first"]
+    quotes:
+      - {lang: ja, text: "イラスト、マンガ、小説などの同人誌の制作、展示、頒布、公開"}
+      - {lang: ja, text: "当社コンテンツのグッズ、モチーフ料理等の制作、展示、公開"}
+  commissions:
+    verdict: unspecified
+    summary: "Paid commissions are not addressed."
+  corporate_use:
+    verdict: conditional
+    summary: "Companies and incorporated groups are handled case by case and must contact the company first."
+    conditions: ["prior inquiry"]
+    quotes:
+      - {lang: ja, text: "法人格のある企業・団体による二次創作活動、または本ガイドラインの判断基準を超える二次創作活動については、個別に対応しますので、事前に当社にお問い合わせください。"}
+  fan_games:
+    verdict: unspecified
+    summary: "Fan games are not mentioned."
+  ai_generated_content:
+    verdict: unspecified
+    summary: "AI generation is not mentioned in the guideline text read on 2026-12-16."
+  ai_training_voice_clone:
+    verdict: unspecified
+    summary: "AI training and voice cloning are not mentioned. Direct secondary use of official audio is prohibited in general (shown as related context)."
+    related:
+      - {lang: ja, text: "公式作品 (イラスト、動画、音声、楽曲、ロゴ、マーク、漫画、等)を直接二次利用すること(著作権侵害)あるいはスキャン・トレース等を行い使用すること", why: "general rule on official audio; not an AI rule"}

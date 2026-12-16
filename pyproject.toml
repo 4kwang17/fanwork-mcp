@@ -1,0 +1,36 @@
+[project]
+name = "fanwork-mcp"
+version = "0.1.0"
+description = "MCP server: find subculture character resources (SchaleDB, Danbooru, wikis, hololive) and check official fan-work (二次創作 / 2차 창작) guidelines before you publish or monetise."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Kwanghee Choi" }]
+requires-python = ">=3.12"
+keywords = ["mcp", "fan-work", "doujin", "guidelines", "blue-archive", "hololive", "danbooru"]
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "httpx>=0.29.0",
+    "mcp>=2.3,<3",
+    "platformdirs>=4.15.1",
+    "playwright>=1.66.0",
+    "pyyaml>=6.0.5",
+]
+
+[project.scripts]
+fanwork-mcp = "fanwork_mcp.server:main"
+
+[project.urls]
+Repository = "https://github.com/4kwang17/fanwork-mcp"
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

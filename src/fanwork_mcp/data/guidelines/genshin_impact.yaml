@@ -1,0 +1,139 @@
+# Genshin Impact fan-work rules.
+# Quotes copied from the official HoYoLAB posts in `sources` on the `retrieved` date.
+# The video/fan-creation rules were found only in the Traditional Chinese (zh-tw) "常見法律問題"
+# post (French and Indonesian versions exist too); English glosses in `summary` are this project's.
+id: genshin_impact
+names: {en: "Genshin Impact", ja: "原神", ko: "원신"}
+aliases: ["genshin", "原神", "원신", "げんしん", "genshin impact"]
+kind: game
+retrieved: "2026-12-16"
+status: verified
+rights_holders:
+  - "HoYoverse (posts by the Genshin Impact Project Team; legal notice text reads \"© All rights reserved by miHoYo\")"
+summary: >-
+  Global (excluding mainland China): fan works non-commercial with a legal notice; videos may earn money
+  only via platform partner programs; voice/music materials non-commercial only; online merch up to 500
+  units (individuals) or 200 (groups) per item without declaration.
+search:
+  danbooru_copyright: [genshin_impact]
+  wiki_api: "https://genshin-impact.fandom.com/api.php"
+  official_links:
+    - {label: "Official site", url: "https://genshin.hoyoverse.com/"}
+    - {label: "Merchandising Authorization (HoYoLAB)", url: "https://www.hoyolab.com/article/1372702"}
+
+documents:
+  - id: genshin_legal_faq_zh_tw
+    regions: [GLOBAL]
+    title: "常見法律問題 (Genshin Impact legal FAQ, zh-tw)"
+    publisher: "Genshin Impact Official (HoYoLAB)"
+    scope: title
+    page_updated: "posted 2021-01-20"
+    applicability_note: >-
+      Read in Traditional Chinese; the same FAQ exists in French (https://www.hoyolab.com/article/142895) and
+      Indonesian (https://www.hoyolab.com/article/143067). An English version was not located on 2026-12-16.
+      Scope stated in the post: the Genshin Impact project excluding the Chinese mainland.
+    sources:
+      - url: "https://www.hoyolab.com/article/143098"
+        lang: zh-tw
+        fetch: hoyolab
+    credits:
+      - text: "© All rights reserved by miHoYo. Other properties belong to their respective owners."
+        note: "The FAQ asks for this legal notice on fan creations."
+        quote: {lang: zh-tw, text: "「© All rights reserved by miHoYo. Other properties belong to their respective owners.」"}
+    prohibited_content: []
+    rules:
+      non_commercial_fan_works:
+        verdict: allowed
+        summary: "Non-commercial personal use is not prohibited (excluding simple reposts); place the miHoYo legal notice."
+        conditions: ["non-commercial personal use", "legal notice placed", "not a simple repost"]
+        quotes:
+          - {lang: zh-tw, text: "米哈遊並不禁止非商業化的個人使用。"}
+      monetized_video:
+        verdict: conditional
+        summary: "Videos and streams with in-game footage may earn money only through partner programs on YouTube, Twitch or other video/image sharing sites; any other profit method is not allowed."
+        conditions: ["platform partner program only", "add your own creativity", "do not imply endorsement"]
+        quotes:
+          - {lang: zh-tw, text: "米哈遊目前指定的獲利方法限於「YouTube、Twitch或其他影片圖像共享網站上的合作夥伴計劃」；任何除此之外的其他獲利方式概不允許。"}
+      game_footage:
+        verdict: conditional
+        summary: "Videos containing in-game footage must add your own creativity and opinions; pure reposts of trailers, soundtracks, gameplay sequences or art collections are not covered."
+        conditions: ["add your own creativity and opinions"]
+        transformative_verdict: conditional
+        copy_verdict: prohibited
+        quotes:
+          - {lang: zh-tw, text: "您的影片創作如包含《原神》遊戲內鏡頭，請務必加入自己的創意、觀點。"}
+      official_art:
+        verdict: conditional
+        summary: "Splitting game content into single materials (visual, sound, in-game elements) to make money is not allowed."
+        transformative_verdict: conditional
+        copy_verdict: prohibited
+        quotes:
+          - {lang: zh-tw, text: "此外，您不得將我們的專案內容拆分為單一素材（視覺、聲音、遊戲內元素等）進行盈利。"}
+      official_voice:
+        verdict: conditional
+        summary: "Character voice lines, character songs, game music and sound samples are limited to personal non-commercial use with the legal notice; voice-actor rights must be confirmed with the voice actors yourself."
+        conditions: ["non-commercial personal use only", "legal notice placed", "confirm with the voice actors"]
+        flags: [non_commercial_only]
+        quotes:
+          - {lang: zh-tw, text: "若您進行二次創作使用的《原神》素材為遊戲中的角色配音/角色樂曲、遊戲音樂、聲音樣本等，請注意，該使用應僅限於個人的非商業使用"}
+          - {lang: zh-tw, text: "且您的使用如涉及配音人員的授權，提請自行與該遊戲角色配音人員確認。"}
+      official_music:
+        verdict: conditional
+        summary: "Game music is limited to personal non-commercial use; music works containing Genshin music may not be sold or distributed commercially."
+        conditions: ["non-commercial personal use only", "legal notice placed"]
+        flags: [non_commercial_only]
+        quotes:
+          - {lang: zh-tw, text: "若您進行二次創作使用的《原神》素材為遊戲中的角色配音/角色樂曲、遊戲音樂、聲音樣本等，請注意，該使用應僅限於個人的非商業使用"}
+          - {lang: zh-tw, text: "您不得以商業目的出售或分發（包括但不限於實體唱片、數位版等任何形式）任何包含《原神》音樂、角色樂曲等內容的音樂作品"}
+      ai_generated_content:
+        verdict: unspecified
+        summary: "AI generation is not mentioned."
+      ai_training_voice_clone:
+        verdict: unspecified
+        summary: "AI training and voice cloning are not mentioned; the non-commercial limit and voice-actor confirmation for character voices are related context."
+        related:
+          - {lang: zh-tw, text: "且您的使用如涉及配音人員的授權，提請自行與該遊戲角色配音人員確認。", why: "rule on character voice use; it does not mention AI"}
+
+  - id: genshin_merch_authorization
+    regions: [GLOBAL]
+    title: "Important Information on Merchandising Authorization"
+    publisher: "Genshin Impact Official (HoYoLAB)"
+    scope: title
+    page_updated: "posted 2021-11-09 (replaces the May 2021 Overseas Fan-Made Merchandising Guide, https://www.hoyolab.com/article/381519)"
+    sources:
+      - url: "https://www.hoyolab.com/article/1372702"
+        lang: en
+        fetch: hoyolab
+    credits:
+      - text: "Authorized merchandise: the words \"fan-made merchandise\" must be clearly visible on the product page."
+        quote: {lang: en, text: "1. The words \"fan-made merchandise\" must be clearly visible on the product page."}
+    prohibited_content:
+      - {lang: en, text: "2) Commercial practices of selling products under the guise of the official name is strictly prohibited."}
+      - {lang: en, text: "3) Commercial practices such as counterfeiting of official merchandise or other derivatives (identical or similar to official merchandise, etc.) is strictly prohibited."}
+    rules:
+      merch_sales:
+        verdict: conditional
+        summary: "Light hobby merchandise sold online needs no declaration up to 500 units per item for an individual content creator, or 200 for a group; above that, apply for authorization (genshin_brand@hoyoverse.com). Figures intended for sale always need authorization. Fan novels need no declaration, for profit or not."
+        conditions: ["individual: up to 500 units per item", "group: up to 200 units per item", "figures/Nendoroid-style items: authorization before sale", "no official source material"]
+        thresholds: {individual: 500, group: 200, inclusive: true}
+        quotes:
+          - {lang: en, text: "3) Light hobby merchandise products created and offered for sale online by individuals are not subject to any declaration when the quantity of products does not exceed 500 units (inclusive of 500 units); if this number exceeds 500 units, an application for prior authorization through official channels is required."}
+          - {lang: en, text: "2) Light hobby merchandise products created and offered for sale online by a fan group are not subject to any declaration when the quantity of products does not exceed 200 units (inclusive of 200 units); if this number exceeds 200 units, an application for prior authorization through official channels is required."}
+          - {lang: en, text: "4) Fan-made figures/Nendoroid plastic figures/capsule toys/resin dolls etc. (collectively referred to as \"Figures\" in Article II) need to be officially declared for authorization if their use is intended for sale."}
+      official_art:
+        verdict: prohibited
+        summary: "Direct use, retouching or partial modification of official source materials in merchandise or product pages is strictly prohibited."
+        quotes:
+          - {lang: en, text: "1) Direct use, retouching, or partial modifications of official source materials used in fan-made merchandise or creation of product detail page material is strictly prohibited."}
+      corporate_use:
+        verdict: prohibited
+        summary: "Production, sale or wholesale of fan merchandise in the name of a company, studio or other legal entity is strictly prohibited."
+        quotes:
+          - {lang: en, text: "The production, sale, wholesale production or other for-profit activities involving fan-made merchandising in the name of any company, studio or other legal entity, regardless of whether it is online or offline is strictly prohibited."}
+      commissions:
+        verdict: unspecified
+        summary: "Commissioned source material is a declaration category for groups selling merch; paid commissions as such are not addressed."
+        related:
+          - {lang: en, text: "Source material that has been commissioned or authorized (whether paid or unpaid).", why: "definition used for group merch declarations"}
+
+  - include: cognosphere_jp
