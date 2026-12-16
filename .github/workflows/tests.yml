@@ -1,0 +1,27 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      # ffprobe is used by the stdio smoke test; Google Chrome is preinstalled on GitHub's Ubuntu runners
+      # and is picked up through Playwright's "chrome" channel, so no browser download is needed.
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Install the project
+        run: uv sync --frozen
+      # All tests are offline: the resolver tests monkeypatch every HTTP call and fail on a real one.
+      # Live checks (scripts/make_snapshots.py, scripts/eval_resolve.py) are not run in CI.
+      - name: Run tests
+        run: uv run pytest -q

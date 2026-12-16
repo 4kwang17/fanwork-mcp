@@ -1,0 +1,33 @@
+name: Coverage request or feature
+description: Add an IP, a region document, an activity, or a tool feature.
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - New IP / work
+        - Missing or newer official document for a covered IP
+        - New activity or rule
+        - Tool or output feature
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What and why
+      description: For coverage, name the work and the rights holder, and say which activities you need checked.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Official sources
+      description: |
+        Links to the rights holder's own guideline pages or notices (official site, official news post,
+        official account). Fan wikis and summary sites are useful leads but are not cited by the knowledge base.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else

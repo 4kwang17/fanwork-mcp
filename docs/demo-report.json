@@ -48,7 +48,8 @@
      "url": "https://bluearchive.jp/fankit/guidelines",
      "scope": "title",
      "applicability_note": null,
-     "page_updated": null
+     "page_updated": null,
+     "scope_quotes": []
     }
    ],
    "activities": [
@@ -88,10 +89,10 @@
      "by_document": [
       {
        "document": "yostar_jp",
-       "rule": "ai_training_voice_clone",
+       "rule": "ai_voice_clone",
        "verdict": "unspecified",
        "base_verdict": "unspecified",
-       "summary": "AI training and voice cloning are not mentioned. The general prohibition on sampling official audio is shown as related context, not as an AI rule.",
+       "summary": "Voice cloning is not mentioned. The general prohibition on sampling official audio is shown as related context, not as an AI rule.",
        "conditions": [],
        "quotes": [],
        "related": [
@@ -166,12 +167,13 @@
    "documents": [
     {
      "id": "nexon_game_ip_guide",
-     "title": "Nexon Game IP Guide for content developers",
-     "publisher": "Nexon Korea Corporation",
-     "url": "https://m.nexon.com/terms/716",
+     "title": "넥슨 게임 IP 사용 가이드 (2024-09-13) / Nexon Game IP Guide for content developers (English page)",
+     "publisher": "Nexon Korea Corporation (㈜넥슨코리아)",
+     "url": "https://member.nexon.com/policy/policywrapper.aspx?policytype=37&date=20240913&policypage=true",
      "scope": "publisher-wide",
-     "applicability_note": "Not Blue Archive-specific. No Blue Archive fan-work guideline was found on the official KR community (notices searched for 창작) or the Global site on 2026-12-16. This NEXON-wide guide is used because the KR operation policy (https://m.nexon.com/terms/634) states that Blue Archive is serviced by NEXON Korea. A separate NEXON America version (https://m.nexon.com/terms/1037) additionally allows selling merchandise at NEXON-hosted or permitting events; it is not applied here.",
-     "page_updated": null
+     "applicability_note": "Not Blue Archive-specific: NEXON Korea's guide for all its games, used because no Blue Archive guideline was found on the KR community or Global site (2026-12-16). Verdicts follow the current Korean text (2024-09-13). The English page m.nexon.com/terms/716 (undated) lacks ⑤3 (goods at events NEXON officially hosts), ⑥2 (AI-made UGC) and ⑨ (NEXON Open API); read alone it would make merch prohibited and AI unaddressed. Both texts are issued by Nexon Korea Corporation, so both apply to KR and GLOBAL as one document, the Korean wording deciding where they differ. NEXON America's version (terms/1037, read 2026-12-17) also has the event exception. The KR operation policy (terms/634) says Blue Archive is serviced by NEXON Korea.",
+     "page_updated": "Korean text 2024-09-13 (latest of four dated versions); English page undated",
+     "scope_quotes": []
     }
    ],
    "activities": [
@@ -186,12 +188,29 @@
        "rule": "monetized_video",
        "verdict": "allowed",
        "base_verdict": "allowed",
-       "summary": "Advertising revenue and donations are allowed when the UGC is uploaded to platforms anyone can access for free (YouTube, Twitch, Facebook...).",
+       "summary": "Ad revenue and donations are allowed when the UGC is posted on platforms anyone can watch for free (the Korean text names YouTube, CHZZK and AfreecaTV; the English page YouTube, Twitch and Facebook). Any other way of earning money from UGC is forbidden, and so is taking production fees or sponsorship (협찬금) for making it.",
        "conditions": [
-        "free-to-access platform",
-        "attribution with the game's YouTube channel link"
+        "free-to-view platform",
+        "ad and donation revenue only",
+        "no production fee or sponsorship for making it",
+        "credit the source"
        ],
        "quotes": [
+        {
+         "text": "창작자는 누구나 무료로 볼 수 있는 콘텐츠 플랫폼(유튜브, 치지직, 아프리카TV 등)에 UGC를 게재하여 광고 및 후원금 수익을 얻을 수 있습니다.",
+         "lang": "ko",
+         "url": "https://member.nexon.com/policy/policywrapper.aspx?policytype=37&date=20240913&policypage=true"
+        },
+        {
+         "text": "단, UGC를 활용하여 광고 및 후원금이 아닌 다른 방식으로 수익을 얻는 행위는 금지됩니다.",
+         "lang": "ko",
+         "url": "https://member.nexon.com/policy/policywrapper.aspx?policytype=37&date=20240913&policypage=true"
+        },
+        {
+         "text": "UGC 제작 시 제작에 대한 대가로 제작비, 협찬금 등 타인에게 금전적 보상을 요구하거나 받아서는 안 됩니다.",
+         "lang": "ko",
+         "url": "https://member.nexon.com/policy/policywrapper.aspx?policytype=37&date=20240913&policypage=true"
+        },
         {
          "text": "You may collect advertising revenues or donations by uploading your UGC to content platforms (e.g., YouTube, Twitch, Facebook, etc.) that anyone can access for free.",
          "lang": "en",
@@ -206,17 +225,26 @@
     {
      "activity": "ai_voice_clone",
      "label": "AI voice clone of a character",
-     "verdict": "unspecified",
-     "risk": "unknown — not covered; ask the rights holder",
+     "verdict": "conditional",
+     "risk": "medium — conditions apply",
      "by_document": [
       {
        "document": "nexon_game_ip_guide",
-       "rule": "ai_training_voice_clone",
-       "verdict": "unspecified",
-       "base_verdict": "unspecified",
-       "summary": "AI training and voice cloning are not mentioned.",
-       "conditions": [],
-       "quotes": [],
+       "rule": "ai_voice_clone",
+       "verdict": "conditional",
+       "base_verdict": "conditional",
+       "summary": "Voice cloning is not named, but ⑥2 applies to any UGC made with AI and names voice rights (음성권): a synthetic character voice must not infringe the voice owner's (e.g. the voice actor's) rights, and their consent must be obtained where it is needed. The English page has no AI clause.",
+       "conditions": [
+        "respect the voice owner's voice and publicity rights; obtain their consent where it is needed",
+        "all other UGC rules apply"
+       ],
+       "quotes": [
+        {
+         "text": "인공지능(AI)을 활용하여 UGC를 제작하는 경우 타인의 개인정보, 음성권, 초상권, 퍼블리시티권 등 제3자의 권리를 침해하지 않아야 하며, 권리 주체의 동의가 필요한 경우에는 직접 그 동의 또는 허락을 받아야 합니다.",
+         "lang": "ko",
+         "url": "https://member.nexon.com/policy/policywrapper.aspx?policytype=37&date=20240913&policypage=true"
+        }
+       ],
        "related": [],
        "engine_notes": []
       }
@@ -233,10 +261,17 @@
        "rule": "official_voice",
        "verdict": "unspecified",
        "base_verdict": "unspecified",
-       "summary": "Voice audio is not mentioned anywhere in the guide.",
+       "summary": "Voice audio is not named. The ad-revenue exception covers UGC that uses game audio (게임 음원) as-is, but the English page renders 음원 as 'game soundtracks', so whether character voice lines count is not stated.",
        "conditions": [],
        "quotes": [],
-       "related": [],
+       "related": [
+        {
+         "text": "이에는 게임 음원을 그대로 사용하여 제작한 UGC도 포함됩니다.",
+         "lang": "ko",
+         "url": "https://member.nexon.com/policy/policywrapper.aspx?policytype=37&date=20240913&policypage=true",
+         "why": "게임 음원 (game audio / sound source) is translated as 'game soundtracks' on the English page; voice lines are not named"
+        }
+       ],
        "engine_notes": []
       }
      ]
@@ -246,34 +281,49 @@
    "required_credits": [
     {
      "document": "nexon_game_ip_guide",
-     "text": "Source: NEXON / Blue Archive — https://www.youtube.com/channel/UCj0iColXMAjPA92rH-AXVGQ (KR) or https://www.youtube.com/channel/UCsrnDYrkovQhCCE8kwKcvKQ (Global)",
-     "note": "Channel URLs are the ones linked from the official KR community and Global site.",
+     "text": "출처: 넥슨, 블루 아카이브 / Source: NEXON, Blue Archive — YouTube https://www.youtube.com/channel/UCj0iColXMAjPA92rH-AXVGQ (KR) or https://www.youtube.com/channel/UCsrnDYrkovQhCCE8kwKcvKQ (Global)",
+     "note": "Every UGC must name the source (NEXON and the game title). The English page also asks for a link to the game's YouTube channel. Channel URLs are the ones linked from the official KR community and Global site.",
      "quote": {
-      "text": "When you publish your UGC, please attribute the source (Nexon and the title of the respective game). In particular, please be sure to include a link to the relevant game's YouTube Channel",
-      "lang": "en",
-      "url": "https://m.nexon.com/terms/716"
+      "text": "UGC를 공개할 때는 반드시 그 출처(넥슨 및 해당 게임명)을 명시해 주시기 바랍니다.",
+      "lang": "ko",
+      "url": "https://member.nexon.com/policy/policywrapper.aspx?policytype=37&date=20240913&policypage=true"
      }
     },
     {
      "document": "nexon_game_ip_guide",
-     "text": "When game soundtracks are used: link NECORD Music's YouTube channel.",
+     "text": "게임 음원 사용 시: 게임 유튜브 채널 또는 네코드뮤직(NECORD Music) 유튜브 채널 링크 / When game audio is used: link the game's YouTube channel or NECORD Music's YouTube channel.",
      "note": null,
      "quote": {
-      "text": "or NECORD Music's YouTube Channel when using any soundtracks from Nexon games.",
-      "lang": "en",
-      "url": "https://m.nexon.com/terms/716"
+      "text": "특히, 게임 음원은 관련 게임의 유튜브 채널(없을 경우 관련 해당 게임명) 또는 네코드뮤직 유튜브 채널을 링크형태로 기재해 주시기 바랍니다.",
+      "lang": "ko",
+      "url": "https://member.nexon.com/policy/policywrapper.aspx?policytype=37&date=20240913&policypage=true"
      }
     }
    ],
    "credit_notes": [],
    "prohibited_content": [
     {
-     "text": "Expression of political position or viewpoint.",
-     "lang": "en",
-     "url": "https://m.nexon.com/terms/716"
+     "text": "특정한 정치적, 종교적 견해나 입장을 나타내는 내용",
+     "lang": "ko",
+     "url": "https://member.nexon.com/policy/policywrapper.aspx?policytype=37&date=20240913&policypage=true"
     },
     {
-     "text": "Obscenity and any explicit or implicit sexual overtones unwelcomed or considered inappropriate by others.",
+     "text": "음란하거나 타인에게 성적 수치심을 유발시킬 수 있는 내용",
+     "lang": "ko",
+     "url": "https://member.nexon.com/policy/policywrapper.aspx?policytype=37&date=20240913&policypage=true"
+    },
+    {
+     "text": "모든 연령층이 볼 수 없는 내용",
+     "lang": "ko",
+     "url": "https://member.nexon.com/policy/policywrapper.aspx?policytype=37&date=20240913&policypage=true"
+    },
+    {
+     "text": "넥슨의 공식 콘텐츠로 오인될 수 있는 내용으로 UGC를 제작하거나 배포해서는 안 됩니다.",
+     "lang": "ko",
+     "url": "https://member.nexon.com/policy/policywrapper.aspx?policytype=37&date=20240913&policypage=true"
+    },
+    {
+     "text": "Expression of political position or viewpoint.",
      "lang": "en",
      "url": "https://m.nexon.com/terms/716"
     },
@@ -291,13 +341,35 @@
   }
  ],
  "caveats": [
-  "nexon_game_ip_guide: publisher-wide document, not specific to this title. Not Blue Archive-specific. No Blue Archive fan-work guideline was found on the official KR community (notices searched for 창작) or the Global site on 2026-12-16. This NEXON-wide guide is used because the KR operation policy (https://m.nexon.com/terms/634) states that Blue Archive is serviced by NEXON Korea. A separate NEXON America version (https://m.nexon.com/terms/1037) additionally allows selling merchandise at NEXON-hosted or permitting events; it is not applied here."
+  "nexon_game_ip_guide: publisher-wide document, not specific to this title. Not Blue Archive-specific: NEXON Korea's guide for all its games, used because no Blue Archive guideline was found on the KR community or Global site (2026-12-16). Verdicts follow the current Korean text (2024-09-13). The English page m.nexon.com/terms/716 (undated) lacks ⑤3 (goods at events NEXON officially hosts), ⑥2 (AI-made UGC) and ⑨ (NEXON Open API); read alone it would make merch prohibited and AI unaddressed. Both texts are issued by Nexon Korea Corporation, so both apply to KR and GLOBAL as one document, the Korean wording deciding where they differ. NEXON America's version (terms/1037, read 2026-12-17) also has the event exception. The KR operation policy (terms/634) says Blue Archive is serviced by NEXON Korea."
  ],
  "staleness": {
-  "retrieved": "2026-12-16",
+  "retrieved": "2026-12-17",
   "days_since_retrieval": 0,
   "stale": false
  },
  "verdict_order": "prohibited > unspecified > conditional > allowed (a region or report takes its worst row)",
- "disclaimer": "Not legal advice. This report matches your described activities against short excerpts of the official fan-work guidelines as they read on the retrieval date. Guidelines change, local law and platform rules also apply, and rights holders decide individual cases. Read the linked pages and, for anything commercial, ask the rights holder."
+ "disclaimer": "Not legal advice. This report matches your described activities against short excerpts of the official fan-work guidelines as they read on the retrieval date. Guidelines change, local law and platform rules also apply, and rights holders decide individual cases. Read the linked pages and, for anything commercial, ask the rights holder.",
+ "name_resolution": {
+  "query": "Hoshino",
+  "status": "resolved",
+  "matched_by": [
+   "schaledb",
+   "danbooru_wiki_other_names",
+   "danbooru_tag_name"
+  ],
+  "danbooru_post_count": 16266,
+  "danbooru_copyright": "blue_archive",
+  "evidence": {
+   "rule": "Exact-name matches ranked by Danbooru posts; a match resolves only with at least 4x the posts of the best match from another franchise.",
+   "top": {
+    "danbooru_tag": "hoshino_(blue_archive)",
+    "posts": 16266,
+    "copyright": "blue_archive"
+   },
+   "best_other_franchise": null
+  },
+  "other_matches": [],
+  "errors": []
+ }
 }

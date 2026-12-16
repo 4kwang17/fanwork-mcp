@@ -1,52 +1,108 @@
 # fanwork-mcp
 
-An MCP server for fan creators (二次創作 / 2차 창작). It finds a character's resources across subculture databases and checks the official fan-work guidelines of the IP before you publish or monetise.
+**Ask "may I do this with that IP, in that region?" and get one verdict per activity. Each verdict quotes the rights
+holder's own guideline page word for word. fanwork-mcp is an MCP server for 二次創作 / 2차 창작 that covers 9
+Japanese and Korean game and VTuber IPs.**
 
-![Rendered review sheet: Blue Archive character, monetised YouTube Shorts with an AI voice clone](docs/demo-report.png)
+![二次創作ルール早見表: 9 IPs, 15 region groups and 15 activities, one ink stamp per cell](docs/rules-at-a-glance.png)
 
-The sheet above was produced by this server through a real MCP stdio call ([`scripts/render_demo.py`](scripts/render_demo.py)). This is the call:
+<sub>This image is real output: `compare_ips(render=true)` called over MCP stdio by
+[`scripts/render_grid.py`](scripts/render_grid.py), with `FANWORK_TODAY=2026-12-17`. 可 = allowed, 条件 =
+conditional, 不可 = prohibited, なし = not addressed in the recorded documents (this is not permission). † marks a
+verdict that changes once the same project is monetised. ※ marks a verdict that rests on a document not scoped to
+that title alone, or one with an applicability note. Every cell that isn't なし names its document, rule and quote
+URL in [`docs/rules-at-a-glance.json`](docs/rules-at-a-glance.json).</sub>
+
+```bash
+claude mcp add fanwork -- uvx --from git+https://github.com/4kwang17/fanwork-mcp fanwork-mcp
+```
+
+## One call, one review sheet
 
 ```text
 check_use_case(ip_or_character="Hoshino",
-               activities=["monetized_shorts", "ai_voice_clone", "uses_official_voice"],
-               render=true)
+               activities=["monetized_shorts", "ai_voice_clone", "uses_official_voice"], render=true)
 ```
 
-The structured JSON for the same call is in [`docs/demo-report.json`](docs/demo-report.json). A prompt like *"I want to post monetised Shorts of Hoshino from Blue Archive with an AI voice. Check the fan-work rules and render the review sheet."* should lead an MCP client to that call. The sheet itself was rendered from the tool call shown above, not from that prompt.
+| Region group (deciding document) | `monetized_shorts` | `ai_voice_clone` | `uses_official_voice` |
+|---|---|---|---|
+| JP ([Yostar guideline](https://bluearchive.jp/fankit/guidelines)) | conditional | unspecified | **prohibited**: 「直接的にコンテンツの素材（イラスト、動画、音声、楽曲等）をコピー、スキャン、サンプリング、トレース等で使用するなど、創作性が無いまたは低いもの」 |
+| KR / GLOBAL ([NEXON Korea guide, 2024-09-13](https://member.nexon.com/policy/gameipguide.aspx)) | allowed | **conditional**: ⑥2 「인공지능(AI)을 활용하여 UGC를 제작하는 경우 … 음성권, 초상권, 퍼블리시티권 등 제3자의 권리를 침해하지 않아야 하며, 권리 주체의 동의가 필요한 경우에는 직접 그 동의 또는 허락을 받아야 합니다.」 | unspecified |
 
-What the demo shows:
+"Hoshino" resolves to Takanashi Hoshino (Blue Archive), who has 16,266 Danbooru posts. No same-name character from
+another franchise comes within the 4× margin. The overall verdict is `prohibited`, from the JP row. The tool also returns
+a stamped review sheet ([full size](docs/demo-report.png), produced by
+[`scripts/render_demo.py`](scripts/render_demo.py)) and the JSON ([`docs/demo-report.json`](docs/demo-report.json)):
 
-- "Hoshino" resolves through SchaleDB to Takanashi Hoshino in Blue Archive.
-- Japan is covered by Yostar's own guideline. Let's-play videos may earn money there. Sampling official voice audio into a fan work with low creativity is on Yostar's prohibited list. AI is not mentioned.
-- Korea and Global have no Blue Archive-specific guideline that could be found. The NEXON-wide Game IP Guide is applied and flagged as publisher-wide. Under it, ad revenue on free platforms is allowed, and voice and AI are not addressed.
+<a href="docs/demo-report.png"><img src="docs/demo-report.png" width="640" alt="Fan-Work Rights Review Sheet for Takanashi Hoshino: JP and KR / GLOBAL sections with ink stamps and quoted grounds"></a>
 
-## What it does
+## Why this exists
 
-| Part | What you get |
-|---|---|
-| **Character search** | Takes KR/JP/EN names and aliases. Sources are SchaleDB (Blue Archive students), hololive's official talent list, and Danbooru wiki "other names" plus tag search. Each match gives the IP, names in three languages, the Danbooru tag and the post count. |
-| **Resources** | Official links for the IP. For hololive talents, the official talent page with its YouTube and X links. SchaleDB profile data (school, club, voice actor, illustrator, costume variants). A wiki page with a short attributed excerpt. Danbooru tag info with links to `rating:g` sample posts and the artists' original sources. Pixiv tag-search links. **Links and metadata only. Images are never downloaded or re-hosted.** |
-| **Guideline knowledge base** | One YAML file per IP ([`src/fanwork_mcp/data/guidelines/`](src/fanwork_mcp/data/guidelines)). Each records the rights holder, the official URL for each region, the retrieval date (2026-12-16), and short verbatim excerpts with their source URL for every rule. Anything a guideline does not address is recorded as `unspecified`. |
-| **Checker** | Gives a per-activity verdict: `allowed`, `conditional`, `prohibited` or `unspecified`. Each verdict comes with the cited excerpt and URL, conditions, engine notes, the required credit text, prohibited-content clauses, a staleness warning after 180 days and a not-legal-advice disclaimer. It can also render the stamped review sheet as a PNG. |
-| **Refresh** | Re-fetches the official pages and compares a SHA-256 of the normalised guideline text with the shipped snapshot. It checks that every quoted excerpt is still on the page, and from the second run on it shows a unified diff. No LLM is involved. |
+A fan-made Short, a doujin booth, a VTuber clip channel or an AI-voice parody each has to answer the same question
+before it goes public: what does the rights holder allow, and where? The answer is spread across official pages in
+three languages. It differs by region (Blue Archive: Yostar in JP, NEXON in KR) and changes without notice. Agent
+pipelines that publish content need the answer as data, not as a web page.
 
-The server makes **no LLM calls and uses no paid APIs**. The client model decides what to check and can pass its own judgement through structured inputs: `transformative` (was official material creatively transformed or copied as-is?), `creator_type` and `merch_units`. Without those inputs, the rules recorded in the knowledge base apply as written.
+fanwork-mcp is a deterministic checker for those pipelines and for developer-creators:
+
+- **A cited verdict per activity and region.** Each verdict is `allowed`, `conditional`, `prohibited` or
+  `unspecified`, with the verbatim official excerpt, its URL, the conditions and the credit line.
+- **JP, KR and GLOBAL are kept apart.** Each region group uses its own documents.
+- **The quotes are re-checkable.** `scripts/make_snapshots.py` (and the `refresh_guideline` tool for one IP)
+  fetches the live pages and checks that every quote is still there. On 2026-12-17 it found 265/265 quote checks
+  (245 unique quotes over 23 source URLs). The exception is Project Moon's 2023 guideline, which is published as
+  images.
+- **No guessed IPs.** A character name gets a verdict only when it clearly belongs to one covered IP. Otherwise the
+  answer is `needs_choice` or `not_covered`, both with `verdict: null`. See "How names are resolved" below.
+- **No LLM inside, no API keys, no paid services.** Your MCP client's model decides what to ask. It can pass its own
+  judgement through `transformative`, `creator_type` and `merch_units`.
+
+### Alternatives, and how this differs
+
+Websites for people already exist, and they cover far more works than this project. Use them.
+
+| Resource | What it has (checked 2026-12-17) | Difference |
+|---|---|---|
+| [にじガイド nijiguide.com](https://nijiguide.com/) (二次創作ガイドラインの早見表) | Per-work summaries in 6 categories including 生成AI, with last-checked dates and change history. It covers 原神, HSR and ZZZ, and its 生成AI page counts about 769 works. | Far broader coverage, made for people. The pages we saw paraphrase the conditions (with short quoted fragments) and have no KR/GLOBAL split and no JSON interface. |
+| [二次創作ガイドライン.com](https://niji-guidelines.com/) | 73 IPs, symbol ratings with an AI column, last-checked dates. | Broader, made for people. Symbol ratings without a quote per cell. |
+| [ゲーム配信規約データベース](https://game-guideline-db.com/) | Streaming and monetisation rules for many games, with source links. | Streaming only: no merch, fan works or AI. |
+| [BOOTH rights clearance](https://booth.pm/rights_clearance) | Arrangements for selling on BOOTH. | BOOTH sales only. |
+| [anilist-mcp](https://github.com/yuna0x0/anilist-mcp) (90★), [Booru-Pictag-Get-MCP](https://github.com/echo-xianyu/Booru-Pictag-Get-MCP) (23★), [blue-archive-mcp](https://github.com/amxkifir/blue-archive-mcp) (2★) | MCP servers for anime metadata, booru tags and Blue Archive game data (star counts from `gh`, 2026-12-17). | No guideline or rights layer. |
+
+As far as we checked (GitHub search, the MCP registry neighbourhood and the sites above), fanwork-mcp is the only
+tool that answers "may I do activity X with IP Y in region Z?" for Japanese and Korean game and VTuber IPs. It gives
+a deterministic verdict per activity, each tied to a verbatim official excerpt that a bundled script re-verifies on
+the live page. It covers 9 IPs, which is far fewer than the sites above.
+
+### What the first public version (0.1.0) got wrong
+
+The day after release, a review compared every verdict with the official pages. It found that 0.1.0 had reported
+the following wrongly:
+
+- Blue Archive KR: AI and merch;
+- Project Moon: AI training;
+- Genshin, Star Rail and ZZZ: no documents at all for KR;
+- merch within a quantity limit reported as `allowed`;
+- hololive: AI training reported as prohibited;
+- character names: 12 of 21 test names got a verdict under the wrong IP.
+
+All of these are fixed, each with a regression test. The details are in [CHANGELOG.md](CHANGELOG.md), and the
+evidence is in [`docs/features/`](docs/features).
 
 ## Quickstart
 
-Requirements: [uv](https://docs.astral.sh/uv/) and Python 3.12+ (uv fetches Python if needed). Rendering PNGs and refreshing the one JS-rendered page (bluearchive.jp) need a Chromium browser. An installed Google Chrome is used automatically. Otherwise, install Playwright's Chromium once:
+Requirements:
 
-```bash
-uvx --from git+https://github.com/4kwang17/fanwork-mcp playwright install chromium
-# (uv prints a harmless note that `playwright` comes from a dependency)
-# or point to any Chrome/Chromium binary:  export FANWORK_CHROME=/path/to/chrome
-```
+- [uv](https://docs.astral.sh/uv/). It fetches Python 3.12 or newer if needed.
+- For `render=true` and for refreshing JS-rendered pages: Google Chrome, which is used automatically if installed.
+  Otherwise point `FANWORK_CHROME` at any Chrome or Chromium binary, or install Playwright's Chromium once:
 
-Run the server over stdio:
+  ```bash
+  uvx --from git+https://github.com/4kwang17/fanwork-mcp playwright install chromium
+  ```
 
-```bash
-uvx --from git+https://github.com/4kwang17/fanwork-mcp fanwork-mcp
-```
+The first `uvx` run installs about 226 MB. The Playwright Python package, which bundles its own driver, is 166 MB of
+that, as measured with `du` on Linux.
 
 **Claude Code**
 
@@ -54,7 +110,7 @@ uvx --from git+https://github.com/4kwang17/fanwork-mcp fanwork-mcp
 claude mcp add fanwork -- uvx --from git+https://github.com/4kwang17/fanwork-mcp fanwork-mcp
 ```
 
-**Claude Desktop** (`claude_desktop_config.json`)
+**Claude Desktop** (`claude_desktop_config.json`) and **Cursor** (`~/.cursor/mcp.json` or `.cursor/mcp.json`)
 
 ```json
 {
@@ -67,132 +123,323 @@ claude mcp add fanwork -- uvx --from git+https://github.com/4kwang17/fanwork-mcp
 }
 ```
 
-Optional environment variables: `FANWORK_CACHE_DIR` (default: your OS user cache folder, for example `~/.cache/fanwork-mcp`) and `FANWORK_CHROME`.
+**Any stdio MCP client:** `uvx --from git+https://github.com/4kwang17/fanwork-mcp fanwork-mcp`
+
+Optional environment variables:
+
+- `FANWORK_CACHE_DIR`: cache folder. The default is your OS user cache folder, for example `~/.cache/fanwork-mcp`.
+- `FANWORK_CHROME`: path to a Chrome or Chromium binary.
+- `FANWORK_TODAY=YYYY-MM-DD`: pins the date used for staleness and on the sheets, for reproducible renders.
 
 ## Tools
 
-| Tool | Purpose | Key inputs |
+| Tool | What it returns | Key inputs |
 |---|---|---|
-| `list_ips` | IPs in the knowledge base, their regions, documents, status and staleness | none |
-| `get_guideline` | Full structured record for one IP: rules, quotes with URLs, credits, prohibited content | `ip`, `region?`, `rule?` |
-| `check_use_case` | Verdict for each planned activity, per region group, with citations. Can also render a PNG | `ip_or_character`, `activities[]`, `region`, `creator_type`, `merch_units`, `transformative`, `render` |
-| `refresh_guideline` | Re-fetch the official pages, hash-compare with the snapshot, check quotes, diff | `ip` |
-| `search_character` | Name or alias (EN/JA/KO) → candidate characters with IP and Danbooru tag | `query`, `ip?` |
-| `character_resources` | Official links, SchaleDB profile, wiki excerpt, Danbooru info and posts, Pixiv links, guideline pointer | `character`, `ip?`, `post_limit`, `ratings` |
-| `tag_info` | Danbooru tag: category, counts for each rating, wiki and other names, related tags, sample post links | `tag`, `ratings` (default `g`), `allow_explicit` (default false) |
+| `check_use_case` | A verdict per activity and region group, with the cited excerpt, URL, conditions, engine notes, credits, prohibited content, a staleness flag and the disclaimer. Optionally the review-sheet PNG. For an unclear name it returns `needs_choice` or `not_covered` instead, with no verdict. | `ip_or_character`, `activities[]`, `region`, `ip`, `creator_type`, `merch_units`, `transformative`, `render` |
+| `compare_ips` | Every IP × region group × activity cell from the same engine, each with document id, rule key and quote URL. Also counts, headline facts and the † and ※ marks. Optionally the ledger PNG. | `ips?`, `activities?`, `region`, `with_quotes`, `render` |
+| `get_guideline` | The full record for one IP: rules, quotes with URLs, scope quotes, credits, prohibited content. | `ip`, `region?`, `rule?` |
+| `list_ips` | The covered IPs, their regions, documents, status and staleness. | none |
+| `refresh_guideline` | Re-fetches the official pages one IP cites, compares their hashes with the shipped snapshot, checks every quote and returns a diff from the second run on. | `ip` |
+| `search_character` | Turns a name or alias (EN/JA/KO) into candidates with their IP, Danbooru tag, post count and own franchise, plus the same resolution decision that `check_use_case` uses. | `query`, `ip?` |
+| `character_resources` | Links and metadata only: official pages, the SchaleDB profile, a short attributed wiki excerpt, Danbooru tag info with `rating:g` sample post links, Pixiv tag-search links. | `character`, `ip?` |
+| `tag_info` | Danbooru tag info: category, counts per rating, other names, related tags, sample post links. | `tag`, `ratings` (default `g`), `allow_explicit` (default false) |
 
-Activities accepted by `check_use_case`: `non_commercial_fanart`, `monetized_video`, `monetized_shorts`, `uses_game_footage`, `stream_clips`, `uses_official_art`, `uses_official_voice`, `uses_official_music`, `sells_merch`, `commissions`, `corporate_use`, `fan_game`, `ai_generated_visuals`, `ai_voice_clone`, `ai_training`.
+The 15 activities are:
 
-### How verdicts are decided (deterministic)
+- fan works: `non_commercial_fanart`, `fan_game`, `commissions`, `sells_merch`, `corporate_use`;
+- video: `monetized_video`, `monetized_shorts`, `uses_game_footage`, `stream_clips`;
+- official material: `uses_official_art`, `uses_official_voice`, `uses_official_music`;
+- AI: `ai_generated_visuals`, `ai_voice_clone`, `ai_training`.
 
-1. Each activity maps to a rule key, for example `ai_voice_clone` → `ai_training_voice_clone`. Every document that covers the region gives its recorded verdict. A rule that a document doesn't record is `unspecified`. The activity takes the strictest verdict among the documents that address it, and is `unspecified` only when none of them does (for Genshin merch, the merchandise page decides even though the legal FAQ is silent).
-2. **Severity order:** `prohibited` > `unspecified` > `conditional` > `allowed`. A region group takes its worst row, and the report takes its worst region. `unspecified` ranks above `conditional` because an unaddressed use has no permission behind it.
-3. **Non-commercial-only material in a commercial project.** Some rules are flagged non-commercial-only, such as the HoYoverse rules on character voice and music. When such a rule is combined with `monetized_*`, `sells_merch`, `commissions` or `corporate_use`, that row becomes `prohibited`, and the engine adds a note saying why.
-4. **`transformative`:** `false` applies the guideline's copy clause (for example Yostar's ban on copying or sampling with low creativity). `true` applies the creative-use reading. Leave it `null` to keep the recorded default.
-5. **`merch_units`** is compared with published quantity limits. Star Rail and ZZZ allow fewer than 300 pieces per single category. Genshin allows up to 500 per item for individuals and up to 200 for groups. Within the limit the row is `allowed`; above it, `conditional` (authorisation needed).
-6. `creator_type="company"` adds the corporate-use rule automatically.
+`uses_official_voice` and `uses_official_music` mean official audio used as material, for example as BGM or voice
+clips. Game audio that is only heard inside gameplay footage counts as `uses_game_footage`. The region is `ALL`,
+`JP`, `KR` or `GLOBAL`; the US, EU, TW and every other region map to `GLOBAL`.
 
-## Knowledge base (retrieved 2026-12-16)
+## Examples (real outputs, trimmed)
 
-Every quote was read on the official page on 2026-12-16. All 126 text excerpts were machine-checked against the live pages by [`scripts/make_snapshots.py`](scripts/make_snapshots.py). The only exception is Project Moon, whose guideline is published as images: it was read at full size in a browser and transcribed.
+The prompts are examples of what a user might type. Whether a given MCP client turns them into exactly these
+calls has not been measured. The calls and outputs are real, run in-process on 2026-12-17 against live data.
 
-| IP | Rights holder | Documents (region) |
-|---|---|---|
-| Blue Archive | Yostar (JP) · NEXON Korea (KR/Global) | [Yostar JP guideline](https://bluearchive.jp/fankit/guidelines) (JP) · [NEXON Game IP Guide](https://m.nexon.com/terms/716) (KR, Global; **publisher-wide**, because no BA-specific guideline was found) |
-| hololive production | COVER Corp. | [Derivative Works Guidelines](https://hololivepro.com/en/terms/) ([JP](https://hololivepro.com/terms/)), including the clip, music and fan-game add-ons (all regions) |
-| NIJISANJI | ANYCOLOR Inc. | [ANYCOLOR二次創作ガイドライン](https://www.anycolor.co.jp/guidelines/) (worldwide) |
-| Project Moon | Project Moon | [Fanwork Guidelines, X post with 4 images](https://x.com/ProjMoonStudio/status/1629085462236397573) (all) |
-| Genshin Impact | HoYoverse | [Legal FAQ, zh-tw](https://www.hoyolab.com/article/143098) + [Merchandising Authorization](https://www.hoyolab.com/article/1372702) (Global) · [COGNOSPHERE JP guideline](https://www.hoyolab.com/article/1075362) (JP) |
-| Honkai: Star Rail | HoYoverse | [Fan Creations Guide v1.0](https://www.hoyolab.com/article/17883171) (Global) · COGNOSPHERE JP guideline (JP) |
-| Zenless Zone Zero | HoYoverse | [Fan Creations Guide v1.0](https://www.hoyolab.com/article/30075725) (Global) · COGNOSPHERE JP guideline (JP) |
-| Uma Musume Pretty Derby | Cygames | [二次創作ガイドライン](https://umamusume.jp/derivativework_guidelines/) (all) |
-
-Honest notes on coverage:
-
-- **Blue Archive KR/Global.** I searched the official KR community notices for 창작 and checked the Global site; neither has a Blue Archive-specific fan-work page. The NEXON-wide guide is used instead, with a caveat in every report. A NEXON America version ([terms/1037](https://m.nexon.com/terms/1037)) also allows merch sales at permitted events. It is mentioned in the record but not applied.
-- **Genshin video and audio rules** were only found in the Traditional Chinese, French and Indonesian versions of the official legal FAQ. The zh-tw text is quoted. The English summaries are this project's own.
-- **The COGNOSPHERE JP guideline** says it covers games distributed by 株式会社COGNOSPHERE in Japan. It was posted under Honkai Impact 3rd. Whether Genshin, Star Rail or ZZZ also has its own Japanese page was not confirmed, so reports carry a caveat.
-- **AI.** None of these guidelines mentions AI-generated visuals or AI training. The one exception is hololive, which refuses extracting talents' voices from its songs for speech generation. Every other AI rule is recorded as `unspecified`, and related clauses (such as bans on sampling official audio) are shown separately as context, not as AI rules.
-- **Not added:** Arknights, NIKKE and others. I didn't source them well enough in this run, so they were left out rather than filled in from memory.
-
-To update or add an IP, edit the YAML and then run `uv run python scripts/make_snapshots.py <ip>`. It re-fetches the pages, stores new hashes in `data/snapshots.json` (hashes only, never page text) and lists any quote that no longer appears.
-
-## Examples
+**"블루 아카이브 캐릭터로 AI 보이스 팬영상을 만들고 굿즈도 팔고 싶어. 한국 기준으로 확인해 줘."**
 
 ```text
-search_character(query="イシュメール")
-→ Ishmael · Project Moon · ishmael_(project_moon) · 7416 posts · names en/ja/ko from Danbooru
-
-check_use_case(ip_or_character="원신", activities=["monetized_shorts","uses_official_voice"], region="GLOBAL")
-→ monetized_shorts: conditional (partner programs only)
-  uses_official_voice: prohibited — "limited to non-commercial use, but the same project includes monetized_shorts"
-
-check_use_case(ip_or_character="genshin_impact", activities=["sells_merch"], region="GLOBAL", merch_units=600)
-→ conditional — "600 units per item exceeds the no-authorisation limit (≤ 500): apply for authorisation first."
-
-refresh_guideline(ip="blue_archive")
-→ yostar_jp: unchanged, quotes 12/12 found; nexon_game_ip_guide: unchanged, quotes 15/15 found; needs_review: false
+check_use_case("블루 아카이브", ["ai_voice_clone", "sells_merch", "ai_training"], region="KR")
+→ ai_voice_clone  conditional  nexon_game_ip_guide ⑥2 「인공지능(AI)을 활용하여 UGC를 제작하는 경우 … 동의 또는 허락을 받아야 합니다.」
+  sells_merch     conditional  nexon_game_ip_guide ⑤3 「네코제, 마비노기 판타지파티, 사이퍼즈 한데이, 던파 플레이마켓 등 넥슨이 공식적으로 개최하는 행사에서는 게임굿즈를 판매할 수 있습니다.」
+  ai_training     unspecified  (training is not mentioned)
 ```
 
-## Data sources and etiquette
+**"Can I sell Yuuka acrylic stands?"**
 
-- **Danbooru** public JSON API. No account is used. Sample posts are `rating:g` by default, and `rating:e` is only included when `allow_explicit=true`. The server returns post page links and the artist's original source, never image files.
-- **SchaleDB** public JSON (`/data/{en,jp,kr}/students.min.json`) is used for profile metadata and page links. SchaleDB also hosts images and audio extracted from the game; this tool doesn't link them.
-- **Fandom / wiki.gg** MediaWiki APIs provide page links and a lead excerpt of about 300 characters. That text is CC BY-SA, so attribute it if you reuse it.
-- **hololive** official talent pages provide names and official channel links.
-- Responses are cached on disk (one day for most data). Requests are rate-limited per host, at 0.5–1 s between requests, and sent with a generic User-Agent (`fanwork-mcp/0.1 (open-source MCP server; …)`).
+```text
+check_use_case("Yuuka", ["sells_merch"])
+→ result: needs_choice, verdict: null
+  choices: touhou · Kazami Yuuka · 20,647 posts | blue_archive · Hayase Yuuka · 19,791 posts
+  (no franchise has ≥ 4× the posts of the next; call again with ip="touhou" or ip="blue_archive")
+```
 
-### Out of scope, on purpose
+**"Hatsune Miku merch?"**
 
-- **Datamined and ripped asset archives** (Spine model rips, extracted voice files, client dumps) are not integrated. No guideline in this knowledge base permits redistributing them, and several of them prohibit copying or sampling official material. Use the official sources instead: official sites and fan kits, and the official YouTube and X accounts (listed in each record).
-- **Pixiv is link-only.** Pixiv has no public third-party API, and the unofficial clients need a personal login refresh token taken from the official app. This project doesn't collect tokens, so it only builds tag-search URLs.
+```text
+check_use_case("Hatsune Miku", ["sells_merch"])
+→ result: not_covered, verdict: null, copyright: vocaloid
+  (also listed as a Blue Archive collaboration guest; a prefilled coverage-request issue link is included)
+```
+
+**"Is it OK to train a voice model on Limbus Company voice lines?"**
+
+```text
+check_use_case("Limbus Company", ["ai_training", "ai_voice_clone", "ai_generated_visuals"])
+→ ai_training           prohibited   pm_fanwork_notice_2025_09_26 (Steam, 2025-09-26): "…crossing the established Fanwork
+                                     Guidelines, including … AI training, and the use of voice actor performances for
+                                     purposes of AI training."
+  ai_voice_clone        prohibited   same notice
+  ai_generated_visuals  unspecified
+```
+
+**"300 Genshin keychains for an online shop in Korea?"**
+
+```text
+check_use_case("genshin_impact", ["sells_merch"], region="KR", merch_units=300)
+→ sells_merch  conditional  "300 units per item is within the limit (≤ 500), so no declaration or authorisation is
+               needed for the quantity. This covers light hobby goods offered for sale online only. Figures … still need
+               authorisation before sale, and official source material may not be used or retouched."
+```
+
+**"Which of these IPs say anything about AI?"**
+
+```text
+compare_ips(activities=["ai_generated_visuals", "ai_voice_clone", "ai_training"])
+→ 45 cells: 0 allowed, 2 conditional, 4 prohibited; 39 not addressed in the recorded documents as read on 2026-12-17
+  conditional: Blue Archive KR / GLOBAL visuals + voice (NEXON ⑥2)
+  prohibited:  Honkai: Star Rail KR / GLOBAL visuals (Fan Creations Guide v2.0, Q6, merchandise Q&A),
+               hololive voice clone (song-voice extraction for speech generation),
+               Project Moon voice clone + training (2025-09-26 notice)
+```
+
+**"우사다 페코라 클립 채널 수익화 돼?"**
+
+```text
+check_use_case("우사다 페코라", ["monetized_video"])
+→ resolved through Wikidata (ko label) to hololive · conditional · cover_derivative_works
+  "We will not interfere with the use of partner programs or creator programs on video sharing sites such as YouTube…"
+```
+
+**"Has Project Moon's guideline changed since this was recorded?"**
+
+```text
+refresh_guideline("project_moon")
+→ pm_fanwork_notice_2025_09_26 (steam_news): unchanged, quotes 3/3 found
+  pm_fanwork_guidelines_2023 (X post, images): unchanged; quotes not text-checkable
+```
+
+More worked examples, with before and after numbers, are in [`docs/features/`](docs/features):
+
+- [knowledge-base accuracy](docs/features/kb-accuracy-touhou.md);
+- [name resolution](docs/features/trustworthy-name-resolution.md);
+- [the compare grid](docs/features/rules-at-a-glance.md).
+
+## How verdicts are decided (deterministic)
+
+1. Each activity maps to rule keys; for example, `ai_voice_clone` maps to `ai_voice_clone`. Every document that
+   covers the region gives its recorded verdict. A rule a document does not record is `unspecified`. The activity
+   takes the strictest verdict among the documents that address it.
+2. **Severity:** `prohibited` > `unspecified` > `conditional` > `allowed`. A region group takes its worst row, and
+   the report takes its worst region. `unspecified` ranks above `conditional` because an unaddressed use has no
+   permission behind it.
+3. **Non-commercial-only material.** Some rules limit official audio used as material to non-commercial use, for
+   example in the HoYoverse rules. When such a rule is combined with `monetized_*`, `sells_merch`, `commissions` or
+   `corporate_use`, the row becomes `prohibited`, and a note says why. In the grid, † marks these 6 cells.
+4. **`merch_units`** is compared with published quantity limits: under 300 per single category for Star Rail and
+   ZZZ, and up to 500 per item for individuals (200 for groups) for Genshin. Within the limit the row stays
+   `conditional`, with a note that the quantity needs no declaration and a list of what still applies (for example,
+   figures need authorisation and official material may not be used). Above the limit it says to apply first.
+5. **`transformative`:** `false` applies the guideline's copy clause, for example Yostar's ban on copying or
+   sampling with low creativity. `true` applies the creative-use reading. Leave it `null` unless the user described
+   how official material is used.
+6. `creator_type="company"` adds the corporate-use rule.
+
+### How names are resolved
+
+A name resolves to an IP only through an exact name, alias or Danbooru "other name". It must also have at least
+**4×** the Danbooru posts of the best match from another franchise. R = 4 was pre-registered before the resolver was
+written. Otherwise:
+
+- **`needs_choice`**: lists each franchise with its post count, and gives a ready `next_call` with `ip=`.
+- **`not_covered`**: names the character's own work, the covered IPs and a prefilled issue link that contains only
+  the typed name and the Danbooru tags.
+
+Collaboration guests keep their own franchise, and crossover tags never count. Korean and Japanese names that
+nothing else matches go to Wikidata.
+
+Measured with [`scripts/eval_resolve.py`](scripts/eval_resolve.py) against live Danbooru and Wikidata. The baseline
+is 0.1.0 (commit 0f6b427). The last column is a re-run on the merged 0.2.0 knowledge base, on 2026-12-17:
+
+| | 0.1.0 | 0.2.0 |
+|---|---|---|
+| Silent wrong-IP verdicts, 58 pre-registered names | 18/58 | **0/58** |
+| … on the 21 names of the original probe | 12/21 | **0/21** |
+| Correct IP where the label is a covered IP | 25/34 | **34/36**† |
+| Korean names with the labelled outcome | 6/17 | **14/17** |
+| Silent wrong-IP verdicts, 27 held-out names labelled later | 5/27 | **2/27** (Faust, Mika) |
+
+† The expected IP is computed from the knowledge base that is present. Touhou is covered in 0.2.0, so Reimu and
+Marisa now count as covered labels.
+
+The held-out block is the fairer estimate, and the 0-wrong claim does not hold on it. A cold lookup takes a median
+of 2.9 s per name. A Korean name that has to go through Wikidata can take up to about 19 s, because Wikidata
+requests are spaced 6 s apart for unidentified clients.
+
+## Knowledge base (read on 2026-12-17)
+
+| IP | Documents, with the regions they decide | Quote checks |
+|---|---|---|
+| Blue Archive | [Yostar guideline](https://bluearchive.jp/fankit/guidelines) (JP) · NEXON Korea [게임 IP 사용 가이드 2024-09-13](https://member.nexon.com/policy/gameipguide.aspx) + [English page](https://m.nexon.com/terms/716) (KR, GLOBAL; publisher-wide, Korean wording decides) | 40/40 |
+| Genshin Impact | [Legal FAQ, zh-tw](https://www.hoyolab.com/article/143098) (KR, GLOBAL, JP) · [Merchandising Authorization](https://www.hoyolab.com/article/1372702) (KR, GLOBAL) · [COGNOSPHERE JP guideline](https://www.hoyolab.com/article/1075362) (JP) | 29/29 |
+| Honkai: Star Rail | [Fan Creations Guide v2.0](https://hsr.hoyoverse.com/en-us/news/125457) (KR, GLOBAL) · COGNOSPHERE JP guideline (JP) | 31/31 |
+| Zenless Zone Zero | [Fan Creations Guide v1.0](https://www.hoyolab.com/article/30075725) (KR, GLOBAL) · COGNOSPHERE JP guideline (JP) | 28/28 |
+| hololive production | [Derivative Works Guidelines](https://hololivepro.com/en/terms/) ([JP](https://hololivepro.com/terms/)), including the clip, music and fan-game add-ons (all regions) | 27/27 |
+| NIJISANJI | [ANYCOLOR二次創作ガイドライン](https://www.anycolor.co.jp/guidelines/) ([EN](https://www.anycolor.co.jp/guidelines/en/), [KR](https://www.anycolor.co.jp/guidelines/kr/)) (all) | 26/26 |
+| Project Moon | [Fanwork Guidelines, X post with 4 images](https://x.com/ProjMoonStudio/status/1629085462236397573) (all) · [2025-09-26 Steam notice](https://store.steampowered.com/news/app/1973530/view/1811772772271621) (all) | 3/3 + images* |
+| Touhou Project | [二次創作ガイドライン](https://touhou-project.news/guideline/) ([EN, 2020](https://touhou-project.news/guidelines_en/)) · [動画投稿ガイドライン](https://touhou-project.news/guideline_videoposting/) (all) | 33/33 |
+| Uma Musume Pretty Derby | [二次創作ガイドライン](https://umamusume.jp/derivativework_guidelines/) (all) · [配信ガイドライン](https://umamusume.jp/news/detail?id=107) + [Cygames streaming guidelines](https://form.cygames.co.jp/streaming_guidelines/) (JP) · [Fan-Created Content Guidelines](https://umamusume.com/fan-createdguide/) (GLOBAL) · [official KR cafe notice](https://m.cafe.daum.net/umamusume-kor/Z4os/6) (KR) | 48/48 |
+
+The quote checks come from `scripts/make_snapshots.py` on 2026-12-17: 265/265 checks, exit 0. The COGNOSPHERE JP
+page is counted once for each of its 3 IPs.
+
+\* Project Moon's 2023 guideline is four images, so it was read in a browser and transcribed. `refresh` can only
+detect whether the post text or the list of images changed.
+
+**Judgement calls a human should review.** Each one is visible in the data and the reports:
+
+- The NEXON-wide guide is applied to Blue Archive KR/GLOBAL, with the Korean text deciding where it differs from
+  the English page.
+- One COGNOSPHERE JP guideline, posted under Honkai Impact 3rd, is applied to Genshin, Star Rail and ZZZ.
+- The Genshin zh-tw FAQ is applied in JP, because its scope excludes only mainland China.
+- Star Rail v2.0 Q6, an answer in the merchandise Q&A, is read as `ai_generated_visuals: prohibited`.
+- Project Moon's notice is read as banning AI voice cloning through "voice actor performances for purposes of AI
+  training".
+
+The reasoning is in [`docs/features/kb-accuracy-touhou.md`](docs/features/kb-accuracy-touhou.md).
+
+To update or add an IP, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## FAQ
+
+**Is this legal advice?** No. It matches the activities you describe against short excerpts as they read on the
+retrieval date. Local law, platform rules and the rights holder's case-by-case decisions still apply. Every answer
+carries that disclaimer.
+
+**Why is so much "なし / unspecified"?** Because the official documents don't address those uses. For example,
+`ai_training` is not addressed in 14 of 15 region groups, and commissions in 14 of 15. Silence is not permission;
+the safe reading is "ask the rights holder".
+
+**Does it call an LLM or need API keys?** No. It uses public pages and APIs: Danbooru, SchaleDB, the hololive
+talent list, Fandom and wiki.gg, Wikidata and Steam news. It sends a generic User-Agent, keeps per-host delays and
+caches on disk.
+
+**How fresh is it?** Every page was read on 2026-12-17. Reports warn after 180 days. `refresh_guideline` re-checks the
+pages already cited, but it can't discover new documents. See Limitations.
+
+**Will my agent call it from a plain-language prompt?** It should: the tool descriptions are written for that. This
+has not been measured; every number above comes from direct tool calls.
+
+**Does it download or re-host images?** No. It returns links and metadata. Sample posts default to `rating:g`.
+
+**Why isn't it in the MCP Registry?** The registry lists servers published as packages, for example on PyPI or npm.
+This project is installed straight from GitHub with `uvx --from git+…` and is not published to a package index, so
+there is no `server.json`.
 
 ## Limitations
 
-- **Not legal advice.** The tool matches your described activities against short excerpts as they read on 2026-12-16. Local law, platform rules and the rights holder's case-by-case decisions all still apply.
-- The verdicts are only as good as the rule mapping. Some guideline wording is ambiguous, for example whether ad revenue counts as "non-profit" for non-gameplay fan videos. Where that happens, the record says so and uses `conditional` or `unspecified`; it doesn't pick a side.
-- Korean names resolve well for Blue Archive (SchaleDB has KR names). For other IPs, a Korean name only resolves if Danbooru has it as an "other name". For example, 우사다 페코라 is not found, but 兎田ぺこら and Pekora are.
-- Refresh hashes the text between anchors on each page. A site redesign can change the hash without any change to the rules. When that happens, check `quotes.missing`: if all quotes are still found, the rules are probably intact.
-- Project Moon's guideline is images, so `refresh_guideline` can only detect whether the post's text or image list changed. It can't re-read the rules inside the images.
-- Search is network-bound and polite, so a cold search can take a few seconds.
+- **Maintenance is manual.** `refresh_guideline` and `make_snapshots.py` re-check only URLs the knowledge base already
+  cites. They missed NEXON's 2024-09-13 Korean revision and Project Moon's 2025-09-26 notice; a manual audit on
+  2026-12-17 found those, plus Star Rail v2.0 and the Uma Musume KR notice. New notices on X, Steam or official news
+  pages are only found by people.
+- **Coverage is 9 IPs.** The web tables above cover far more.
+- **The resolver depends on popularity.** It follows Danbooru post counts, so a fan of a less-drawn character with a
+  shared name must pass `ip=`. On names it was not tuned on, 2 of 27 still got a verdict where a choice was expected.
+  Uncovered or misspelled Korean names (렘, 후리나) give an error instead of `not_covered`.
+- **The ※ mark is noisy.** Under the current rule (document not scoped to one title, or has an applicability note) it
+  marks 125 of 135 addressed cells, so it says little. Each cell's JSON lists the reasons.
+- **`compare_ips` output is large.** The default JSON is 30,019 characters even without quote text. Narrow it with
+  `ips`, `activities` or `region`. The PNG the tool returns is about 1.8 MB; `scripts/render_grid.py` reduces it to
+  663 KB.
+- **Rendering depends on system fonts.** Bookman/Courier and Noto CJK families are used, with fallbacks. Other fonts
+  shift the layout.
+- **Blue Archive JP may change hands.** Press reports say the JP service moves from Yostar to NEXON in late January
+  2027. The official notice was not read. Re-audit after the transfer.
 
 ## Development
 
 ```bash
 uv sync
-uv run pytest                    # 10 rule tests + 1 stdio end-to-end smoke test (needs ffprobe + Chrome/Chromium)
-uv run python scripts/make_snapshots.py   # re-verify every quote against the live pages
-uv run python scripts/render_demo.py      # regenerate docs/demo-report.png via a real stdio call
+uv run pytest -q    # 31 offline tests incl. 1 stdio end-to-end smoke test (needs ffprobe + Chrome/Chromium)
+uv run python scripts/make_snapshots.py                          # every quote against the live pages
+uv run python scripts/eval_resolve.py --only after               # name resolution on the pre-registered fixture
+FANWORK_TODAY=2026-12-17 uv run python scripts/render_grid.py --out docs/        # hero grid
+FANWORK_TODAY=2026-12-17 uv run python scripts/render_demo.py --palette          # review sheet
+uv run python scripts/render_social.py                           # docs/social-preview.png
 ```
+
+On the build machine, the suite took about 2 s and a warm review-sheet render about 2 s. A `compare_ips(render=true)`
+stdio call took 0.94 s.
 
 ## License and third-party notes
 
 - Code: MIT, © 2026 Kwanghee Choi (see [LICENSE](LICENSE)).
-- **Guideline excerpts** in `data/guidelines/` are short quotations from the rights holders' public pages, kept for citation. Copyright stays with COVER, ANYCOLOR, NEXON, Yostar, HoYoverse/COGNOSPHERE, Project Moon and Cygames. Full page texts are not redistributed; only SHA-256 hashes are stored.
-- Character names and trademarks belong to their owners. This project is not affiliated with or endorsed by any of them.
-- **Runtime dependencies fetched at install time:** the official MCP Python SDK (MIT), httpx (BSD-3), Beautiful Soup (MIT), PyYAML (MIT), platformdirs (MIT) and Playwright for Python (Apache-2.0). Playwright's Chromium download is under its own licence terms (BSD-style Chromium licence). No fonts, models, game assets or media from the IPs are included. The demo sheet uses whatever system fonts are installed (Bookman/Courier/Noto CJK families with fallbacks).
-- Live data from Danbooru, SchaleDB and Fandom/wiki.gg is fetched on demand and is subject to those sites' terms. Wiki text is CC BY-SA.
+- **Guideline excerpts** in `data/guidelines/` are short quotations from the rights holders' public pages, kept for
+  citation. Copyright stays with COVER, ANYCOLOR, NEXON, Yostar, HoYoverse/COGNOSPHERE, Project Moon, Team Shanghai
+  Alice and Cygames. Full page texts are not redistributed; only SHA-256 hashes are stored.
+- Character names and trademarks belong to their owners. This project is not affiliated with or endorsed by any of
+  them.
+- **Fetched at install time:**
+  - the official MCP Python SDK (MIT), httpx (BSD-3), Beautiful Soup (MIT), PyYAML (MIT), platformdirs (MIT) and
+    Playwright for Python (Apache-2.0);
+  - Playwright's Chromium, if you install it, under its own licence terms.
+- No fonts, models, game assets or media from the IPs are included. The images in `docs/` were rendered by this tool
+  with the system fonts.
+- **Live data** from Danbooru, SchaleDB, Fandom/wiki.gg, Wikidata and Steam is fetched on demand and is subject to
+  those sites' terms. Wiki excerpts are CC BY-SA; Wikidata is CC0.
 
 ---
 
 ## 한국어
 
-**fanwork-mcp**는 2차 창작자를 위한 MCP 서버입니다. 캐릭터 이름(한/일/영)으로 SchaleDB, Danbooru, 위키, 홀로라이브 공식 페이지를 검색해 링크와 메타데이터를 모아 줍니다. 원본 이미지는 재호스팅하지 않습니다. 또 블루 아카이브(요스타 JP / 넥슨), 홀로라이브, 니지산지, 프로젝트 문, 원신·스타레일·젠레스 존 제로, 우마무스메의 **공식 2차 창작 가이드라인**에 비추어 수익화, 공식 에셋(영상·음성·BGM), AI 생성·음성 복제, 굿즈 판매, 커미션 같은 활동마다 `allowed / conditional / prohibited / unspecified` 판정을 내립니다. 판정에는 인용문과 URL, 필수 크레딧 문구, 180일 경과 경고, "법률 자문 아님" 고지가 함께 붙습니다.
+**fanwork-mcp**는 "이 IP로, 이 지역에서, 이걸 해도 되나?"라는 질문에 답하는 MCP 서버입니다. 활동마다 판정을 하나씩 내리고,
+판정마다 권리자 공식 가이드라인의 원문을 그대로 인용합니다. 대상은 블루 아카이브, 원신, 붕괴: 스타레일, 젠레스 존 제로,
+홀로라이브, 니지산지, 프로젝트 문, 동방 프로젝트, 우마무스메입니다. JP, KR, GLOBAL은 각각 따로 판정합니다.
 
-- 모든 규칙은 2026-12-16에 공식 페이지를 직접 읽고 짧게 인용한 것입니다. 가이드라인에 없는 내용은 추측하지 않고 `unspecified`로 둡니다.
-- 블루 아카이브 KR/글로벌은 전용 가이드라인을 찾지 못했습니다. 그래서 넥슨 공통 「Game IP Guide」를 적용하고, 리포트마다 그 사실을 명시합니다.
-- `refresh_guideline`은 공식 페이지를 다시 받아 해시를 비교하고, 인용문이 아직 페이지에 있는지 확인합니다. LLM은 쓰지 않습니다.
-- 데이터마이닝·립 에셋 아카이브(스파인, 추출 음성)는 라이선스 문제 때문에 다루지 않습니다. Pixiv는 공개 API가 없어 태그 검색 링크만 제공합니다.
+- 판정은 `allowed`, `conditional`, `prohibited`, `unspecified` 중 하나이고, 인용문, URL, 조건, 크레딧 문구가 함께 붙습니다.
+  가이드라인에 없는 내용은 `unspecified`로 둡니다. 허락이라는 뜻이 아닙니다.
+- 블루 아카이브 KR은 넥슨코리아의 「게임 IP 사용 가이드」(2024-09-13) 한국어 원문을 따릅니다. ⑥2(AI 활용 UGC의 음성권·초상권·퍼블리시티권,
+  필요한 경우 동의)와 ⑤3(넥슨 공식 행사에서의 굿즈 판매)이 여기서 나옵니다. 0.1.0은 영어 페이지만 읽어서 이 두 조항을 놓쳤습니다.
+  그 밖의 수정 사항은 [CHANGELOG](CHANGELOG.md)에 있습니다.
+- 캐릭터 이름이 어느 IP인지 확실하지 않으면 판정을 내지 않습니다. 동명이인이 비슷하게 많으면 `needs_choice`,
+  가이드라인 기록이 없는 작품이면 `not_covered`를 돌려줍니다. 한국어 이름은 Wikidata로도 찾습니다(예: 우사다 페코라 → 홀로라이브).
+- `compare_ips` 한 번으로 9개 IP × 지역 × 15개 활동 표를 받을 수 있습니다. 위의 도장 표가 그 출력입니다.
+- `make_snapshots.py`는 공식 페이지를 다시 받아 인용문이 아직 있는지 확인합니다. 2026-12-17 기준 265/265를 찾았습니다.
+  다만 새 공지는 스스로 찾지 못하므로 사람이 확인해야 합니다.
+- LLM 호출, API 키, 유료 서비스는 쓰지 않습니다. 법률 자문이 아닙니다.
 
 설치: `claude mcp add fanwork -- uvx --from git+https://github.com/4kwang17/fanwork-mcp fanwork-mcp`
 
 ## 日本語
 
-**fanwork-mcp** は二次創作をする人のための MCP サーバーです。キャラクター名（日・韓・英）から SchaleDB、Danbooru、各種 wiki、ホロライブ公式ページを横断検索し、リンクとメタデータを返します。画像の再ホストはしません。さらに、ブルーアーカイブ（Yostar JP／NEXON）、ホロライブ、にじさんじ、Project Moon、原神・スターレイル・ゼンレスゾーンゼロ、ウマ娘の**公式二次創作ガイドライン**に照らして、収益化、公式素材（映像・音声・BGM）、AI 生成・音声クローン、グッズ頒布、コミッションといった活動ごとに `allowed / conditional / prohibited / unspecified` を判定します。判定には引用と URL、クレジット表記、180日経過の警告、「法的助言ではありません」という注意書きが付きます。
+**fanwork-mcp** は「この IP で、この地域で、これをしてもいいか」に答える MCP サーバーです。活動ごとに判定を 1 つ返し、
+どの判定にも権利者の公式ガイドラインの原文をそのまま引用します。対象はブルーアーカイブ、原神、崩壊：スターレイル、
+ゼンレスゾーンゼロ、ホロライブ、にじさんじ、Project Moon、東方Project、ウマ娘の 9 IP で、JP・KR・GLOBAL を分けて判定します。
 
-- ルールはすべて 2026-12-16 に公式ページを読み、必要な箇所だけを引用したものです。ガイドラインに記載のない事項は推測せず `unspecified` とします。
-- AI について明記しているのはホロライブ（楽曲からタレントの音声を抽出してセリフを生成することは不可）だけです。それ以外の AI 関連項目は `unspecified` です。
-- `refresh_guideline` は公式ページを再取得してハッシュを比較し、引用文がまだ掲載されているかを確認します。LLM は使いません。
-- データマイニング・リップ素材（Spine、抽出音声など）はライセンス上の理由で対象外です。Pixiv は公開 API がないため、タグ検索リンクのみを返します。
+- 判定は `allowed` / `conditional` / `prohibited` / `unspecified` のいずれかで、引用・URL・条件・クレジット表記が付きます。
+  記載のない事項は `unspecified`（なし）とします。許可という意味ではありません。
+- AI について明記している文書：ホロライブ（楽曲からの音声抽出による音声生成は不可）、NEXON 韓国語ガイド ⑥2、
+  スターレイル Fan Creations Guide v2.0 Q6（グッズ Q&A）、Project Moon の 2025-09-26 告知（AI 学習）。
+  それ以外の AI 項目は記録した文書に記載がありません。
+- キャラクター名の IP が確定できないときは判定を出しません。同名キャラが拮抗すれば `needs_choice`、
+  ガイドラインの記録がない作品なら `not_covered` を返します。
+- 人が読む早見表としては [にじガイド](https://nijiguide.com/) や [二次創作ガイドライン.com](https://niji-guidelines.com/) の方が
+  はるかに多くの作品を扱っています。fanwork-mcp は、エージェントから呼べる、1 セルごとに原文引用付きの判定ツールです。
+- 引用文は `make_snapshots.py` で公式ページと照合します（2026-12-17 時点で 265/265）。新しい告知の発見は人手に頼ります。
+- LLM 呼び出し・API キー・有料サービスは使いません。法的助言ではありません。
 
 導入: `claude mcp add fanwork -- uvx --from git+https://github.com/4kwang17/fanwork-mcp fanwork-mcp`

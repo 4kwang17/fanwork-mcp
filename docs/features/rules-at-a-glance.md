@@ -270,3 +270,21 @@ SDK only inside `register()`.
    differs from the JSON or if the legend strip overflows. Review the image before it goes
    into the README.
 5. Decide whether ※ should stay as specified or be narrowed to publisher-wide documents.
+
+## After the merge (integration, 2026-12-17)
+
+- `server.py` calls `compare.register(mcp)`, and `tests/test_smoke_stdio.py` expects `compare_ips`.
+  `scripts/render_grid.py` now starts the stock server and no longer needs the fallback.
+- `kb.today()` reads `FANWORK_TODAY` and is used by `IP.staleness` and `render.report_html`. To show the date pin
+  is all that changed, the 0f6b427 data were rendered with this renderer and `FANWORK_TODAY=2026-12-16`. The result
+  reproduced the committed 0.1.0 sheet byte for byte: md5 `c01d41895b757576a1db7f2355d20ef0`.
+- The hero was rendered from the merged knowledge base with
+  `FANWORK_TODAY=2026-12-17 uv run python scripts/render_grid.py --out docs/`:
+  - 15 groups and 225 cells: 17 allowed, 93 conditional, 25 prohibited, 90 not addressed;
+  - 6 daggers and 125 caveat marks;
+  - 0 headline mismatches;
+  - `docs/rules-at-a-glance.png` is 1660×1158 and 663,414 B, shown 579 px tall at 830 px, with the smallest stamp
+    31.04 px;
+  - the PNG the tool returns is 1,808,202 B, and the default JSON is 30,019 characters;
+  - the stdio call took 0.94 s.
+- The ※ rule is unchanged. Narrowing it is a decision for the user (see "Known limitations").

@@ -306,3 +306,31 @@ above, and it is only as good as Danbooru's post counts and tags and Wikidata's 
 uv run pytest -q tests/test_resolve.py          # offline, 10 tests, about 0.5 s
 uv run python scripts/eval_resolve.py --help    # live eval; pass --workdir to keep caches out of /tmp
 ```
+
+## Post-merge re-run (integration, 2026-12-17)
+
+After all three packages were merged, the eval was re-run on the merged knowledge base. Touhou is now covered,
+so the fixture's expected IPs changed for Reimu, Marisa and the Touhou Yuuka. Both runs used a fresh cache and live
+sources, and the "before" column is joined from the earlier run with `--prior`.
+
+```bash
+uv run python scripts/eval_resolve.py --only after --prior <earlier before.json> --workdir W --json merged-all58.json
+uv run python scripts/eval_resolve.py --block heldout_2026_12_17 --only after --prior <earlier heldout before.json> --workdir W2
+```
+
+| | 0f6b427 | merged |
+|---|---|---|
+| Silent wrong-IP verdicts, 58 names | 18/58 | 0/58 |
+| … on the 21 probe names | 12/21 | 0/21 |
+| Correct IP on covered labels | 25/34 | 34/36 (Reimu and Marisa now resolve to `touhou`) |
+| Honest non-answer where labelled | 0/24 | 20/22 |
+| Korean names, outcome as labelled | 6/17 | 14/17 |
+| ToolErrors | 15/58 | 3/58 (렘, 후리나, 골드쉽) |
+| Held-out: silent wrong-IP verdicts | 5/27 | 2/27 (Faust, Mika) |
+
+Requests in the merged 58-name run were 216 Danbooru and 22 Wikidata (cold), plus 4 index fetches. Cold latency
+had a median of 2.90 s and a maximum of 19.39 s.
+
+`tests/test_resolve.py::test_m4_near_tie_needs_choice_and_dominant_match_resolves` asserted `"not covered"` for
+the Touhou Yuuka. It now reads the expected IP from the KB that is present, which is `touhou` after the merge. The
+post counts it checks are unchanged.

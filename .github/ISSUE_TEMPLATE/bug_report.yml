@@ -1,0 +1,42 @@
+name: Bug report
+description: A wrong verdict, a crash, or a tool that does not do what its description says.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If a verdict looks wrong, the most useful report quotes the official page that disagrees.
+        Please do not paste personal data, tokens or private links.
+  - type: textarea
+    id: call
+    attributes:
+      label: Tool call
+      description: The exact tool and arguments, e.g. check_use_case(ip_or_character="Hoshino", activities=["monetized_shorts"]).
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: What you got
+      description: The relevant part of the JSON (verdict, document, quote) or the error text.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and the official source
+      description: For a verdict, link the official guideline page and quote the sentence that decides it.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: Output of `git rev-parse --short HEAD`, or the date you installed it with uvx.
+  - type: input
+    id: client
+    attributes:
+      label: MCP client and OS
+      description: e.g. Claude Code on Ubuntu 24.04, Claude Desktop on macOS.

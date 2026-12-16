@@ -1,0 +1,1646 @@
+{
+ "as_read_on": "2026-12-17",
+ "region": "ALL",
+ "with_quotes": false,
+ "activities": [
+  "non_commercial_fanart",
+  "monetized_video",
+  "monetized_shorts",
+  "uses_game_footage",
+  "stream_clips",
+  "uses_official_art",
+  "uses_official_voice",
+  "uses_official_music",
+  "sells_merch",
+  "commissions",
+  "corporate_use",
+  "fan_game",
+  "ai_generated_visuals",
+  "ai_voice_clone",
+  "ai_training"
+ ],
+ "stacked_with": [
+  "commissions",
+  "corporate_use",
+  "monetized_shorts",
+  "monetized_video",
+  "sells_merch"
+ ],
+ "counts": {
+  "groups": 15,
+  "activities": 15,
+  "cells": 225,
+  "allowed": 17,
+  "conditional": 93,
+  "prohibited": 25,
+  "unspecified": 90,
+  "dagger": 6,
+  "caveat": 125
+ },
+ "not_addressed": {
+  "non_commercial_fanart": 0,
+  "monetized_video": 2,
+  "monetized_shorts": 2,
+  "uses_game_footage": 2,
+  "stream_clips": 2,
+  "uses_official_art": 4,
+  "uses_official_voice": 6,
+  "uses_official_music": 3,
+  "sells_merch": 0,
+  "commissions": 14,
+  "corporate_use": 4,
+  "fan_game": 12,
+  "ai_generated_visuals": 13,
+  "ai_voice_clone": 12,
+  "ai_training": 14
+ },
+ "headline": [
+  {
+   "fact": "most_not_addressed",
+   "activities": [
+    "commissions",
+    "ai_training"
+   ],
+   "count": 14,
+   "of": 15,
+   "text": "commissions, ai_training: not addressed in the recorded documents as read on 2026-12-17, in 14 of 15 region groups"
+  },
+  {
+   "fact": "verdicts",
+   "allowed": 17,
+   "conditional": 93,
+   "prohibited": 25,
+   "unspecified": 90,
+   "of": 225,
+   "text": "225 cells: 17 allowed, 93 conditional, 25 prohibited; 90 not addressed in the recorded documents as read on 2026-12-17"
+  },
+  {
+   "fact": "dagger",
+   "count": 6,
+   "to": {
+    "prohibited": 6
+   },
+   "text": "6 cells change verdict once the same project is monetised: 6 to prohibited"
+  },
+  {
+   "fact": "caveat",
+   "count": 125,
+   "reasons": {
+    "applicability_note": 113,
+    "scope: agency": 20,
+    "scope: publisher-wide": 37,
+    "scope: studio": 12
+   },
+   "text": "125 cells rest on a document not scoped to that title alone, or one with an applicability note"
+  }
+ ],
+ "legend": {
+  "†": "dagger: the verdict differs when the same project also includes a commercial activity (commissions, corporate_use, monetized_shorts, monetized_video, sells_merch); 'stacked' gives that verdict",
+  "※": "caveat: the deciding document is not scoped to this title alone (publisher-, studio- or agency-wide) or carries an applicability note; 'caveat' gives the reason",
+  "unspecified": "not addressed in the recorded documents; ask the rights holder, never read it as permission"
+ },
+ "semantics": "Each cell is check_use_case(ip, [activity], region) for that region group, computed alone. document/rule/url name the document whose verdict decided the cell (the worst verdict among the documents that address it) and the URL of that rule's first verbatim quote. 'unspecified' cells have no document: the recorded documents do not address them. Combine activities with check_use_case to see project-level interactions; the dagger flags cells where one exists.",
+ "disclaimer": "Not legal advice. This report matches your described activities against short excerpts of the official fan-work guidelines as they read on the retrieval date. Guidelines change, local law and platform rules also apply, and rights holders decide individual cases. Read the linked pages and, for anything commercial, ask the rights holder.",
+ "cell_fields": [
+  "verdict",
+  "document",
+  "rule",
+  "url",
+  "marks"
+ ],
+ "groups": [
+  {
+   "ip": "blue_archive",
+   "name": "Blue Archive",
+   "region": "JP",
+   "documents": [
+    "yostar_jp"
+   ],
+   "cells": {
+    "non_commercial_fanart": [
+     "conditional",
+     "yostar_jp",
+     "non_commercial_fan_works",
+     "https://bluearchive.jp/fankit/guidelines"
+    ],
+    "monetized_video": [
+     "conditional",
+     "yostar_jp",
+     "monetized_video",
+     "https://bluearchive.jp/fankit/guidelines"
+    ],
+    "monetized_shorts": [
+     "conditional",
+     "yostar_jp",
+     "monetized_video",
+     "https://bluearchive.jp/fankit/guidelines"
+    ],
+    "uses_game_footage": [
+     "conditional",
+     "yostar_jp",
+     "game_footage",
+     "https://bluearchive.jp/fankit/guidelines"
+    ],
+    "stream_clips": [
+     "conditional",
+     "yostar_jp",
+     "game_footage",
+     "https://bluearchive.jp/fankit/guidelines"
+    ],
+    "uses_official_art": [
+     "prohibited",
+     "yostar_jp",
+     "official_art",
+     "https://bluearchive.jp/fankit/guidelines"
+    ],
+    "uses_official_voice": [
+     "prohibited",
+     "yostar_jp",
+     "official_voice",
+     "https://bluearchive.jp/fankit/guidelines"
+    ],
+    "uses_official_music": [
+     "prohibited",
+     "yostar_jp",
+     "official_music",
+     "https://bluearchive.jp/fankit/guidelines"
+    ],
+    "sells_merch": [
+     "conditional",
+     "yostar_jp",
+     "merch_sales",
+     "https://bluearchive.jp/fankit/guidelines"
+    ],
+    "commissions": [
+     "unspecified"
+    ],
+    "corporate_use": [
+     "conditional",
+     "yostar_jp",
+     "corporate_use",
+     "https://bluearchive.jp/fankit/guidelines"
+    ],
+    "fan_game": [
+     "unspecified"
+    ],
+    "ai_generated_visuals": [
+     "unspecified"
+    ],
+    "ai_voice_clone": [
+     "unspecified"
+    ],
+    "ai_training": [
+     "unspecified"
+    ]
+   }
+  },
+  {
+   "ip": "blue_archive",
+   "name": "Blue Archive",
+   "region": "KR / GLOBAL",
+   "documents": [
+    "nexon_game_ip_guide"
+   ],
+   "cells": {
+    "non_commercial_fanart": [
+     "allowed",
+     "nexon_game_ip_guide",
+     "non_commercial_fan_works",
+     "https://member.nexon.com/policy/policywrapper.aspx?policytype=37&date=20240913&policypage=true",
+     "※"
+    ],
+    "monetized_video": [
+     "allowed",
+     "nexon_game_ip_guide",
+     "monetized_video",
+     "https://member.nexon.com/policy/policywrapper.aspx?policytype=37&date=20240913&policypage=true",
+     "※"
+    ],
+    "monetized_shorts": [
+     "allowed",
+     "nexon_game_ip_guide",
+     "monetized_video",
+     "https://member.nexon.com/policy/policywrapper.aspx?policytype=37&date=20240913&policypage=true",
+     "※"
+    ],
+    "uses_game_footage": [
+     "allowed",
+     "nexon_game_ip_guide",
+     "game_footage",
+     "https://member.nexon.com/policy/policywrapper.aspx?policytype=37&date=20240913&policypage=true",
+     "※"
+    ],
+    "stream_clips": [
+     "allowed",
+     "nexon_game_ip_guide",
+     "game_footage",
+     "https://member.nexon.com/policy/policywrapper.aspx?policytype=37&date=20240913&policypage=true",
+     "※"
+    ],
+    "uses_official_art": [
+     "unspecified"
+    ],
+    "uses_official_voice": [
+     "unspecified"
+    ],
+    "uses_official_music": [
+     "allowed",
+     "nexon_game_ip_guide",
+     "official_music",
+     "https://member.nexon.com/policy/policywrapper.aspx?policytype=37&date=20240913&policypage=true",
+     "※"
+    ],
+    "sells_merch": [
+     "conditional",
+     "nexon_game_ip_guide",
+     "merch_sales",
+     "https://member.nexon.com/policy/policywrapper.aspx?policytype=37&date=20240913&policypage=true",
+     "※"
+    ],
+    "commissions": [
+     "prohibited",
+     "nexon_game_ip_guide",
+     "commissions",
+     "https://member.nexon.com/policy/policywrapper.aspx?policytype=37&date=20240913&policypage=true",
+     "※"
+    ],
+    "corporate_use": [
+     "unspecified"
+    ],
+    "fan_game": [
+     "prohibited",
+     "nexon_game_ip_guide",
+     "fan_games",
+     "https://member.nexon.com/policy/policywrapper.aspx?policytype=37&date=20240913&policypage=true",
+     "※"
+    ],
+    "ai_generated_visuals": [
+     "conditional",
+     "nexon_game_ip_guide",
+     "ai_generated_content",
+     "https://member.nexon.com/policy/policywrapper.aspx?policytype=37&date=20240913&policypage=true",
+     "※"
+    ],
+    "ai_voice_clone": [
+     "conditional",
+     "nexon_game_ip_guide",
+     "ai_voice_clone",
+     "https://member.nexon.com/policy/policywrapper.aspx?policytype=37&date=20240913&policypage=true",
+     "※"
+    ],
+    "ai_training": [
+     "unspecified"
+    ]
+   }
+  },
+  {
+   "ip": "genshin_impact",
+   "name": "Genshin Impact",
+   "region": "KR / GLOBAL",
+   "documents": [
+    "genshin_legal_faq_zh_tw",
+    "genshin_merch_authorization"
+   ],
+   "cells": {
+    "non_commercial_fanart": [
+     "allowed",
+     "genshin_legal_faq_zh_tw",
+     "non_commercial_fan_works",
+     "https://www.hoyolab.com/article/143098",
+     "※"
+    ],
+    "monetized_video": [
+     "conditional",
+     "genshin_legal_faq_zh_tw",
+     "monetized_video",
+     "https://www.hoyolab.com/article/143098",
+     "※"
+    ],
+    "monetized_shorts": [
+     "conditional",
+     "genshin_legal_faq_zh_tw",
+     "monetized_video",
+     "https://www.hoyolab.com/article/143098",
+     "※"
+    ],
+    "uses_game_footage": [
+     "conditional",
+     "genshin_legal_faq_zh_tw",
+     "game_footage",
+     "https://www.hoyolab.com/article/143098",
+     "※"
+    ],
+    "stream_clips": [
+     "conditional",
+     "genshin_legal_faq_zh_tw",
+     "game_footage",
+     "https://www.hoyolab.com/article/143098",
+     "※"
+    ],
+    "uses_official_art": [
+     "prohibited",
+     "genshin_merch_authorization",
+     "official_art",
+     "https://www.hoyolab.com/article/1372702",
+     "※"
+    ],
+    "uses_official_voice": [
+     "conditional",
+     "genshin_legal_faq_zh_tw",
+     "official_voice",
+     "https://www.hoyolab.com/article/143098",
+     "†※"
+    ],
+    "uses_official_music": [
+     "conditional",
+     "genshin_legal_faq_zh_tw",
+     "official_music",
+     "https://www.hoyolab.com/article/143098",
+     "†※"
+    ],
+    "sells_merch": [
+     "conditional",
+     "genshin_merch_authorization",
+     "merch_sales",
+     "https://www.hoyolab.com/article/1372702",
+     "※"
+    ],
+    "commissions": [
+     "unspecified"
+    ],
+    "corporate_use": [
+     "prohibited",
+     "genshin_merch_authorization",
+     "corporate_use",
+     "https://www.hoyolab.com/article/1372702",
+     "※"
+    ],
+    "fan_game": [
+     "unspecified"
+    ],
+    "ai_generated_visuals": [
+     "unspecified"
+    ],
+    "ai_voice_clone": [
+     "unspecified"
+    ],
+    "ai_training": [
+     "unspecified"
+    ]
+   }
+  },
+  {
+   "ip": "genshin_impact",
+   "name": "Genshin Impact",
+   "region": "JP",
+   "documents": [
+    "genshin_legal_faq_zh_tw",
+    "cognosphere_jp"
+   ],
+   "cells": {
+    "non_commercial_fanart": [
+     "conditional",
+     "cognosphere_jp",
+     "non_commercial_fan_works",
+     "https://www.hoyolab.com/article/1075362",
+     "※"
+    ],
+    "monetized_video": [
+     "conditional",
+     "genshin_legal_faq_zh_tw",
+     "monetized_video",
+     "https://www.hoyolab.com/article/143098",
+     "※"
+    ],
+    "monetized_shorts": [
+     "conditional",
+     "genshin_legal_faq_zh_tw",
+     "monetized_video",
+     "https://www.hoyolab.com/article/143098",
+     "※"
+    ],
+    "uses_game_footage": [
+     "conditional",
+     "genshin_legal_faq_zh_tw",
+     "game_footage",
+     "https://www.hoyolab.com/article/143098",
+     "※"
+    ],
+    "stream_clips": [
+     "conditional",
+     "genshin_legal_faq_zh_tw",
+     "game_footage",
+     "https://www.hoyolab.com/article/143098",
+     "※"
+    ],
+    "uses_official_art": [
+     "prohibited",
+     "cognosphere_jp",
+     "official_art",
+     "https://www.hoyolab.com/article/1075362",
+     "※"
+    ],
+    "uses_official_voice": [
+     "prohibited",
+     "cognosphere_jp",
+     "official_voice",
+     "https://www.hoyolab.com/article/1075362",
+     "※"
+    ],
+    "uses_official_music": [
+     "prohibited",
+     "cognosphere_jp",
+     "official_music",
+     "https://www.hoyolab.com/article/1075362",
+     "※"
+    ],
+    "sells_merch": [
+     "conditional",
+     "cognosphere_jp",
+     "merch_sales",
+     "https://www.hoyolab.com/article/1075362",
+     "※"
+    ],
+    "commissions": [
+     "unspecified"
+    ],
+    "corporate_use": [
+     "conditional",
+     "cognosphere_jp",
+     "corporate_use",
+     "https://www.hoyolab.com/article/1075362",
+     "※"
+    ],
+    "fan_game": [
+     "unspecified"
+    ],
+    "ai_generated_visuals": [
+     "unspecified"
+    ],
+    "ai_voice_clone": [
+     "unspecified"
+    ],
+    "ai_training": [
+     "unspecified"
+    ]
+   }
+  },
+  {
+   "ip": "hololive",
+   "name": "hololive production",
+   "region": "ALL",
+   "documents": [
+    "cover_derivative_works"
+   ],
+   "cells": {
+    "non_commercial_fanart": [
+     "allowed",
+     "cover_derivative_works",
+     "non_commercial_fan_works",
+     "https://hololivepro.com/en/terms/",
+     "※"
+    ],
+    "monetized_video": [
+     "conditional",
+     "cover_derivative_works",
+     "monetized_video",
+     "https://hololivepro.com/en/terms/",
+     "※"
+    ],
+    "monetized_shorts": [
+     "conditional",
+     "cover_derivative_works",
+     "monetized_video",
+     "https://hololivepro.com/en/terms/",
+     "※"
+    ],
+    "uses_game_footage": [
+     "conditional",
+     "cover_derivative_works",
+     "clips",
+     "https://hololivepro.com/en/terms/",
+     "※"
+    ],
+    "stream_clips": [
+     "conditional",
+     "cover_derivative_works",
+     "clips",
+     "https://hololivepro.com/en/terms/",
+     "※"
+    ],
+    "uses_official_art": [
+     "conditional",
+     "cover_derivative_works",
+     "official_art",
+     "https://hololivepro.com/en/terms/",
+     "※"
+    ],
+    "uses_official_voice": [
+     "conditional",
+     "cover_derivative_works",
+     "official_voice",
+     "https://hololivepro.com/en/terms/",
+     "※"
+    ],
+    "uses_official_music": [
+     "conditional",
+     "cover_derivative_works",
+     "official_music",
+     "https://hololivepro.com/en/terms/",
+     "※"
+    ],
+    "sells_merch": [
+     "conditional",
+     "cover_derivative_works",
+     "merch_sales",
+     "https://hololivepro.com/terms/",
+     "※"
+    ],
+    "commissions": [
+     "unspecified"
+    ],
+    "corporate_use": [
+     "prohibited",
+     "cover_derivative_works",
+     "corporate_use",
+     "https://hololivepro.com/en/terms/",
+     "※"
+    ],
+    "fan_game": [
+     "conditional",
+     "cover_derivative_works",
+     "fan_games",
+     "https://hololivepro.com/en/terms/",
+     "※"
+    ],
+    "ai_generated_visuals": [
+     "unspecified"
+    ],
+    "ai_voice_clone": [
+     "prohibited",
+     "cover_derivative_works",
+     "ai_voice_clone",
+     "https://hololivepro.com/en/terms/",
+     "※"
+    ],
+    "ai_training": [
+     "unspecified"
+    ]
+   }
+  },
+  {
+   "ip": "honkai_star_rail",
+   "name": "Honkai: Star Rail",
+   "region": "KR / GLOBAL",
+   "documents": [
+    "hsr_fan_creations_guide_v2"
+   ],
+   "cells": {
+    "non_commercial_fanart": [
+     "allowed",
+     "hsr_fan_creations_guide_v2",
+     "non_commercial_fan_works",
+     "https://hsr.hoyoverse.com/en-us/news/125457",
+     "※"
+    ],
+    "monetized_video": [
+     "conditional",
+     "hsr_fan_creations_guide_v2",
+     "monetized_video",
+     "https://hsr.hoyoverse.com/en-us/news/125457",
+     "※"
+    ],
+    "monetized_shorts": [
+     "conditional",
+     "hsr_fan_creations_guide_v2",
+     "monetized_video",
+     "https://hsr.hoyoverse.com/en-us/news/125457",
+     "※"
+    ],
+    "uses_game_footage": [
+     "conditional",
+     "hsr_fan_creations_guide_v2",
+     "game_footage",
+     "https://hsr.hoyoverse.com/en-us/news/125457",
+     "※"
+    ],
+    "stream_clips": [
+     "conditional",
+     "hsr_fan_creations_guide_v2",
+     "game_footage",
+     "https://hsr.hoyoverse.com/en-us/news/125457",
+     "※"
+    ],
+    "uses_official_art": [
+     "conditional",
+     "hsr_fan_creations_guide_v2",
+     "official_art",
+     "https://hsr.hoyoverse.com/en-us/news/125457",
+     "※"
+    ],
+    "uses_official_voice": [
+     "conditional",
+     "hsr_fan_creations_guide_v2",
+     "official_voice",
+     "https://hsr.hoyoverse.com/en-us/news/125457",
+     "†※"
+    ],
+    "uses_official_music": [
+     "conditional",
+     "hsr_fan_creations_guide_v2",
+     "official_music",
+     "https://hsr.hoyoverse.com/en-us/news/125457",
+     "†※"
+    ],
+    "sells_merch": [
+     "conditional",
+     "hsr_fan_creations_guide_v2",
+     "merch_sales",
+     "https://hsr.hoyoverse.com/en-us/news/125457",
+     "※"
+    ],
+    "commissions": [
+     "unspecified"
+    ],
+    "corporate_use": [
+     "prohibited",
+     "hsr_fan_creations_guide_v2",
+     "corporate_use",
+     "https://hsr.hoyoverse.com/en-us/news/125457",
+     "※"
+    ],
+    "fan_game": [
+     "unspecified"
+    ],
+    "ai_generated_visuals": [
+     "prohibited",
+     "hsr_fan_creations_guide_v2",
+     "ai_generated_content",
+     "https://hsr.hoyoverse.com/en-us/news/125457",
+     "※"
+    ],
+    "ai_voice_clone": [
+     "unspecified"
+    ],
+    "ai_training": [
+     "unspecified"
+    ]
+   }
+  },
+  {
+   "ip": "honkai_star_rail",
+   "name": "Honkai: Star Rail",
+   "region": "JP",
+   "documents": [
+    "cognosphere_jp"
+   ],
+   "cells": {
+    "non_commercial_fanart": [
+     "conditional",
+     "cognosphere_jp",
+     "non_commercial_fan_works",
+     "https://www.hoyolab.com/article/1075362",
+     "※"
+    ],
+    "monetized_video": [
+     "conditional",
+     "cognosphere_jp",
+     "monetized_video",
+     "https://www.hoyolab.com/article/1075362",
+     "※"
+    ],
+    "monetized_shorts": [
+     "conditional",
+     "cognosphere_jp",
+     "monetized_video",
+     "https://www.hoyolab.com/article/1075362",
+     "※"
+    ],
+    "uses_game_footage": [
+     "conditional",
+     "cognosphere_jp",
+     "game_footage",
+     "https://www.hoyolab.com/article/1075362",
+     "※"
+    ],
+    "stream_clips": [
+     "conditional",
+     "cognosphere_jp",
+     "game_footage",
+     "https://www.hoyolab.com/article/1075362",
+     "※"
+    ],
+    "uses_official_art": [
+     "prohibited",
+     "cognosphere_jp",
+     "official_art",
+     "https://www.hoyolab.com/article/1075362",
+     "※"
+    ],
+    "uses_official_voice": [
+     "prohibited",
+     "cognosphere_jp",
+     "official_voice",
+     "https://www.hoyolab.com/article/1075362",
+     "※"
+    ],
+    "uses_official_music": [
+     "prohibited",
+     "cognosphere_jp",
+     "official_music",
+     "https://www.hoyolab.com/article/1075362",
+     "※"
+    ],
+    "sells_merch": [
+     "conditional",
+     "cognosphere_jp",
+     "merch_sales",
+     "https://www.hoyolab.com/article/1075362",
+     "※"
+    ],
+    "commissions": [
+     "unspecified"
+    ],
+    "corporate_use": [
+     "conditional",
+     "cognosphere_jp",
+     "corporate_use",
+     "https://www.hoyolab.com/article/1075362",
+     "※"
+    ],
+    "fan_game": [
+     "unspecified"
+    ],
+    "ai_generated_visuals": [
+     "unspecified"
+    ],
+    "ai_voice_clone": [
+     "unspecified"
+    ],
+    "ai_training": [
+     "unspecified"
+    ]
+   }
+  },
+  {
+   "ip": "nijisanji",
+   "name": "NIJISANJI",
+   "region": "ALL",
+   "documents": [
+    "anycolor_guidelines"
+   ],
+   "cells": {
+    "non_commercial_fanart": [
+     "allowed",
+     "anycolor_guidelines",
+     "non_commercial_fan_works",
+     "https://www.anycolor.co.jp/guidelines/",
+     "※"
+    ],
+    "monetized_video": [
+     "conditional",
+     "anycolor_guidelines",
+     "monetized_video",
+     "https://www.anycolor.co.jp/guidelines/",
+     "※"
+    ],
+    "monetized_shorts": [
+     "conditional",
+     "anycolor_guidelines",
+     "monetized_video",
+     "https://www.anycolor.co.jp/guidelines/",
+     "※"
+    ],
+    "uses_game_footage": [
+     "conditional",
+     "anycolor_guidelines",
+     "clips",
+     "https://www.anycolor.co.jp/guidelines/",
+     "※"
+    ],
+    "stream_clips": [
+     "conditional",
+     "anycolor_guidelines",
+     "clips",
+     "https://www.anycolor.co.jp/guidelines/",
+     "※"
+    ],
+    "uses_official_art": [
+     "conditional",
+     "anycolor_guidelines",
+     "official_art",
+     "https://www.anycolor.co.jp/guidelines/",
+     "※"
+    ],
+    "uses_official_voice": [
+     "unspecified"
+    ],
+    "uses_official_music": [
+     "unspecified"
+    ],
+    "sells_merch": [
+     "conditional",
+     "anycolor_guidelines",
+     "merch_sales",
+     "https://www.anycolor.co.jp/guidelines/",
+     "※"
+    ],
+    "commissions": [
+     "unspecified"
+    ],
+    "corporate_use": [
+     "conditional",
+     "anycolor_guidelines",
+     "corporate_use",
+     "https://www.anycolor.co.jp/guidelines/",
+     "※"
+    ],
+    "fan_game": [
+     "unspecified"
+    ],
+    "ai_generated_visuals": [
+     "unspecified"
+    ],
+    "ai_voice_clone": [
+     "unspecified"
+    ],
+    "ai_training": [
+     "unspecified"
+    ]
+   }
+  },
+  {
+   "ip": "project_moon",
+   "name": "Project Moon",
+   "region": "ALL",
+   "documents": [
+    "pm_fanwork_guidelines_2023",
+    "pm_fanwork_notice_2025_09_26"
+   ],
+   "cells": {
+    "non_commercial_fanart": [
+     "allowed",
+     "pm_fanwork_guidelines_2023",
+     "non_commercial_fan_works",
+     "https://x.com/ProjMoonStudio/status/1629085462236397573",
+     "※"
+    ],
+    "monetized_video": [
+     "allowed",
+     "pm_fanwork_guidelines_2023",
+     "monetized_video",
+     "https://x.com/ProjMoonStudio/status/1629085462236397573",
+     "※"
+    ],
+    "monetized_shorts": [
+     "allowed",
+     "pm_fanwork_guidelines_2023",
+     "monetized_video",
+     "https://x.com/ProjMoonStudio/status/1629085462236397573",
+     "※"
+    ],
+    "uses_game_footage": [
+     "allowed",
+     "pm_fanwork_guidelines_2023",
+     "game_footage",
+     "https://x.com/ProjMoonStudio/status/1629085462236397573",
+     "※"
+    ],
+    "stream_clips": [
+     "allowed",
+     "pm_fanwork_guidelines_2023",
+     "game_footage",
+     "https://x.com/ProjMoonStudio/status/1629085462236397573",
+     "※"
+    ],
+    "uses_official_art": [
+     "conditional",
+     "pm_fanwork_guidelines_2023",
+     "official_art",
+     "https://x.com/ProjMoonStudio/status/1629085462236397573",
+     "※"
+    ],
+    "uses_official_voice": [
+     "conditional",
+     "pm_fanwork_guidelines_2023",
+     "official_voice",
+     "https://x.com/ProjMoonStudio/status/1629085462236397573",
+     "※"
+    ],
+    "uses_official_music": [
+     "conditional",
+     "pm_fanwork_guidelines_2023",
+     "official_music",
+     "https://x.com/ProjMoonStudio/status/1629085462236397573",
+     "※"
+    ],
+    "sells_merch": [
+     "conditional",
+     "pm_fanwork_guidelines_2023",
+     "merch_sales",
+     "https://x.com/ProjMoonStudio/status/1629085462236397573",
+     "※"
+    ],
+    "commissions": [
+     "unspecified"
+    ],
+    "corporate_use": [
+     "prohibited",
+     "pm_fanwork_guidelines_2023",
+     "corporate_use",
+     "https://x.com/ProjMoonStudio/status/1629085462236397573",
+     "※"
+    ],
+    "fan_game": [
+     "unspecified"
+    ],
+    "ai_generated_visuals": [
+     "unspecified"
+    ],
+    "ai_voice_clone": [
+     "prohibited",
+     "pm_fanwork_notice_2025_09_26",
+     "ai_voice_clone",
+     "https://store.steampowered.com/news/app/1973530/view/1811772772271621",
+     "※"
+    ],
+    "ai_training": [
+     "prohibited",
+     "pm_fanwork_notice_2025_09_26",
+     "ai_training",
+     "https://store.steampowered.com/news/app/1973530/view/1811772772271621",
+     "※"
+    ]
+   }
+  },
+  {
+   "ip": "touhou",
+   "name": "Touhou Project",
+   "region": "ALL",
+   "documents": [
+    "touhou_fan_creation_guideline",
+    "touhou_video_posting_guideline"
+   ],
+   "cells": {
+    "non_commercial_fanart": [
+     "allowed",
+     "touhou_fan_creation_guideline",
+     "non_commercial_fan_works",
+     "https://touhou-project.news/guideline/",
+     "※"
+    ],
+    "monetized_video": [
+     "conditional",
+     "touhou_video_posting_guideline",
+     "monetized_video",
+     "https://touhou-project.news/guideline_videoposting/",
+     "※"
+    ],
+    "monetized_shorts": [
+     "conditional",
+     "touhou_video_posting_guideline",
+     "monetized_video",
+     "https://touhou-project.news/guideline_videoposting/",
+     "※"
+    ],
+    "uses_game_footage": [
+     "conditional",
+     "touhou_fan_creation_guideline",
+     "game_footage",
+     "https://touhou-project.news/guideline/",
+     "※"
+    ],
+    "stream_clips": [
+     "conditional",
+     "touhou_fan_creation_guideline",
+     "game_footage",
+     "https://touhou-project.news/guideline/",
+     "※"
+    ],
+    "uses_official_art": [
+     "prohibited",
+     "touhou_fan_creation_guideline",
+     "official_art",
+     "https://touhou-project.news/guideline/",
+     "※"
+    ],
+    "uses_official_voice": [
+     "unspecified"
+    ],
+    "uses_official_music": [
+     "conditional",
+     "touhou_fan_creation_guideline",
+     "official_music",
+     "https://touhou-project.news/guideline/",
+     "※"
+    ],
+    "sells_merch": [
+     "conditional",
+     "touhou_fan_creation_guideline",
+     "merch_sales",
+     "https://touhou-project.news/guideline/",
+     "※"
+    ],
+    "commissions": [
+     "unspecified"
+    ],
+    "corporate_use": [
+     "conditional",
+     "touhou_fan_creation_guideline",
+     "corporate_use",
+     "https://touhou-project.news/guideline/",
+     "※"
+    ],
+    "fan_game": [
+     "conditional",
+     "touhou_fan_creation_guideline",
+     "fan_games",
+     "https://touhou-project.news/guideline/",
+     "※"
+    ],
+    "ai_generated_visuals": [
+     "unspecified"
+    ],
+    "ai_voice_clone": [
+     "unspecified"
+    ],
+    "ai_training": [
+     "unspecified"
+    ]
+   }
+  },
+  {
+   "ip": "umamusume",
+   "name": "Uma Musume Pretty Derby",
+   "region": "GLOBAL",
+   "documents": [
+    "umamusume_derivative_guidelines",
+    "umamusume_global_fan_created_guidelines"
+   ],
+   "cells": {
+    "non_commercial_fanart": [
+     "conditional",
+     "umamusume_derivative_guidelines",
+     "non_commercial_fan_works",
+     "https://umamusume.jp/derivativework_guidelines/",
+     "※"
+    ],
+    "monetized_video": [
+     "unspecified"
+    ],
+    "monetized_shorts": [
+     "unspecified"
+    ],
+    "uses_game_footage": [
+     "unspecified"
+    ],
+    "stream_clips": [
+     "unspecified"
+    ],
+    "uses_official_art": [
+     "unspecified"
+    ],
+    "uses_official_voice": [
+     "unspecified"
+    ],
+    "uses_official_music": [
+     "unspecified"
+    ],
+    "sells_merch": [
+     "conditional",
+     "umamusume_derivative_guidelines",
+     "merch_sales",
+     "https://umamusume.jp/derivativework_guidelines/",
+     "※"
+    ],
+    "commissions": [
+     "unspecified"
+    ],
+    "corporate_use": [
+     "unspecified"
+    ],
+    "fan_game": [
+     "unspecified"
+    ],
+    "ai_generated_visuals": [
+     "unspecified"
+    ],
+    "ai_voice_clone": [
+     "unspecified"
+    ],
+    "ai_training": [
+     "unspecified"
+    ]
+   }
+  },
+  {
+   "ip": "umamusume",
+   "name": "Uma Musume Pretty Derby",
+   "region": "KR",
+   "documents": [
+    "umamusume_derivative_guidelines",
+    "umamusume_kr_cafe_guideline"
+   ],
+   "cells": {
+    "non_commercial_fanart": [
+     "conditional",
+     "umamusume_derivative_guidelines",
+     "non_commercial_fan_works",
+     "https://umamusume.jp/derivativework_guidelines/",
+     "※"
+    ],
+    "monetized_video": [
+     "unspecified"
+    ],
+    "monetized_shorts": [
+     "unspecified"
+    ],
+    "uses_game_footage": [
+     "unspecified"
+    ],
+    "stream_clips": [
+     "unspecified"
+    ],
+    "uses_official_art": [
+     "unspecified"
+    ],
+    "uses_official_voice": [
+     "unspecified"
+    ],
+    "uses_official_music": [
+     "unspecified"
+    ],
+    "sells_merch": [
+     "conditional",
+     "umamusume_derivative_guidelines",
+     "merch_sales",
+     "https://umamusume.jp/derivativework_guidelines/",
+     "※"
+    ],
+    "commissions": [
+     "unspecified"
+    ],
+    "corporate_use": [
+     "unspecified"
+    ],
+    "fan_game": [
+     "unspecified"
+    ],
+    "ai_generated_visuals": [
+     "unspecified"
+    ],
+    "ai_voice_clone": [
+     "unspecified"
+    ],
+    "ai_training": [
+     "unspecified"
+    ]
+   }
+  },
+  {
+   "ip": "umamusume",
+   "name": "Uma Musume Pretty Derby",
+   "region": "JP",
+   "documents": [
+    "umamusume_derivative_guidelines",
+    "umamusume_play_streaming_guideline",
+    "cygames_streaming_guidelines"
+   ],
+   "cells": {
+    "non_commercial_fanart": [
+     "conditional",
+     "umamusume_derivative_guidelines",
+     "non_commercial_fan_works",
+     "https://umamusume.jp/derivativework_guidelines/",
+     "※"
+    ],
+    "monetized_video": [
+     "conditional",
+     "umamusume_play_streaming_guideline",
+     "monetized_video",
+     "https://umamusume.jp/news/detail?id=107",
+     "※"
+    ],
+    "monetized_shorts": [
+     "conditional",
+     "umamusume_play_streaming_guideline",
+     "monetized_video",
+     "https://umamusume.jp/news/detail?id=107",
+     "※"
+    ],
+    "uses_game_footage": [
+     "conditional",
+     "umamusume_play_streaming_guideline",
+     "game_footage",
+     "https://umamusume.jp/news/detail?id=107",
+     "※"
+    ],
+    "stream_clips": [
+     "conditional",
+     "umamusume_play_streaming_guideline",
+     "game_footage",
+     "https://umamusume.jp/news/detail?id=107",
+     "※"
+    ],
+    "uses_official_art": [
+     "unspecified"
+    ],
+    "uses_official_voice": [
+     "unspecified"
+    ],
+    "uses_official_music": [
+     "conditional",
+     "umamusume_play_streaming_guideline",
+     "official_music",
+     "https://umamusume.jp/news/detail?id=107",
+     "※"
+    ],
+    "sells_merch": [
+     "conditional",
+     "umamusume_derivative_guidelines",
+     "merch_sales",
+     "https://umamusume.jp/derivativework_guidelines/",
+     "※"
+    ],
+    "commissions": [
+     "unspecified"
+    ],
+    "corporate_use": [
+     "unspecified"
+    ],
+    "fan_game": [
+     "unspecified"
+    ],
+    "ai_generated_visuals": [
+     "unspecified"
+    ],
+    "ai_voice_clone": [
+     "unspecified"
+    ],
+    "ai_training": [
+     "unspecified"
+    ]
+   }
+  },
+  {
+   "ip": "zenless_zone_zero",
+   "name": "Zenless Zone Zero",
+   "region": "KR / GLOBAL",
+   "documents": [
+    "zzz_fan_creations_guide_v1"
+   ],
+   "cells": {
+    "non_commercial_fanart": [
+     "allowed",
+     "zzz_fan_creations_guide_v1",
+     "non_commercial_fan_works",
+     "https://www.hoyolab.com/article/30075725",
+     "※"
+    ],
+    "monetized_video": [
+     "conditional",
+     "zzz_fan_creations_guide_v1",
+     "monetized_video",
+     "https://www.hoyolab.com/article/30075725",
+     "※"
+    ],
+    "monetized_shorts": [
+     "conditional",
+     "zzz_fan_creations_guide_v1",
+     "monetized_video",
+     "https://www.hoyolab.com/article/30075725",
+     "※"
+    ],
+    "uses_game_footage": [
+     "conditional",
+     "zzz_fan_creations_guide_v1",
+     "game_footage",
+     "https://www.hoyolab.com/article/30075725",
+     "※"
+    ],
+    "stream_clips": [
+     "conditional",
+     "zzz_fan_creations_guide_v1",
+     "game_footage",
+     "https://www.hoyolab.com/article/30075725",
+     "※"
+    ],
+    "uses_official_art": [
+     "conditional",
+     "zzz_fan_creations_guide_v1",
+     "official_art",
+     "https://www.hoyolab.com/article/30075725",
+     "※"
+    ],
+    "uses_official_voice": [
+     "conditional",
+     "zzz_fan_creations_guide_v1",
+     "official_voice",
+     "https://www.hoyolab.com/article/30075725",
+     "†※"
+    ],
+    "uses_official_music": [
+     "conditional",
+     "zzz_fan_creations_guide_v1",
+     "official_music",
+     "https://www.hoyolab.com/article/30075725",
+     "†※"
+    ],
+    "sells_merch": [
+     "conditional",
+     "zzz_fan_creations_guide_v1",
+     "merch_sales",
+     "https://www.hoyolab.com/article/30075725",
+     "※"
+    ],
+    "commissions": [
+     "unspecified"
+    ],
+    "corporate_use": [
+     "prohibited",
+     "zzz_fan_creations_guide_v1",
+     "corporate_use",
+     "https://www.hoyolab.com/article/30075725",
+     "※"
+    ],
+    "fan_game": [
+     "unspecified"
+    ],
+    "ai_generated_visuals": [
+     "unspecified"
+    ],
+    "ai_voice_clone": [
+     "unspecified"
+    ],
+    "ai_training": [
+     "unspecified"
+    ]
+   }
+  },
+  {
+   "ip": "zenless_zone_zero",
+   "name": "Zenless Zone Zero",
+   "region": "JP",
+   "documents": [
+    "cognosphere_jp"
+   ],
+   "cells": {
+    "non_commercial_fanart": [
+     "conditional",
+     "cognosphere_jp",
+     "non_commercial_fan_works",
+     "https://www.hoyolab.com/article/1075362",
+     "※"
+    ],
+    "monetized_video": [
+     "conditional",
+     "cognosphere_jp",
+     "monetized_video",
+     "https://www.hoyolab.com/article/1075362",
+     "※"
+    ],
+    "monetized_shorts": [
+     "conditional",
+     "cognosphere_jp",
+     "monetized_video",
+     "https://www.hoyolab.com/article/1075362",
+     "※"
+    ],
+    "uses_game_footage": [
+     "conditional",
+     "cognosphere_jp",
+     "game_footage",
+     "https://www.hoyolab.com/article/1075362",
+     "※"
+    ],
+    "stream_clips": [
+     "conditional",
+     "cognosphere_jp",
+     "game_footage",
+     "https://www.hoyolab.com/article/1075362",
+     "※"
+    ],
+    "uses_official_art": [
+     "prohibited",
+     "cognosphere_jp",
+     "official_art",
+     "https://www.hoyolab.com/article/1075362",
+     "※"
+    ],
+    "uses_official_voice": [
+     "prohibited",
+     "cognosphere_jp",
+     "official_voice",
+     "https://www.hoyolab.com/article/1075362",
+     "※"
+    ],
+    "uses_official_music": [
+     "prohibited",
+     "cognosphere_jp",
+     "official_music",
+     "https://www.hoyolab.com/article/1075362",
+     "※"
+    ],
+    "sells_merch": [
+     "conditional",
+     "cognosphere_jp",
+     "merch_sales",
+     "https://www.hoyolab.com/article/1075362",
+     "※"
+    ],
+    "commissions": [
+     "unspecified"
+    ],
+    "corporate_use": [
+     "conditional",
+     "cognosphere_jp",
+     "corporate_use",
+     "https://www.hoyolab.com/article/1075362",
+     "※"
+    ],
+    "fan_game": [
+     "unspecified"
+    ],
+    "ai_generated_visuals": [
+     "unspecified"
+    ],
+    "ai_voice_clone": [
+     "unspecified"
+    ],
+    "ai_training": [
+     "unspecified"
+    ]
+   }
+  }
+ ],
+ "daggers": [
+  {
+   "ip": "genshin_impact",
+   "region": "KR / GLOBAL",
+   "activity": "uses_official_voice",
+   "alone": "conditional",
+   "stacked": "prohibited"
+  },
+  {
+   "ip": "genshin_impact",
+   "region": "KR / GLOBAL",
+   "activity": "uses_official_music",
+   "alone": "conditional",
+   "stacked": "prohibited"
+  },
+  {
+   "ip": "honkai_star_rail",
+   "region": "KR / GLOBAL",
+   "activity": "uses_official_voice",
+   "alone": "conditional",
+   "stacked": "prohibited"
+  },
+  {
+   "ip": "honkai_star_rail",
+   "region": "KR / GLOBAL",
+   "activity": "uses_official_music",
+   "alone": "conditional",
+   "stacked": "prohibited"
+  },
+  {
+   "ip": "zenless_zone_zero",
+   "region": "KR / GLOBAL",
+   "activity": "uses_official_voice",
+   "alone": "conditional",
+   "stacked": "prohibited"
+  },
+  {
+   "ip": "zenless_zone_zero",
+   "region": "KR / GLOBAL",
+   "activity": "uses_official_music",
+   "alone": "conditional",
+   "stacked": "prohibited"
+  }
+ ],
+ "documents": {
+  "yostar_jp": {
+   "title": "「ブルーアーカイブ」二次創作・ゲーム実況配信及び動画投稿に関するガイドライン",
+   "publisher": "株式会社Yostar",
+   "scope": "title",
+   "url": "https://bluearchive.jp/fankit/guidelines"
+  },
+  "nexon_game_ip_guide": {
+   "title": "넥슨 게임 IP 사용 가이드 (2024-09-13) / Nexon Game IP Guide for content developers (English page)",
+   "publisher": "Nexon Korea Corporation (㈜넥슨코리아)",
+   "scope": "publisher-wide",
+   "url": "https://member.nexon.com/policy/policywrapper.aspx?policytype=37&date=20240913&policypage=true",
+   "has_applicability_note": true
+  },
+  "genshin_legal_faq_zh_tw": {
+   "title": "常見法律問題 (Genshin Impact legal FAQ, zh-tw)",
+   "publisher": "Genshin Impact Official (HoYoLAB)",
+   "scope": "title",
+   "url": "https://www.hoyolab.com/article/143098",
+   "has_applicability_note": true
+  },
+  "genshin_merch_authorization": {
+   "title": "Important Information on Merchandising Authorization",
+   "publisher": "Genshin Impact Official (HoYoLAB)",
+   "scope": "title",
+   "url": "https://www.hoyolab.com/article/1372702",
+   "has_applicability_note": true
+  },
+  "cognosphere_jp": {
+   "title": "二次創作に関するガイドライン",
+   "publisher": "株式会社COGNOSPHERE",
+   "scope": "publisher-wide",
+   "url": "https://www.hoyolab.com/article/1075362",
+   "has_applicability_note": true
+  },
+  "cover_derivative_works": {
+   "title": "Derivative Works Guidelines / 二次創作ガイドライン",
+   "publisher": "COVER Corp.",
+   "scope": "agency",
+   "url": "https://hololivepro.com/en/terms/"
+  },
+  "hsr_fan_creations_guide_v2": {
+   "title": "Honkai: Star Rail Fan Creations Guide v2.0",
+   "publisher": "Honkai: Star Rail Project Team (HoYoverse)",
+   "scope": "title",
+   "url": "https://hsr.hoyoverse.com/en-us/news/125457",
+   "has_applicability_note": true
+  },
+  "anycolor_guidelines": {
+   "title": "ANYCOLOR二次創作ガイドライン",
+   "publisher": "ANYCOLOR株式会社",
+   "scope": "agency",
+   "url": "https://www.anycolor.co.jp/guidelines/",
+   "has_applicability_note": true
+  },
+  "pm_fanwork_guidelines_2023": {
+   "title": "< Project Moon Fanwork Guidelines >",
+   "publisher": "Project Moon",
+   "scope": "studio",
+   "url": "https://x.com/ProjMoonStudio/status/1629085462236397573",
+   "has_applicability_note": true
+  },
+  "pm_fanwork_notice_2025_09_26": {
+   "title": "Notice: ProjectMoon Fanwork Guidelines will be Updated",
+   "publisher": "Project Moon",
+   "scope": "studio",
+   "url": "https://store.steampowered.com/news/app/1973530/view/1811772772271621",
+   "has_applicability_note": true
+  },
+  "touhou_fan_creation_guideline": {
+   "title": "東方Projectの二次創作ガイドライン / Guidelines for Touhou Project Fan Creators",
+   "publisher": "上海アリス幻樂団 (Team Shanghai Alice)",
+   "scope": "title",
+   "url": "https://touhou-project.news/guideline/",
+   "has_applicability_note": true
+  },
+  "touhou_video_posting_guideline": {
+   "title": "動画配信サービスへの投稿に関するガイドライン",
+   "publisher": "上海アリス幻樂団 (Team Shanghai Alice)",
+   "scope": "title",
+   "url": "https://touhou-project.news/guideline_videoposting/",
+   "has_applicability_note": true
+  },
+  "umamusume_derivative_guidelines": {
+   "title": "「ウマ娘 プリティーダービー」の二次創作のガイドライン",
+   "publisher": "Cygames",
+   "scope": "title",
+   "url": "https://umamusume.jp/derivativework_guidelines/",
+   "has_applicability_note": true
+  },
+  "umamusume_global_fan_created_guidelines": {
+   "title": "Umamusume: Pretty Derby Fan-Created Content Guidelines",
+   "publisher": "Cygames, Inc.",
+   "scope": "title",
+   "url": "https://umamusume.com/fan-createdguide/",
+   "has_applicability_note": true
+  },
+  "umamusume_kr_cafe_guideline": {
+   "title": "(추가) 우마무스메 프리티 더비 2차 창작 가이드라인 안내",
+   "publisher": "우마무스메 프리티 더비 공식 카페 (notice by the cafe's community manager, CM게이트)",
+   "scope": "title",
+   "url": "https://m.cafe.daum.net/umamusume-kor/Z4os/6",
+   "has_applicability_note": true
+  },
+  "umamusume_play_streaming_guideline": {
+   "title": "「ウマ娘 プリティーダービー」をプレイする際の配信ガイドライン",
+   "publisher": "Cygames",
+   "scope": "title",
+   "url": "https://umamusume.jp/news/detail?id=107",
+   "has_applicability_note": true
+  },
+  "cygames_streaming_guidelines": {
+   "title": "当社ゲームコンテンツをプレイする際の配信ガイドライン",
+   "publisher": "Cygames",
+   "scope": "publisher-wide",
+   "url": "https://form.cygames.co.jp/streaming_guidelines/",
+   "has_applicability_note": true
+  },
+  "zzz_fan_creations_guide_v1": {
+   "title": "Zenless Zone Zero Fan Creations Guide v1.0",
+   "publisher": "Zenless Zone Zero Project Team (HoYoverse)",
+   "scope": "title",
+   "url": "https://www.hoyolab.com/article/30075725",
+   "has_applicability_note": true
+  }
+ }
+}
