@@ -97,7 +97,7 @@ names:
   - {q: "月ノ美兎", lang: ja, copyright: [nijisanji], tags: [covered_jaen]}
   - {q: "イシュメール", lang: ja, copyright: [limbus_company, project_moon], tags: [covered_jaen]}
 
-# --- held-out block, added 2026-12-17 (03:40 AEDT) -----------------------------------------------
+# --- held-out block, added 2026-12-17 (03:35 AEDT) -----------------------------------------------
 # Labelled with the same criterion, before any run of the branch resolver on these names, so they test
 # whether the rules generalise beyond the 58 names above (which the resolver may have been tuned on).
 # Same label forms and expected-outcome rules. Scored separately: scripts/eval_resolve.py --block heldout_2026_12_17.
