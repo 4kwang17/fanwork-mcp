@@ -51,6 +51,7 @@ OWN_COPYRIGHT_MIN = 0.5
 TAG_SEARCH_LIMIT = 20
 MAX_FRANCHISE_LOOKUPS = 8
 ISSUE_URL = "https://github.com/4kwang17/fanwork-mcp/issues/new"
+ISSUE_FORM = "feature_request.yml"  # .github/ISSUE_TEMPLATE/; its field ids are the prefill query keys
 
 _HANGUL = re.compile(r"[가-힣]")
 _KANA_KANJI = re.compile(r"[぀-ヿ一-鿿]")
@@ -163,16 +164,20 @@ def _ip_brief(ip: kb.IP | None) -> dict[str, Any] | None:
 
 
 def issue_url(query: str, copyright_tag: str | None, tag: str | None) -> str:
-    """Prefilled GitHub 'new issue' link asking for coverage of an uncovered franchise (nothing is sent)."""
+    """Prefilled GitHub 'new issue' link asking for coverage of an uncovered franchise (nothing is sent).
+
+    It opens the coverage-request issue form (.github/ISSUE_TEMPLATE/feature_request.yml). An issue form
+    ignores `body`, so the details go into the form's "what" field, prefilled through its field id.
+    """
     what = copyright_tag or query
-    body = (
+    details = (
         f"Character name typed: {query}\n"
         f"Danbooru copyright: {copyright_tag or 'unknown'}\n"
         f"Danbooru character tag: {tag or 'unknown'}\n\n"
-        "Official fan-work guideline URL(s), if you know them:\n- \n\n"
         "(Prefilled from a fanwork-mcp not_covered answer.)"
     )
-    return f"{ISSUE_URL}?{urlencode({'title': f'Coverage request: {what}', 'body': body}, quote_via=quote)}"
+    params = {"template": ISSUE_FORM, "title": f"Coverage request: {what}", "what": details}
+    return f"{ISSUE_URL}?{urlencode(params, quote_via=quote)}"
 
 
 # ----------------------------------------------------------------------------- franchise

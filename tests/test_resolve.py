@@ -6,10 +6,13 @@ frequencies were read from Danbooru on 2026-12-17; any real network call fails t
 
 import json
 from fnmatch import fnmatch
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 import anyio
 import httpx
 import pytest
+import yaml
 
 from fanwork_mcp import kb, net, search, server
 from fanwork_mcp.sources import danbooru, hololive, schaledb, wikidata
@@ -164,7 +167,7 @@ def test_m4_near_tie_needs_choice_and_dominant_match_resolves():
 def test_m5_displayed_copyright_is_a_copyright_category_tag():
     _, sc = check("Amiya")
     assert sc["result"] == "not_covered" and sc["copyright"] == "arknights"
-    assert sc["issue_url"].startswith("https://github.com/4kwang17/fanwork-mcp/issues/new?title=") and "&body=" in sc["issue_url"]
+    assert sc["issue_url"].startswith("https://github.com/4kwang17/fanwork-mcp/issues/new?")
     cats = {"doctor_(arknights)": CH, "rabbit_girl": GEN, "arknights": CR}
     assert danbooru.copyright_from_wiki(WIKI[2]["body"], cats) == "arknights"
 
@@ -227,3 +230,14 @@ def test_wikidata_busy_error_is_not_cached_as_no_match(monkeypatch, tmp_path):
         run(fetch.get, wikidata.API, params)
     assert not list((tmp_path / "http").glob("*.json")) and len(replies) == 1  # tried twice, cached nothing
     assert run(fetch.get, wikidata.API, params) == {"search": [{"id": "Q1"}]}
+
+
+def test_issue_link_prefills_the_coverage_form_not_a_dropped_body_regression():
+    # Bug found in the launch review (2026-12-17): the not_covered link prefilled `body`, which GitHub ignores
+    # once the repo has issue forms, so the typed name and Danbooru tags never reached the coverage form.
+    _, sc = check("Amiya")
+    query = parse_qs(urlsplit(sc["issue_url"]).query)
+    form = Path(__file__).resolve().parents[1] / ".github" / "ISSUE_TEMPLATE" / query["template"][0]
+    field_ids = {item.get("id") for item in yaml.safe_load(form.read_text(encoding="utf-8"))["body"]}
+    assert set(query) - {"template", "title"} <= field_ids and "body" not in query
+    assert "Danbooru character tag: amiya_(arknights)" in query["what"][0]

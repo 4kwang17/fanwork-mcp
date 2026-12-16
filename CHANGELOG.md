@@ -69,7 +69,8 @@ Version 0.1.0 (made public 2026-12-16) reported these verdicts wrongly. Each fix
   - `needs_choice` when no franchise has at least 4× the Danbooru posts of the next one;
   - `not_covered` when the character's own work has no record.
 
-  Both answers have `verdict: null`, no image, the evidence and a prefilled issue link. On the 58 pre-registered names,
+  Both answers have `verdict: null`, no image, the evidence and a prefilled issue link, which opens the
+  coverage-request issue form with the name and Danbooru tags in its first field. On the 58 pre-registered names,
   silent wrong-IP verdicts fell from 18/58 to 0/58. On the 27 held-out names they fell from 5/27 to 2/27 (Faust,
   Mika).
 - Activity wording: `uses_official_voice` and `uses_official_music` mean official audio used as material. Game audio

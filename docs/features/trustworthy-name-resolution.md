@@ -258,14 +258,16 @@ bound on these names, not a guarantee.
  "copyright": "vocaloid",
  "message": "'Hatsune Miku' resolves to Hatsune Miku from the Danbooru copyright 'vocaloid', which has no record in the fan-work guideline knowledge base. No verdict was issued: this is not permission. …",
  "covered_ips": ["blue_archive", "genshin_impact", "hololive", "honkai_star_rail", "nijisanji", "project_moon", "umamusume", "zenless_zone_zero"],
- "issue_url": "https://github.com/4kwang17/fanwork-mcp/issues/new?title=Coverage%20request%3A%20vocaloid&body=Character%20name%20typed%3A%20Hatsune%20Miku%0ADanbooru%20copyright%3A%20vocaloid%0A…",
+ "issue_url": "https://github.com/4kwang17/fanwork-mcp/issues/new?template=feature_request.yml&title=Coverage%20request%3A%20vocaloid&what=Character%20name%20typed%3A%20Hatsune%20Miku%0ADanbooru%20copyright%3A%20vocaloid%0A…",
  "collab_appearances": [{"source": "SchaleDB", "host_ip": "blue_archive", "note": "Listed as a Blue Archive collaboration guest (SchaleDB DevName CH99xx)."}],
  "disclaimer": "Not legal advice. …"
 }
 ```
 
-The issue link only opens GitHub's "new issue" form; nothing is sent. Its body holds exactly three things:
-the name as typed, the Danbooru copyright and the Danbooru character tag. The URL is 381 characters long.
+The issue link only opens GitHub's coverage-request issue form; nothing is sent. Its prefilled "What and why"
+field holds exactly three things: the name as typed, the Danbooru copyright and the Danbooru character tag. The
+URL is 322 characters long. (Until the launch review on 2026-12-17 the link prefilled `body`, which GitHub ignores
+for issue forms; it now uses `template=feature_request.yml` and the form's field id `what`.)
 
 ## Prior art and what is (not) new
 
