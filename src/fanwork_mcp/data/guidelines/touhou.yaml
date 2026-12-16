@@ -1,0 +1,180 @@
+# Touhou Project (Team Shanghai Alice / 上海アリス幻樂団) fan-work rules.
+# Quotes copied from the visible text of the official pages in `sources` on the `retrieved` date
+# (browser-rendered, so text inside HTML comments is never quoted: the video-posting page carries a
+# commented-out list of prohibitions that is not part of the published guideline).
+# Verdicts follow the Japanese pages. The English page is an older translation (UPDATE: November 10, 2020)
+# and is quoted only where it says the same thing.
+id: touhou
+names: {en: "Touhou Project", ja: "東方Project", ko: "동방 프로젝트", zh: "东方Project"}
+aliases: ["touhou", "東方", "東方Project", "東方プロジェクト", "touhou project", "동방 프로젝트", "동방프로젝트", "东方Project", "Team Shanghai Alice", "上海アリス幻樂団"]
+kind: game
+retrieved: "2026-12-17"
+status: verified
+rights_holders:
+  - "Team Shanghai Alice (上海アリス幻樂団, ZUN)"
+summary: >-
+  Individual fan activity is basically free within common sense: say that the work is a Touhou Project fan
+  work, avoid the listed prohibitions (image damage, passing off as official, game material other than
+  screenshots and play videos, endings, personal ideology). Fan works may be distributed only through the
+  channels where the original games are sold or that are permitted (doujin events and shops, packaged
+  mail order, BOOK☆WALKER, 東方同人音楽流通, game download stores, indie game sites); browser and phone games
+  must be free. Individuals may stream and post videos with creative input and monetise them through the
+  video sites' official systems. Companies and crowdfunding need individual contact first.
+search:
+  danbooru_copyright: [touhou]
+  wiki_api: "https://touhou.fandom.com/api.php"
+  official_links:
+    - {label: "東方Projectの二次創作ガイドライン", url: "https://touhou-project.news/guideline/"}
+    - {label: "Guidelines for Touhou Project Fan Creators (EN, 2020 translation)", url: "https://touhou-project.news/guidelines_en/"}
+    - {label: "動画配信サービスへの投稿に関するガイドライン", url: "https://touhou-project.news/guideline_videoposting/"}
+    - {label: "Official news site (東方Projectよもやまニュース)", url: "https://touhou-project.news/"}
+    - {label: "BOOTH paid-download sales arrangement (published by BOOTH, not recorded as a document)", url: "https://booth.pm/rights_clearance_touhou"}
+
+documents:
+  - id: touhou_fan_creation_guideline
+    regions: [ALL]
+    title: "東方Projectの二次創作ガイドライン / Guidelines for Touhou Project Fan Creators"
+    publisher: "上海アリス幻樂団 (Team Shanghai Alice)"
+    scope: title
+    page_updated: "更新日:2024年5月31日 (JP page); the EN page reads UPDATE: November 10, 2020"
+    applicability_note: >-
+      Covers Team Shanghai Alice's Touhou Project. Licensed spin-off titles made by other companies (such as
+      東方LostWord) have their own publishers, which may set their own terms; check those separately. The page says earlier guidelines (Mr. Takker's page and ZUN's 2008-12-10 and
+      2011-02-14 posts) remain valid for matters it does not cover; those were not recorded. The English
+      page (2020-11-10) predates the 2024 crowdfunding item and the 2021 video-posting guideline.
+    sources:
+      - url: "https://touhou-project.news/guideline/"
+        lang: ja
+        fetch: browser
+        anchor_start: "東方Projectの二次創作ガイドライン"
+        anchor_end: "これまで東方Projectの二次創作についてのガイドラインを公開していただいたタッカーさんに、改めて感謝いたします。"
+      - url: "https://touhou-project.news/guidelines_en/"
+        lang: en
+        fetch: browser
+        anchor_start: "Guidelines for Touhou Project Fan Creators"
+        anchor_end: "Special thanks to Mr. Takker for hosting Touhou Project creator guidelines ever since."
+    credits:
+      - text: "State that the work is a Touhou Project fan work (東方Projectの二次創作である事を明記)."
+        quote: {lang: ja, text: "東方Projectの二次創作である事を明記してください。"}
+      - text: "Works made under an individual licence must say so."
+        quote: {lang: ja, text: "その他、個別に許諾を得た物はその旨を明記してください。"}
+    prohibited_content:
+      - {lang: ja, text: "東方Projectのイメージを損なう内容"}
+      - {lang: ja, text: "他者の権利を侵害する、または侵害するおそれのある内容"}
+      - {lang: ja, text: "東方Projectの公式コンテンツであると誤解をまねく内容"}
+      - {lang: ja, text: "原作ゲームのエンディングを公開する行為"}
+      - {lang: ja, text: "原作コンテンツや二次創作物を利用し、個人の思想を発信する行為"}
+      - {lang: ja, text: "二次創作物を、その二次創作者に無断で再利用する行為"}
+      - {lang: ja, text: "その他過剰な性的表現や、特定の個人、団体、人種などを中傷する内容等、社会通念上著しく不適応だと判断される行為"}
+      - {lang: ja, text: "また、ZUN本人の許可無く、本人の写真を加工・公開する行為は認められません。"}
+    rules:
+      non_commercial_fan_works:
+        verdict: allowed
+        summary: "Fan works as individual fan activity are basically free within common sense, if they state that they are Touhou Project fan works and avoid the prohibited items."
+        conditions: ["individual fan activity", "state that it is a Touhou Project fan work", "none of the prohibited items"]
+        quotes:
+          - {lang: ja, text: "個人でのファン活動としての二次創作は、常識の範囲内で基本的に自由です。"}
+          - {lang: ja, text: "ただし、以下の条件を守ってください。"}
+          - {lang: en, text: "In short, you may simply use your common sense if you're an individual or group (as opposed to a legal person) creating Fan Content (stuff you make based on Touhou Project) just for fun."}
+      game_footage:
+        verdict: conditional
+        summary: "Screenshots and play videos are the only game material that may be used; fan videos including play videos of the original games may be posted to video services. Publishing the original games' endings is prohibited."
+        conditions: ["screenshots and play videos only", "no endings of the original games"]
+        quotes:
+          - {lang: ja, text: "スクリーンショット、プレイ動画以外のゲーム素材を使用、公開する行為"}
+          - {lang: ja, text: "二次創作動画(原作のプレイ動画含む)を動画配信サービスで配信すること。"}
+          - {lang: ja, text: "原作ゲームのエンディングを公開する行為"}
+      official_art:
+        verdict: prohibited
+        summary: "Using or publishing game material other than screenshots and play videos is prohibited, so sprites, character art or other assets taken from the original games may not be used."
+        quotes:
+          - {lang: ja, text: "スクリーンショット、プレイ動画以外のゲーム素材を使用、公開する行為"}
+      official_music:
+        verdict: conditional
+        summary: "Fan music may be sold as downloads through 東方同人音楽流通, one of the listed distribution channels. The page does not say whether the games' own music files count as the prohibited 'game material'."
+        conditions: ["fan music sold only through permitted channels (e.g. 東方同人音楽流通)", "using the games' own audio files is not addressed"]
+        quotes:
+          - {lang: ja, text: "東方同人音楽流通を介してのダウンロード用楽曲販売"}
+        related:
+          - {lang: ja, text: "スクリーンショット、プレイ動画以外のゲーム素材を使用、公開する行為", why: "listed prohibition; the page does not say whether music files count as game material"}
+      merch_sales:
+        verdict: conditional
+        summary: "Fan works may be distributed only through channels where the original is sold or that are permitted: doujin events, doujin shops (shop and online), individually licensed events and channels, mail order of packaged items, BOOK☆WALKER e-books, downloads via 東方同人音楽流通, download stores that sell the original games, paid circle events and indie game sites. Crowdfunding is basically not allowed; contact them first if you must."
+        conditions: ["only through the listed or permitted channels", "self mail order only for packaged items", "no crowdfunding without contacting them first"]
+        quotes:
+          - {lang: ja, text: "二次創作物の頒布は、原作が販売されている流通か、許可している流通のみで行えます。"}
+          - {lang: ja, text: "同人誌即売会、同人ショップ(店頭・オンライン)、個別に許諾を受けた催事および流通、自家通販(パッケージとして制作された物に限る)"}
+          - {lang: ja, text: "クラウドファンディングについては、個人活動の範囲を超える資金集めに伴うトラブルに、版元として責任を負いかねる為、基本的に実施しないでください。"}
+          - {lang: ja, text: "どうしても実施したい場合は、無断では行わず、個別にお問い合わせください。"}
+      corporate_use:
+        verdict: conditional
+        summary: "A company doing fan works or fan activity for profit must contact Team Shanghai Alice individually first."
+        conditions: ["individual contact with Team Shanghai Alice before any for-profit corporate activity"]
+        quotes:
+          - {lang: ja, text: "企業が営利目的で二次創作やファン活動を行う場合は、個別にお問い合わせください。"}
+          - {lang: en, text: "If you are a legal person creating Fan Content as a business activity, please contact us."}
+      fan_games:
+        verdict: conditional
+        summary: "Fan games may be distributed through the permitted channels (doujin events and shops, download stores that sell the original games, indie game sites). Browser and smartphone games must be free; in-app ads and a paid ad-removal option are allowed."
+        conditions: ["browser and smartphone games free of charge (ads and paid ad removal allowed)", "other games only through the permitted channels"]
+        quotes:
+          - {lang: ja, text: "ブラウザ上で動くゲームアプリ、スマートフォンでのゲームアプリは無料のもののみとします。アプリ内への広告の導入、広告機能の解除のための課金機能はOKです。"}
+          - {lang: ja, text: "原作ゲームが販売されているダウンロードストア、サークル活動として開催される有料イベント、インディーゲームサイト、等"}
+      commissions:
+        verdict: unspecified
+        summary: "Paid commissions are not addressed."
+      ai_generated_content:
+        verdict: unspecified
+        summary: "AI is not mentioned on the Japanese or English page (read 2026-12-17)."
+      ai_training_voice_clone:
+        verdict: unspecified
+        summary: "AI training and voice cloning are not mentioned on the Japanese or English page (read 2026-12-17)."
+
+  - id: touhou_video_posting_guideline
+    regions: [ALL]
+    title: "動画配信サービスへの投稿に関するガイドライン"
+    publisher: "上海アリス幻樂団 (Team Shanghai Alice)"
+    scope: title
+    page_updated: "更新日:2021年7月8日 (printed on the page)"
+    applicability_note: >-
+      Video posting and streaming about Touhou Project by individuals; to be read together with the fan-creation
+      guideline. Japanese only (no English version is linked from the guideline pages).
+    sources:
+      - url: "https://touhou-project.news/guideline_videoposting/"
+        lang: ja
+        fetch: browser
+        anchor_start: "動画配信サービスへの投稿に関するガイドライン"
+        anchor_end: "の免責も併せてご確認下さい。"
+    credits: []
+    credit_note: "The fan-creation guideline's requirement to state that the work is a Touhou Project fan work applies."
+    prohibited_content: []
+    rules:
+      game_footage:
+        verdict: conditional
+        summary: "Individuals may stream and post videos about Touhou Project as fan activity, with creative input from the streamer; a let's-play with commentary counts as creative. Third-party IP in the video (e.g. someone else's fan work) needs its owner's permission."
+        conditions: ["individual fan activity", "creative input from the streamer (let's-play commentary counts)", "permission for any third-party IP in the video"]
+        quotes:
+          - {lang: ja, text: "上海アリス幻樂団は、東方Projectに関する動画配信をファン活動(二次創作)の一環として捉え、個人の方が自由に配信を行うことを許可します。"}
+          - {lang: ja, text: "そのため、配信者の創作性のあるものでお願い致します。"}
+          - {lang: ja, text: "※ 例えば配信者による実況プレイなども、創作性があるものとみなします。"}
+          - {lang: ja, text: "第三者の二次創作物を使用する場合など、配信内容に第三者が有する知的財産が含まれている場合、別途、その知的財産の所有者からの許諾をお願い致します。"}
+      monetized_video:
+        verdict: conditional
+        summary: "Video for profit is prohibited, but monetising through the official systems of video-sharing sites (niconico, Facebook, Instagram, Mildom, Twitch, Twitter, YouTube or others) is not treated as for profit and is allowed. On a personal website only advertising revenue is allowed."
+        conditions: ["only the video sites' official monetisation systems", "personal website: advertising revenue only", "the video guideline's creative-input condition"]
+        quotes:
+          - {lang: ja, text: "営利目的での動画配信は禁止致しますが、上記の動画共有サイトでの公式なシステムを用いた収益化については、営利目的とみなさず、収益化を許可致します。"}
+          - {lang: ja, text: "動画は、ニコニコ動画、Facebook、Instagram、Mildom、Twitch、Twitter、YouTube、またはその他の動画共有サイトにて、投稿して頂くことが可能です。"}
+          - {lang: ja, text: "また、個人のウェブサイトへの掲載も可能ですが、広告以外での収益化は禁止です。"}
+      official_music:
+        verdict: conditional
+        summary: "Arrangements of the original music, sung covers and played covers by the streamer are named as examples of creative streams."
+        conditions: ["arrangement or cover with the streamer's own creative input"]
+        quotes:
+          - {lang: ja, text: "配信者による原曲のアレンジ、うたってみた、弾いてみたなどの創作性のあるもの"}
+      corporate_use:
+        verdict: conditional
+        summary: "The guideline permits individuals; a company that wants to do anything the guideline does not cover must contact them individually."
+        conditions: ["individual contact with Team Shanghai Alice first"]
+        quotes:
+          - {lang: ja, text: "※ 本ガイドラインに該当しない活動を行いたい法人の方は個別にお問い合わせください。"}

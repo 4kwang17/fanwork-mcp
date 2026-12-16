@@ -29,6 +29,24 @@
   "fetched": "2026-12-16",
   "method": "static"
  },
+ "https://touhou-project.news/guideline/": {
+  "sha256": "9e469114f603ee07f498bf15f098d070f5e7d6dd82e7eb9be70b1cf01f8a4af4",
+  "chars": 1561,
+  "fetched": "2026-12-17",
+  "method": "browser"
+ },
+ "https://touhou-project.news/guideline_videoposting/": {
+  "sha256": "8838632430763e8985afd5bb5b780ddbc9957ecb49b502bb6024c135a7531f35",
+  "chars": 987,
+  "fetched": "2026-12-17",
+  "method": "browser"
+ },
+ "https://touhou-project.news/guidelines_en/": {
+  "sha256": "5552568f04eef63c399499177547de4ad0561dc0c6faacdd0f8076af05aae31e",
+  "chars": 3218,
+  "fetched": "2026-12-17",
+  "method": "browser"
+ },
  "https://umamusume.jp/derivativework_guidelines/": {
   "sha256": "381b22d564cef0ae7bd9c20d69e6af72024cdaac0da7844e1f5bfa9cc9509c23",
   "chars": 772,

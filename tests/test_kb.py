@@ -50,3 +50,13 @@ def test_hololive_clips_ask_for_channel_registration():
     conditions = report["regions"][0]["activities"][0]["by_document"][0]["conditions"]
     assert any("register the clip channel" in c for c in conditions)
     assert any("third-party content" in c for c in conditions)
+
+
+def test_touhou_record_from_both_official_documents():
+    ip = kb.find_ip("東方")
+    assert ip is not None and ip.id == "touhou" and ip.status == "verified"
+    assert kb.ip_for_danbooru_copyright("touhou") is ip
+    report = checker.check_use_case(ip, ["monetized_video", "ai_generated_visuals", "ai_voice_clone", "ai_training"])
+    verdict, docs = _cited_docs(report, "ALL", "monetized_video")
+    assert verdict == "conditional" and docs == {"touhou_video_posting_guideline"}
+    assert [_cited_docs(report, "ALL", a)[0] for a in ("ai_generated_visuals", "ai_voice_clone", "ai_training")] == ["unspecified"] * 3
