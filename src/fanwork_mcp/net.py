@@ -1,0 +1,104 @@
+"""Small async HTTP layer: on-disk cache, per-host rate limit, generic User-Agent."""
+
+from __future__ import annotations
+
+import asyncio
+import hashlib
+import json
+import os
+import time
+from pathlib import Path
+from typing import Any
+from urllib.parse import urlencode, urlsplit
+
+import httpx
+from platformdirs import user_cache_dir
+
+USER_AGENT = "fanwork-mcp/0.1 (open-source MCP server; fan-work guideline checker)"
+BROWSER_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36 fanwork-mcp/0.1"
+
+# Minimum seconds between two requests to the same host.
+MIN_INTERVAL = {
+    "danbooru.donmai.us": 0.6,
+    "schaledb.com": 0.5,
+    "hololive.hololivepro.com": 1.0,
+    "hololivepro.com": 1.0,
+    "bbs-api-os.hoyolab.com": 1.0,
+    "cdn.syndication.twimg.com": 1.0,
+}
+DEFAULT_INTERVAL = 0.5
+
+DAY = 86400
+
+
+def cache_dir() -> Path:
+    path = Path(os.environ.get("FANWORK_CACHE_DIR") or user_cache_dir("fanwork-mcp"))
+    path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+class Fetcher:
+    def __init__(self) -> None:
+        self._last: dict[str, float] = {}
+        self._locks: dict[str, asyncio.Lock] = {}
+        self._client: httpx.AsyncClient | None = None
+
+    def _client_get(self) -> httpx.AsyncClient:
+        if self._client is None:
+            self._client = httpx.AsyncClient(
+                timeout=httpx.Timeout(30.0), follow_redirects=True, headers={"User-Agent": USER_AGENT}
+            )
+        return self._client
+
+    async def _wait_turn(self, host: str) -> None:
+        lock = self._locks.setdefault(host, asyncio.Lock())
+        async with lock:
+            gap = MIN_INTERVAL.get(host, DEFAULT_INTERVAL)
+            now = time.monotonic()
+            wait = self._last.get(host, 0.0) + gap - now
+            if wait > 0:
+                await asyncio.sleep(wait)
+            self._last[host] = time.monotonic()
+
+    @staticmethod
+    def _key(url: str, params: dict[str, Any] | None) -> Path:
+        full = url + ("?" + urlencode(sorted((params or {}).items()), doseq=True) if params else "")
+        h = hashlib.sha256(full.encode()).hexdigest()[:32]
+        d = cache_dir() / "http"
+        d.mkdir(exist_ok=True)
+        return d / f"{h}.json"
+
+    async def get(
+        self,
+        url: str,
+        params: dict[str, Any] | None = None,
+        *,
+        ttl: float = DAY,
+        headers: dict[str, str] | None = None,
+        as_json: bool = True,
+    ) -> Any:
+        """GET with cache. Returns parsed JSON (as_json) or text. Raises httpx.HTTPStatusError on 4xx/5xx."""
+        path = self._key(url, params)
+        if ttl > 0 and path.exists():
+            try:
+                entry = json.loads(path.read_text(encoding="utf-8"))
+                if time.time() - entry["t"] < ttl:
+                    return entry["body"]
+            except (ValueError, KeyError):
+                pass
+        host = urlsplit(url).hostname or ""
+        await self._wait_turn(host)
+        resp = await self._client_get().get(url, params=params, headers=headers)
+        resp.raise_for_status()
+        body = resp.json() if as_json else resp.text
+        if ttl > 0:
+            path.write_text(json.dumps({"t": time.time(), "url": str(resp.url), "body": body}, ensure_ascii=False), encoding="utf-8")
+        return body
+
+    async def aclose(self) -> None:
+        if self._client is not None:
+            await self._client.aclose()
+            self._client = None
+
+
+fetcher = Fetcher()
