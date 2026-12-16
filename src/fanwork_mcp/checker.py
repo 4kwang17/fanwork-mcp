@@ -10,7 +10,7 @@ from __future__ import annotations
 import datetime as dt
 from typing import Any, Literal
 
-from .kb import IP, SEVERITY, Document
+from .kb import IP, REGIONS, SEVERITY, Document
 
 Activity = Literal[
     "non_commercial_fanart",
@@ -188,11 +188,23 @@ def region_groups(ip: IP, region: str) -> list[tuple[str, list[Document]]]:
     named = [r for r in ip.regions() if r != "ALL"]
     if not named:
         return [("ALL", list(ip.documents))]
+    if any("ALL" in d.regions for d in ip.documents):
+        # An all-region document also covers the regions no document names (KR and GLOBAL next to a
+        # JP-only document); report them as their own group instead of dropping them.
+        named += [r for r in REGIONS if r not in named]
     groups: dict[tuple[str, ...], list[str]] = {}
     for r in named:
         groups.setdefault(tuple(d.id for d in docs_for(r)), []).append(r)
     by_id = {d.id: d for d in ip.documents}
     return [(" / ".join(regs), [by_id[i] for i in ids]) for ids, regs in groups.items()]
+
+
+def _region_note(ip: IP, docs: list[Document]) -> str | None:
+    if not docs:
+        return "No guideline document is recorded for this region."
+    if all("ALL" in d.regions for d in docs) and any(r != "ALL" for d in ip.documents for r in d.regions):
+        return "No document specific to this region is recorded; only the documents that apply to every region are used."
+    return None
 
 
 def check_use_case(
@@ -229,7 +241,7 @@ def check_use_case(
         region_reports.append(
             {
                 "region": reg,
-                "note": None if docs else "No guideline document is recorded for this region.",
+                "note": _region_note(ip, docs),
                 "documents": [
                     {
                         "id": d.id,
