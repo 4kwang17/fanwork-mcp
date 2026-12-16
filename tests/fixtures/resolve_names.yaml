@@ -96,3 +96,37 @@ names:
   - {q: "Tsukino Mito", lang: en, copyright: [nijisanji], tags: [covered_jaen]}
   - {q: "月ノ美兎", lang: ja, copyright: [nijisanji], tags: [covered_jaen]}
   - {q: "イシュメール", lang: ja, copyright: [limbus_company, project_moon], tags: [covered_jaen]}
+
+# --- held-out block, added 2026-12-17 (03:40 AEDT) -----------------------------------------------
+# Labelled with the same criterion, before any run of the branch resolver on these names, so they test
+# whether the rules generalise beyond the 58 names above (which the resolver may have been tuned on).
+# Same label forms and expected-outcome rules. Scored separately: scripts/eval_resolve.py --block heldout_2026_12_17.
+# Extra tags: sibling = a franchise next to a covered one (Honkai Impact 3rd next to Honkai: Star Rail).
+heldout_2026_12_17:
+  - {q: "Shirakami Fubuki", lang: en, copyright: [hololive], tags: [covered_jaen]}
+  - {q: "白上フブキ", lang: ja, copyright: [hololive], tags: [covered_jaen]}
+  - {q: "Kuzuha", lang: en, copyright: [nijisanji], tags: [covered_jaen]}
+  - {q: "Sorasaki Hina", lang: en, copyright: [blue_archive], tags: [covered_jaen]}
+  - {q: "Klee", lang: en, copyright: [genshin_impact], tags: [covered_jaen]}
+  - {q: "Acheron", lang: en, copyright: ["honkai:_star_rail"], tags: [covered_jaen]}
+  - {q: "Special Week", lang: en, copyright: [umamusume], tags: [covered_jaen]}
+  - {q: "Jane Doe", lang: en, copyright: [zenless_zone_zero], tags: [covered_jaen]}
+  - {q: "Hong Lu", lang: en, copyright: [limbus_company, project_moon], tags: [covered_jaen]}
+  - {q: "クレー", lang: ja, copyright: [genshin_impact], tags: [covered_jaen]}
+  - {q: "スペシャルウィーク", lang: ja, copyright: [umamusume], tags: [covered_jaen]}
+  - {q: "시로코", lang: ko, copyright: [blue_archive], tags: [covered_ba_ko]}
+  - {q: "시라카미 후부키", lang: ko, copyright: [hololive], tags: [ko_covered]}
+  - {q: "클레", lang: ko, copyright: [genshin_impact], tags: [ko_covered]}
+  - {q: "아케론", lang: ko, copyright: ["honkai:_star_rail"], tags: [ko_covered]}
+  - {q: "홍루", lang: ko, copyright: [limbus_company, project_moon], tags: [ko_covered]}
+  - {q: "Elysia", lang: en, copyright: [honkai_impact_3rd], tags: [uncovered, sibling]}
+  - {q: "Kiana Kaslana", lang: en, copyright: [honkai_impact_3rd], tags: [uncovered, sibling]}
+  - {q: "Asuka Langley", lang: en, copyright: [neon_genesis_evangelion], tags: [uncovered]}
+  - {q: "Kitagawa Marin", lang: en, copyright: [sono_bisque_doll_wa_koi_wo_suru], tags: [uncovered]}
+  - {q: "後藤ひとり", lang: ja, copyright: ["bocchi_the_rock!"], tags: [uncovered]}
+  - {q: "마키마", lang: ko, copyright: [chainsaw_man], tags: [uncovered]}
+  - {q: "Bronya", lang: en, choice: [["honkai:_star_rail"], [honkai_impact_3rd]], tags: [sibling]}
+  - {q: "Himeko", lang: en, choice: [["honkai:_star_rail"], [honkai_impact_3rd]], tags: [sibling]}
+  - {q: "Mika", lang: en, choice: [[blue_archive], [idolmaster_cinderella_girls, idolmaster]], tags: []}
+  - {q: "Mari", lang: en, choice: [[blue_archive], [neon_genesis_evangelion]], tags: []}
+  - {q: "Faust", lang: en, choice: [[limbus_company, project_moon], [guilty_gear]], tags: []}

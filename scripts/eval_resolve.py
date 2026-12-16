@@ -3,6 +3,8 @@
     uv run python scripts/eval_resolve.py                   # before (base commit) and after (this tree)
     uv run python scripts/eval_resolve.py --only after      # skip the base-commit run
     uv run python scripts/eval_resolve.py --ratios 2,4,8    # also re-run "after" with other dominance ratios
+    uv run python scripts/eval_resolve.py --only before --base-src ../base/src --json before.json --workdir W
+    uv run python scripts/eval_resolve.py --only after --prior before.json --json all.json --workdir W
 
 Every name in tests/fixtures/resolve_names.yaml is sent in-process as
 check_use_case(name, ["sells_merch"]) (the critic's probe call). "before" runs the code and KB of
@@ -10,6 +12,8 @@ check_use_case(name, ["sells_merch"]) (the critic's probe call). "before" runs t
 a fresh FANWORK_CACHE_DIR: the SchaleDB student index and the hololive talent list are fetched once
 and timed separately, then a cold pass (empty HTTP cache for everything else) and a warm pass (same
 names again) are timed per name. Live network: Danbooru, SchaleDB, hololive and (after) Wikidata.
+Real HTTP requests (cache misses) are counted per host and phase (prefetch, cold, warm). Runs with
+--ratios reuse the "after" cache, so their requests and latencies are not cold.
 
 Outcome kinds: verdict (a report under some IP), needs_choice, not_covered, not_found, error.
 "Silent wrong-IP verdict" = a verdict whose IP is not the labelled one (any verdict on a name
@@ -74,7 +78,7 @@ async def _probe(server: Any, name: str) -> dict[str, Any]:
     return out
 
 
-async def _worker(src: str, cache: str, ratio: float | None, passes: list[str]) -> None:
+async def _worker(src: str, cache: str, ratio: float | None, passes: list[str], block: str) -> None:
     os.environ["FANWORK_CACHE_DIR"] = cache
     sys.path.insert(0, src)
     import logging
@@ -84,22 +88,43 @@ async def _worker(src: str, cache: str, ratio: float | None, passes: list[str]) 
     from fanwork_mcp.net import fetcher
     from fanwork_mcp.sources import hololive, schaledb
 
+    # Count real HTTP requests per host and phase: every request that misses the on-disk cache
+    # waits for its per-host turn first (a 429 retry waits again and counts again).
+    phase = ["prefetch"]
+    requests: dict[str, dict[str, int]] = {}
+    waited = fetcher._wait_turn
+
+    async def counted_turn(host: str) -> None:
+        per = requests.setdefault(phase[0], {})
+        per[host] = per.get(host, 0) + 1
+        await waited(host)
+
+    fetcher._wait_turn = counted_turn  # type: ignore[method-assign]
+
+    def total() -> int:
+        return sum(sum(h.values()) for h in requests.values())
+
     if ratio is not None and hasattr(search, "DOMINANCE_RATIO"):
         search.DOMINANCE_RATIO = ratio
-    entries = yaml.safe_load(FIXTURE.read_text(encoding="utf-8"))["names"]
+    entries = yaml.safe_load(FIXTURE.read_text(encoding="utf-8"))[block]
     t0 = time.perf_counter()
     await schaledb.index()
     await hololive.talents()
-    out: dict[str, Any] = {"src": src, "ratio": getattr(search, "DOMINANCE_RATIO", None),
-                           "index_prefetch_s": round(time.perf_counter() - t0, 2), "results": []}
+    out: dict[str, Any] = {"src": src, "block": block, "ratio": getattr(search, "DOMINANCE_RATIO", None),
+                           "index_prefetch_s": round(time.perf_counter() - t0, 2), "results": [],
+                           "started": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
     for e in entries:
         row: dict[str, Any] = {"q": e["q"], "lang": e["lang"], "tags": e.get("tags", []), "expected": _expected(e, kb)}
         for p in passes:
+            phase[0] = p
+            before = total()
             row[p] = await _probe(server, e["q"])
+            row[p]["requests"] = total() - before
         out["results"].append(row)
         print(f"  {e['q']}: {row[passes[0]]['kind']} {row[passes[0]].get('ip') or row[passes[0]].get('copyright') or ''}",
               file=sys.stderr, flush=True)
     await fetcher.aclose()
+    out["http_requests"] = requests
     print(json.dumps(out, ensure_ascii=False))
 
 
@@ -154,13 +179,20 @@ def summary(run: dict[str, Any], kbmap: dict[str, str | None]) -> dict[str, Any]
         if ts:
             out[f"median_latency_{p}_s"] = round(statistics.median(ts), 3)
             out[f"max_latency_{p}_s"] = round(max(ts), 3)
+    reqs = run.get("http_requests") or {}
+    for p in ("prefetch", "cold", "warm"):
+        per = reqs.get(p, {})
+        out[f"http_{p}_danbooru"] = per.get("danbooru.donmai.us", 0)
+        out[f"http_{p}_wikidata"] = per.get("www.wikidata.org", 0)
+        out[f"http_{p}_other_hosts"] = sum(v for h, v in per.items() if h not in ("danbooru.donmai.us", "www.wikidata.org"))
     return out
 
 
 # ----------------------------------------------------------------------------- driver
 
-def _run_worker(src: Path, cache: Path, ratio: float | None, passes: str) -> dict[str, Any]:
-    cmd = [sys.executable, str(Path(__file__).resolve()), "--worker", "--src", str(src), "--cache", str(cache), "--passes", passes]
+def _run_worker(src: Path, cache: Path, ratio: float | None, passes: str, block: str) -> dict[str, Any]:
+    cmd = [sys.executable, str(Path(__file__).resolve()), "--worker", "--src", str(src), "--cache", str(cache), "--passes", passes,
+           "--block", block]
     if ratio is not None:
         cmd += ["--ratio", str(ratio)]
     proc = subprocess.run(cmd, stdout=subprocess.PIPE, text=True, check=True)
@@ -168,6 +200,7 @@ def _run_worker(src: Path, cache: Path, ratio: float | None, passes: str) -> dic
 
 
 def _extract(base: str, dest: Path) -> Path:
+    dest.mkdir(parents=True, exist_ok=True)
     archive = dest / "src.tar"
     with archive.open("wb") as f:
         subprocess.run(["git", "-C", str(ROOT), "archive", base, "src"], stdout=f, check=True)
@@ -205,13 +238,17 @@ def main() -> None:
     ap.add_argument("--ratio", type=float)
     ap.add_argument("--passes", default="cold,warm")
     ap.add_argument("--base", default="0f6b427", help="commit for the 'before' run")
+    ap.add_argument("--base-src", help="src/ of a checkout of --base (e.g. a git worktree) to use instead of git archive")
+    ap.add_argument("--block", default="names",
+                    help="fixture list to run: names (the 58 pre-registered in 1d704bb) or a later dated block such as heldout_2026_12_17")
+    ap.add_argument("--prior", help="JSON from an earlier --json run: its runs join the tables without being re-run")
     ap.add_argument("--only", choices=["before", "after"])
     ap.add_argument("--ratios", default="", help="extra dominance ratios for the 'after' code, e.g. 2,4,8")
     ap.add_argument("--json", help="write all raw results here")
     ap.add_argument("--workdir", help="where caches and the extracted base go (default: a temp dir)")
     a = ap.parse_args()
     if a.worker:
-        asyncio.run(_worker(a.src, a.cache, a.ratio, a.passes.split(",")))
+        asyncio.run(_worker(a.src, a.cache, a.ratio, a.passes.split(","), a.block))
         return
 
     work = Path(a.workdir or tempfile.mkdtemp(prefix="fanwork-eval-"))
@@ -222,16 +259,17 @@ def main() -> None:
     registered = yaml.safe_load(FIXTURE.read_text(encoding="utf-8"))["dominance_ratio"]
     if getattr(search, "DOMINANCE_RATIO", None) != registered:
         sys.exit(f"search.DOMINANCE_RATIO={getattr(search, 'DOMINANCE_RATIO', None)} differs from the pre-registered R={registered}")
-    runs: dict[str, Any] = {}
+    runs: dict[str, Any] = json.loads(Path(a.prior).read_text(encoding="utf-8"))["runs"] if a.prior else {}
     if a.only != "after":
         print(f"[before] {a.base}", file=sys.stderr)
-        runs["before"] = _run_worker(_extract(a.base, work / "base"), work / "cache-before", None, "cold,warm")
+        base_src = Path(a.base_src) if a.base_src else _extract(a.base, work / "base")
+        runs["before"] = _run_worker(base_src, work / "cache-before", None, "cold,warm", a.block)
     if a.only != "before":
         print("[after] working tree", file=sys.stderr)
-        runs["after"] = _run_worker(ROOT / "src", work / "cache-after", None, "cold,warm")
+        runs["after"] = _run_worker(ROOT / "src", work / "cache-after", None, "cold,warm", a.block)
         for r in [float(x) for x in a.ratios.split(",") if x.strip()]:
             print(f"[after, R={r:g}] (cache reused from the after run)", file=sys.stderr)
-            runs[f"after_R{r:g}"] = _run_worker(ROOT / "src", work / "cache-after", r, "cold")
+            runs[f"after_R{r:g}"] = _run_worker(ROOT / "src", work / "cache-after", r, "cold", a.block)
 
     for name, run in runs.items():
         print(f"\n=== {name} (R={run.get('ratio')}) ===")
