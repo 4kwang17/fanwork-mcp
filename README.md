@@ -85,7 +85,7 @@ Activities accepted by `check_use_case`: `non_commercial_fanart`, `monetized_vid
 
 ### How verdicts are decided (deterministic)
 
-1. Each activity maps to a rule key, for example `ai_voice_clone` → `ai_training_voice_clone`. Every document that covers the region gives its recorded verdict. A rule that a document doesn't record is `unspecified`.
+1. Each activity maps to a rule key, for example `ai_voice_clone` → `ai_training_voice_clone`. Every document that covers the region gives its recorded verdict. A rule that a document doesn't record is `unspecified`. The activity takes the strictest verdict among the documents that address it, and is `unspecified` only when none of them does (for Genshin merch, the merchandise page decides even though the legal FAQ is silent).
 2. **Severity order:** `prohibited` > `unspecified` > `conditional` > `allowed`. A region group takes its worst row, and the report takes its worst region. `unspecified` ranks above `conditional` because an unaddressed use has no permission behind it.
 3. **Non-commercial-only material in a commercial project.** Some rules are flagged non-commercial-only, such as the HoYoverse rules on character voice and music. When such a rule is combined with `monetized_*`, `sells_merch`, `commissions` or `corporate_use`, that row becomes `prohibited`, and the engine adds a note saying why.
 4. **`transformative`:** `false` applies the guideline's copy clause (for example Yostar's ban on copying or sampling with low creativity). `true` applies the creative-use reading. Leave it `null` to keep the recorded default.

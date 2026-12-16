@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Annotated, Any, Literal
 
 from mcp.server.mcpserver import Image, MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import CallToolResult, TextContent
 from pydantic import Field
 
@@ -41,7 +42,7 @@ Rating = Literal["g", "s", "q", "e"]
 def _ip_or_error(ip: str) -> kb.IP:
     found = kb.find_ip(ip)
     if found is None:
-        raise ValueError(f"Unknown IP {ip!r}. Known ids: {', '.join(kb.load_all())}")
+        raise ToolError(f"Unknown IP {ip!r}. Known ids: {', '.join(kb.load_all())}")
     return found
 
 
@@ -84,7 +85,7 @@ def get_guideline(
     """
     found = _ip_or_error(ip)
     if rule and rule not in kb.RULE_KEYS:
-        raise ValueError(f"Unknown rule {rule!r}; expected one of {list(kb.RULE_KEYS)}")
+        raise ToolError(f"Unknown rule {rule!r}; expected one of {list(kb.RULE_KEYS)}")
     docs = []
     for d in found.documents:
         if region != "ALL" and not (region in d.regions or "ALL" in d.regions):
@@ -137,7 +138,7 @@ async def check_use_case(
         found = await search.search_character(ip_or_character, limit=1)
         cand = next(iter(found["candidates"]), None)
         if not cand or not cand.get("ip"):
-            raise ValueError(f"Could not resolve {ip_or_character!r} to an IP in the knowledge base. Use list_ips or pass the IP id.")
+            raise ToolError(f"Could not resolve {ip_or_character!r} to an IP in the knowledge base. Use list_ips or pass the IP id.")
         target = kb.load_all()[cand["ip"]["id"]]
         character = {"name": cand["name"], "names": cand["names"], "danbooru_tag": cand.get("danbooru_tag")}
     report = checker.check_use_case(target, list(activities), region=region, creator_type=creator_type,
