@@ -1,0 +1,303 @@
+{
+ "ip": {
+  "id": "blue_archive",
+  "name": "Blue Archive",
+  "names": {
+   "en": "Blue Archive",
+   "ja": "ブルーアーカイブ",
+   "ko": "블루 아카이브"
+  },
+  "rights_holders": [
+   "NEXON Games (developer) and NEXON Korea Corporation (KR service), per the KR operation policy at https://m.nexon.com/terms/634",
+   "Yostar, Inc. (Japanese service; author of the JP guideline)"
+  ],
+  "status": "verified"
+ },
+ "character": {
+  "name": "Takanashi Hoshino",
+  "names": {
+   "en": "Takanashi Hoshino",
+   "ja": "小鳥遊 ホシノ",
+   "ko": "타카나시 호시노"
+  },
+  "danbooru_tag": "hoshino_(blue_archive)"
+ },
+ "inputs": {
+  "activities": [
+   "monetized_shorts",
+   "ai_voice_clone",
+   "uses_official_voice"
+  ],
+  "region": "ALL",
+  "creator_type": "individual",
+  "merch_units": null,
+  "transformative": null,
+  "caller_notes": null
+ },
+ "overall_verdict": "prohibited",
+ "overall_risk": "high",
+ "regions": [
+  {
+   "region": "JP",
+   "note": null,
+   "documents": [
+    {
+     "id": "yostar_jp",
+     "title": "「ブルーアーカイブ」二次創作・ゲーム実況配信及び動画投稿に関するガイドライン",
+     "publisher": "株式会社Yostar",
+     "url": "https://bluearchive.jp/fankit/guidelines",
+     "scope": "title",
+     "applicability_note": null,
+     "page_updated": null
+    }
+   ],
+   "activities": [
+    {
+     "activity": "monetized_shorts",
+     "label": "Monetised Shorts / short-form video",
+     "verdict": "conditional",
+     "risk": "medium — conditions apply",
+     "by_document": [
+      {
+       "document": "yostar_jp",
+       "rule": "monetized_video",
+       "verdict": "conditional",
+       "base_verdict": "conditional",
+       "summary": "Let's-play streams and gameplay video uploads are free to do regardless of revenue. Other fan works are only covered when non-profit; ad revenue on non-gameplay fan videos is not addressed.",
+       "conditions": [
+        "counts as a let's-play stream or gameplay video (ゲーム実況)",
+        "not for political, religious or other promotion"
+       ],
+       "quotes": [
+        {
+         "text": "ゲーム実況の配信及び動画投稿は、個人や法人など利用者の所属や営利・非営利など収益に関わらず、以下の事項に抵触しないかぎり、事前の連絡なく自由に行っていただけます。",
+         "lang": "ja",
+         "url": "https://bluearchive.jp/fankit/guidelines"
+        }
+       ],
+       "related": [],
+       "engine_notes": []
+      }
+     ]
+    },
+    {
+     "activity": "ai_voice_clone",
+     "label": "AI voice clone of a character",
+     "verdict": "unspecified",
+     "risk": "unknown — not covered; ask the rights holder",
+     "by_document": [
+      {
+       "document": "yostar_jp",
+       "rule": "ai_training_voice_clone",
+       "verdict": "unspecified",
+       "base_verdict": "unspecified",
+       "summary": "AI training and voice cloning are not mentioned. The general prohibition on sampling official audio is shown as related context, not as an AI rule.",
+       "conditions": [],
+       "quotes": [],
+       "related": [
+        {
+         "text": "直接的にコンテンツの素材（イラスト、動画、音声、楽曲等）をコピー、スキャン、サンプリング、トレース等で使用するなど、創作性が無いまたは低いもの",
+         "lang": "ja",
+         "url": "https://bluearchive.jp/fankit/guidelines",
+         "why": "general prohibition on sampling official audio; the guideline says nothing about AI"
+        }
+       ],
+       "engine_notes": []
+      }
+     ]
+    },
+    {
+     "activity": "uses_official_voice",
+     "label": "Uses official voice lines",
+     "verdict": "prohibited",
+     "risk": "high",
+     "by_document": [
+      {
+       "document": "yostar_jp",
+       "rule": "official_voice",
+       "verdict": "prohibited",
+       "base_verdict": "prohibited",
+       "summary": "Sampling official audio (voice) into a fan work with no or low creativity is in the prohibited list. Game audio heard during a let's-play video falls under the let's-play section instead.",
+       "conditions": [],
+       "quotes": [
+        {
+         "text": "直接的にコンテンツの素材（イラスト、動画、音声、楽曲等）をコピー、スキャン、サンプリング、トレース等で使用するなど、創作性が無いまたは低いもの",
+         "lang": "ja",
+         "url": "https://bluearchive.jp/fankit/guidelines"
+        }
+       ],
+       "related": [],
+       "engine_notes": []
+      }
+     ]
+    }
+   ],
+   "verdict": "prohibited",
+   "required_credits": [],
+   "credit_notes": [
+    "The guideline does not ask for a credit line; it prohibits presenting work as official."
+   ],
+   "prohibited_content": [
+    {
+     "text": "当社ゲームのイメージを逸脱する、当社ゲームのイメージを損なう内容",
+     "lang": "ja",
+     "url": "https://bluearchive.jp/fankit/guidelines"
+    },
+    {
+     "text": "公序良俗に反する内容",
+     "lang": "ja",
+     "url": "https://bluearchive.jp/fankit/guidelines"
+    },
+    {
+     "text": "当社、もしくはゲーム公式と詐称しての活動",
+     "lang": "ja",
+     "url": "https://bluearchive.jp/fankit/guidelines"
+    },
+    {
+     "text": "弊社の公式製品かのような誤解を招くおそれがある内容",
+     "lang": "ja",
+     "url": "https://bluearchive.jp/fankit/guidelines"
+    }
+   ]
+  },
+  {
+   "region": "KR / GLOBAL",
+   "note": null,
+   "documents": [
+    {
+     "id": "nexon_game_ip_guide",
+     "title": "Nexon Game IP Guide for content developers",
+     "publisher": "Nexon Korea Corporation",
+     "url": "https://m.nexon.com/terms/716",
+     "scope": "publisher-wide",
+     "applicability_note": "Not Blue Archive-specific. No Blue Archive fan-work guideline was found on the official KR community (notices searched for 창작) or the Global site on 2026-12-16. This NEXON-wide guide is used because the KR operation policy (https://m.nexon.com/terms/634) states that Blue Archive is serviced by NEXON Korea. A separate NEXON America version (https://m.nexon.com/terms/1037) additionally allows selling merchandise at NEXON-hosted or permitting events; it is not applied here.",
+     "page_updated": null
+    }
+   ],
+   "activities": [
+    {
+     "activity": "monetized_shorts",
+     "label": "Monetised Shorts / short-form video",
+     "verdict": "allowed",
+     "risk": "low",
+     "by_document": [
+      {
+       "document": "nexon_game_ip_guide",
+       "rule": "monetized_video",
+       "verdict": "allowed",
+       "base_verdict": "allowed",
+       "summary": "Advertising revenue and donations are allowed when the UGC is uploaded to platforms anyone can access for free (YouTube, Twitch, Facebook...).",
+       "conditions": [
+        "free-to-access platform",
+        "attribution with the game's YouTube channel link"
+       ],
+       "quotes": [
+        {
+         "text": "You may collect advertising revenues or donations by uploading your UGC to content platforms (e.g., YouTube, Twitch, Facebook, etc.) that anyone can access for free.",
+         "lang": "en",
+         "url": "https://m.nexon.com/terms/716"
+        }
+       ],
+       "related": [],
+       "engine_notes": []
+      }
+     ]
+    },
+    {
+     "activity": "ai_voice_clone",
+     "label": "AI voice clone of a character",
+     "verdict": "unspecified",
+     "risk": "unknown — not covered; ask the rights holder",
+     "by_document": [
+      {
+       "document": "nexon_game_ip_guide",
+       "rule": "ai_training_voice_clone",
+       "verdict": "unspecified",
+       "base_verdict": "unspecified",
+       "summary": "AI training and voice cloning are not mentioned.",
+       "conditions": [],
+       "quotes": [],
+       "related": [],
+       "engine_notes": []
+      }
+     ]
+    },
+    {
+     "activity": "uses_official_voice",
+     "label": "Uses official voice lines",
+     "verdict": "unspecified",
+     "risk": "unknown — not covered; ask the rights holder",
+     "by_document": [
+      {
+       "document": "nexon_game_ip_guide",
+       "rule": "official_voice",
+       "verdict": "unspecified",
+       "base_verdict": "unspecified",
+       "summary": "Voice audio is not mentioned anywhere in the guide.",
+       "conditions": [],
+       "quotes": [],
+       "related": [],
+       "engine_notes": []
+      }
+     ]
+    }
+   ],
+   "verdict": "unspecified",
+   "required_credits": [
+    {
+     "document": "nexon_game_ip_guide",
+     "text": "Source: NEXON / Blue Archive — https://www.youtube.com/channel/UCj0iColXMAjPA92rH-AXVGQ (KR) or https://www.youtube.com/channel/UCsrnDYrkovQhCCE8kwKcvKQ (Global)",
+     "note": "Channel URLs are the ones linked from the official KR community and Global site.",
+     "quote": {
+      "text": "When you publish your UGC, please attribute the source (Nexon and the title of the respective game). In particular, please be sure to include a link to the relevant game's YouTube Channel",
+      "lang": "en",
+      "url": "https://m.nexon.com/terms/716"
+     }
+    },
+    {
+     "document": "nexon_game_ip_guide",
+     "text": "When game soundtracks are used: link NECORD Music's YouTube channel.",
+     "note": null,
+     "quote": {
+      "text": "or NECORD Music's YouTube Channel when using any soundtracks from Nexon games.",
+      "lang": "en",
+      "url": "https://m.nexon.com/terms/716"
+     }
+    }
+   ],
+   "credit_notes": [],
+   "prohibited_content": [
+    {
+     "text": "Expression of political position or viewpoint.",
+     "lang": "en",
+     "url": "https://m.nexon.com/terms/716"
+    },
+    {
+     "text": "Obscenity and any explicit or implicit sexual overtones unwelcomed or considered inappropriate by others.",
+     "lang": "en",
+     "url": "https://m.nexon.com/terms/716"
+    },
+    {
+     "text": "Content that is not appropriate for all ages.",
+     "lang": "en",
+     "url": "https://m.nexon.com/terms/716"
+    },
+    {
+     "text": "You may not create or distribute UGC that may mislead others to believe that it is official Nexon content.",
+     "lang": "en",
+     "url": "https://m.nexon.com/terms/716"
+    }
+   ]
+  }
+ ],
+ "caveats": [
+  "nexon_game_ip_guide: publisher-wide document, not specific to this title. Not Blue Archive-specific. No Blue Archive fan-work guideline was found on the official KR community (notices searched for 창작) or the Global site on 2026-12-16. This NEXON-wide guide is used because the KR operation policy (https://m.nexon.com/terms/634) states that Blue Archive is serviced by NEXON Korea. A separate NEXON America version (https://m.nexon.com/terms/1037) additionally allows selling merchandise at NEXON-hosted or permitting events; it is not applied here."
+ ],
+ "staleness": {
+  "retrieved": "2026-12-16",
+  "days_since_retrieval": 0,
+  "stale": false
+ },
+ "verdict_order": "prohibited > unspecified > conditional > allowed (a region or report takes its worst row)",
+ "disclaimer": "Not legal advice. This report matches your described activities against short excerpts of the official fan-work guidelines as they read on the retrieval date. Guidelines change, local law and platform rules also apply, and rights holders decide individual cases. Read the linked pages and, for anything commercial, ask the rights holder."
+}
