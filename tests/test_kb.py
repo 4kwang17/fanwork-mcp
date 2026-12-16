@@ -29,3 +29,24 @@ def test_all_region_document_does_not_drop_unnamed_regions_regression():
     assert _groups("hololive") == _groups("nijisanji") == _groups("project_moon") == ["ALL"]
     for hoyo in ("genshin_impact", "honkai_star_rail", "zenless_zone_zero"):
         assert _groups(hoyo) == ["GLOBAL", "JP"]
+
+
+def test_uma_jp_gameplay_video_follows_streaming_guidelines_not_whole_project_keys():
+    ip = kb.find_ip("umamusume")
+    video = checker.check_use_case(ip, ["uses_game_footage", "monetized_video"], region="JP")
+    for activity in ("uses_game_footage", "monetized_video"):
+        verdict, docs = _cited_docs(video, "JP", activity)
+        assert verdict != "unspecified" and "umamusume_play_streaming_guideline" in docs
+    # The streaming pages permit companies for gameplay video only: no whole-project permission.
+    for activity in ("corporate_use", "sells_merch"):
+        assert checker.check_use_case(ip, [activity], region="JP")["overall_verdict"] != "allowed"
+    everywhere = checker.check_use_case(ip, ["monetized_video"])
+    kr_global = next(r for r in everywhere["regions"] if r["region"] == "KR / GLOBAL")
+    assert [d["id"] for d in kr_global["documents"]] == ["umamusume_derivative_guidelines"]
+
+
+def test_hololive_clips_ask_for_channel_registration():
+    report = checker.check_use_case(kb.find_ip("hololive"), ["stream_clips"])
+    conditions = report["regions"][0]["activities"][0]["by_document"][0]["conditions"]
+    assert any("register the clip channel" in c for c in conditions)
+    assert any("third-party content" in c for c in conditions)

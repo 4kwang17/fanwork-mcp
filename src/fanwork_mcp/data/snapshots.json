@@ -5,16 +5,22 @@
   "fetched": "2026-12-16",
   "method": "browser"
  },
+ "https://form.cygames.co.jp/streaming_guidelines/": {
+  "sha256": "c78026b16b9f3a8946c7aac6b4e5e76747b65924ff7c1d1dd1fdd694861df083",
+  "chars": 1838,
+  "fetched": "2026-12-17",
+  "method": "static"
+ },
  "https://hololivepro.com/en/terms/": {
   "sha256": "0f7df08419b27a93328f092fbbe3c32fa2c1d0e89e639316de7523858512fc6c",
   "chars": 27163,
-  "fetched": "2026-12-16",
+  "fetched": "2026-12-17",
   "method": "static"
  },
  "https://hololivepro.com/terms/": {
   "sha256": "3a415b660bbebde1dd34ec92044296243cf1534be9d78c621bcf7acd3950b211",
   "chars": 11197,
-  "fetched": "2026-12-16",
+  "fetched": "2026-12-17",
   "method": "static"
  },
  "https://m.nexon.com/terms/716": {
@@ -26,8 +32,14 @@
  "https://umamusume.jp/derivativework_guidelines/": {
   "sha256": "381b22d564cef0ae7bd9c20d69e6af72024cdaac0da7844e1f5bfa9cc9509c23",
   "chars": 772,
-  "fetched": "2026-12-16",
+  "fetched": "2026-12-17",
   "method": "static"
+ },
+ "https://umamusume.jp/news/detail?id=107": {
+  "sha256": "52e710a88957b8b28a0fc48694288977ef0d07fd5c48513c259553f9bd58e466",
+  "chars": 2159,
+  "fetched": "2026-12-17",
+  "method": "browser"
  },
  "https://www.anycolor.co.jp/guidelines/": {
   "sha256": "5af97a8cd3d6b4bd9fd7070f6a0a082c33318a81df1eba9ff20fb813666ff26e",

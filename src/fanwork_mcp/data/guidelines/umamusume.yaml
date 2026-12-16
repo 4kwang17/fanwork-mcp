@@ -1,23 +1,32 @@
 # Uma Musume Pretty Derby (Cygames) fan-work rules.
-# Quotes copied from the official page in `sources` on the `retrieved` date.
-# The guideline is short: most activities are simply not addressed and are recorded as unspecified.
+# Quotes copied from the official pages in `sources` on the `retrieved` date.
+# The derivative-work guideline is short: most activities are not addressed and are recorded as unspecified.
+# Gameplay videos in Japan are covered by two Cygames streaming guidelines (the 2021 Uma news post and the
+# current cross-title page that lists Uma). Their permission is scoped to gameplay video, so they only set
+# game_footage, monetized_video and official_music; corporate_use and merch_sales stay whole-project keys.
 id: umamusume
 names: {en: "Uma Musume Pretty Derby", ja: "ウマ娘 プリティーダービー", ko: "우마무스메 프리티 더비"}
 aliases: ["umamusume", "ウマ娘", "우마무스메", "우마무스메 프리티 더비", "uma musume", "赛马娘"]
 kind: game
-retrieved: "2026-12-16"
+retrieved: "2026-12-17"
 status: verified
 rights_holders:
   - "Cygames, Inc."
 summary: >-
-  Short guideline written with the racehorse-name holders: no sexual or violent depictions, nothing that
-  harms the horses' or characters' image, and nothing commercial beyond so-called doujin activity.
+  Short derivative-work guideline written with the racehorse-name holders: no sexual or violent depictions,
+  nothing that harms the horses' or characters' image, and nothing commercial beyond so-called doujin activity.
+  In Japan, gameplay videos and streams follow Cygames' streaming guidelines: allowed for individuals and
+  companies, monetisable only through listed programmes, with commentary or other creative input unless the
+  video is 2 min 30 s or shorter. KR and GLOBAL streaming rules were not checked.
 search:
   danbooru_copyright: [umamusume]
   wiki_api: "https://umamusume.fandom.com/api.php"
   official_links:
     - {label: "Official portal (JP)", url: "https://umamusume.jp/"}
     - {label: "二次創作ガイドライン", url: "https://umamusume.jp/derivativework_guidelines/"}
+    - {label: "配信ガイドライン (2021 news post)", url: "https://umamusume.jp/news/detail?id=107"}
+    - {label: "Cygames 配信ガイドライン (several Cygames titles, names Uma)", url: "https://form.cygames.co.jp/streaming_guidelines/"}
+    - {label: "Fan-Created Content Guidelines (global site, not recorded as a document)", url: "https://umamusume.com/fan-createdguide"}
 
 documents:
   - id: umamusume_derivative_guidelines
@@ -25,7 +34,11 @@ documents:
     title: "「ウマ娘 プリティーダービー」の二次創作のガイドライン"
     publisher: "Cygames"
     scope: title
-    applicability_note: "Japanese page on the official portal. An English-language version was not checked."
+    applicability_note: >-
+      Japanese page on the official portal, applied here to every region. KR and GLOBAL are unverified:
+      the KR service (Kakao Games) was not checked for its own rules, and the global site's Fan-Created
+      Content Guidelines page (https://umamusume.com/fan-createdguide, read 2026-12-17) lists similar
+      prohibited works but no streaming rules and is not recorded as a separate document.
     sources:
       - url: "https://umamusume.jp/derivativework_guidelines/"
         lang: ja
@@ -85,3 +98,109 @@ documents:
       ai_training_voice_clone:
         verdict: unspecified
         summary: "AI training and voice cloning are not mentioned."
+
+  - id: umamusume_play_streaming_guideline
+    regions: [JP]
+    title: "「ウマ娘 プリティーダービー」をプレイする際の配信ガイドライン"
+    publisher: "Cygames"
+    scope: title
+    page_updated: "2021.02.24 10:40 (news post date printed on the page; the post says the guideline was updated with a YouTube Content ID note)"
+    applicability_note: >-
+      Gameplay videos and stills of the game only; the page limits itself to Japan. Cygames' cross-title
+      streaming guideline (cygames_streaming_guidelines) also names Uma and lists more monetisation
+      programmes; both are recorded and the stricter reading wins.
+    sources:
+      - url: "https://umamusume.jp/news/detail?id=107"
+        lang: ja
+        fetch: browser
+        anchor_start: "「ウマ娘 プリティーダービー」をプレイする際の配信ガイドライン"
+        anchor_end: "投稿前に最新のガイドラインをご確認ください。"
+    credits: []
+    prohibited_content:
+      - {lang: ja, text: "当社やその関係者による投稿と誤解を与えるもの。"}
+      - {lang: ja, text: "事実に反し、当社やその関係者から協賛や提携を受けているかのような印象を与えるもの。"}
+      - {lang: ja, text: "関係者及び本コンテンツのイメージや評判を損なうもの。"}
+      - {lang: ja, text: "当社が別途許諾した場合を除き、第三者の商品やサービスの宣伝となるもの。"}
+    rules:
+      game_footage:
+        verdict: conditional
+        summary: "Gameplay videos and stills may be posted to sharing sites by individuals or companies, for profit or not, while the guideline is followed. Videos with game BGM only on the listed sites. Unless the video is 2 min 30 s or shorter, a creative contribution such as commentary is required; raw captures, re-uploads and uploads mainly for viewing illustrations, movies or music are excluded. Japan only; Mildom is excluded."
+        conditions: ["Japan only", "videos with game BGM only on YouTube, Facebook, ニコニコ動画&生放送, TwitCasting, Mirrativ, OPENREC.tv or SHOWROOM", "creative contribution (commentary etc.) unless the video is 2 min 30 s or shorter", "no raw capture, re-upload, or upload mainly for viewing illustrations, movies or music", "not on Mildom"]
+        quotes:
+          - {lang: ja, text: "お客様は本コンテンツから取り込んだゲームプレイの動画や静止画を、共有サイトに投稿することができます。"}
+          - {lang: ja, text: "当社は、以下のガイドラインをお守りいただく限り、個人・法人、営利・非営利を問わず著作権を行使いたしません。"}
+          - {lang: ja, text: "2分30秒以下の短い動画を除き、投稿される動画や静止画には、実況音声やコメントを追加するなど、お客様の創作性を求めます。"}
+          - {lang: ja, text: "取り込んだ動画をそのまま投稿したものや、他者が投稿した動画の転載、イラストやムービー、音楽などの鑑賞を主目的としたものなどは対象外といたします。"}
+          - {lang: ja, text: "本ガイドラインは、日本国内のみを対象といたします。"}
+          - {lang: ja, text: "当社が投稿・配信を禁止としている以下のプラットフォームは本ガイドラインの対象外となります。"}
+      monetized_video:
+        verdict: conditional
+        summary: "Gameplay videos and streams may be monetised only through the listed programmes (YouTube Partner Program, Facebook, niconico, TwitCasting, Mirrativ, OPENREC.tv, SHOWROOM); Twitch programmes only for videos without game BGM. This covers gameplay video only: other monetised fan videos fall under the derivative-work guideline, which does not address ad revenue."
+        conditions: ["gameplay video or stream of the game", "only the listed monetisation programmes", "Twitch monetisation only without game BGM", "Japan only"]
+        quotes:
+          - {lang: ja, text: "次に指定した収益化プログラムシステムによるものに限り、収益化が可能です。"}
+          - {lang: ja, text: "ゲームBGMを含まない動画投稿の場合のみ利用可能な収益化プログラムシステム一覧"}
+          - {lang: ja, text: "当社は、以下のガイドラインをお守りいただく限り、個人・法人、営利・非営利を問わず著作権を行使いたしません。"}
+      official_music:
+        verdict: conditional
+        summary: "Game BGM may be heard in gameplay videos posted to the listed sites. If YouTube shows a Content ID claim for the TV-anime music used in the game, the page asks you to dispute it yourself. Uploads mainly for listening to music are outside the guideline. Music outside gameplay video is not addressed."
+        conditions: ["inside a gameplay video only", "BGM videos only on the listed sites", "not mainly for listening to the music", "YouTube Content ID claim on the anime music: file the dispute yourself"]
+        quotes:
+          - {lang: ja, text: "ただし、以下に記載のある共有サイト以外へのBGMを含む動画投稿行為は禁止いたします。"}
+          - {lang: ja, text: "イラストやムービー、音楽などの鑑賞を主目的としたものなどは対象外といたします。"}
+          - {lang: ja, text: "お手数ですがご自身の手で異議申し立ての手続きをお願いします。"}
+      corporate_use:
+        verdict: unspecified
+        summary: "Not set: the page lets companies post gameplay videos, but corporate_use is a whole-project key and this page says nothing about corporate fan works or goods."
+        related:
+          - {lang: ja, text: "個人・法人、営利・非営利を問わず著作権を行使いたしません。", why: "scoped to gameplay videos and stills of the game"}
+
+  - id: cygames_streaming_guidelines
+    regions: [JP]
+    title: "当社ゲームコンテンツをプレイする際の配信ガイドライン"
+    publisher: "Cygames"
+    scope: publisher-wide
+    page_updated: "No date printed; the title list carries an entry marked 2026/10/16追記 (read 2026-12-17)"
+    applicability_note: >-
+      Cygames' streaming guideline for several titles; ウマ娘 プリティーダービー is named in its 対象タイトル list.
+      Gameplay videos and stills only; the page limits itself to Japan.
+    sources:
+      - url: "https://form.cygames.co.jp/streaming_guidelines/"
+        lang: ja
+        fetch: static
+        anchor_start: "株式会社Cygames（以下、当社）は、お客様同士がその体験を共有する手段として"
+        anchor_end: "投稿前に最新のガイドラインをご確認ください。"
+    credits: []
+    prohibited_content:
+      - {lang: ja, text: "当社やその関係者による投稿と誤解を与えるもの。"}
+      - {lang: ja, text: "関係者及び対象タイトルのイメージや評判を損なうもの。"}
+    rules:
+      game_footage:
+        verdict: conditional
+        summary: "Gameplay videos and stills may be posted to sharing sites by individuals or companies, for profit or not, while the guideline is followed. Unless the video is 2 min 30 s or shorter, a creative contribution such as commentary is required; raw captures, re-uploads and uploads mainly for viewing illustrations, movies or music are excluded, as are areas of a title where streaming is separately prohibited. Japan only."
+        conditions: ["Japan only", "creative contribution (commentary etc.) unless the video is 2 min 30 s or shorter", "no raw capture, re-upload, or upload mainly for viewing illustrations, movies or music", "not from areas of the title where streaming is separately prohibited"]
+        quotes:
+          - {lang: ja, text: "お客様は当社コンテンツから取り込んだゲームプレイの動画や静止画を、共有サイトに投稿することができます。"}
+          - {lang: ja, text: "当社は、以下のガイドラインをお守りいただく限り、個人・法人、営利・非営利を問わず著作権を行使いたしません。"}
+          - {lang: ja, text: "2分30秒以下の短い動画を除き、投稿される動画や静止画には、実況音声やコメントを追加するなど、お客様の創作性を求めます。"}
+          - {lang: ja, text: "対象タイトル内で別途指定されている配信が禁止されている区域の投稿は対象外といたします。"}
+          - {lang: ja, text: "本ガイドラインは、日本国内のみを対象といたします。"}
+      monetized_video:
+        verdict: conditional
+        summary: "Monetisation only through the listed programmes (YouTube, Facebook, niconico, TwitCasting, Mirrativ, mellow-fan/OPENREC, SHOWROOM, ミクチャ, TikTok, Twitch, Instagram). Monetised posts may not contain third-party characters, art or music from Cygames tie-ups or collaborations. Gameplay video only."
+        conditions: ["gameplay video or stream of the game", "only the listed monetisation programmes", "no third-party collaboration characters, art or music in monetised posts", "Japan only"]
+        quotes:
+          - {lang: ja, text: "また、次に指定した収益化プログラムシステムによるものに限り、収益化が可能です。"}
+          - {lang: ja, text: "収益化をする場合、本ガイドライン対象コンテンツ同士のコラボレーションを除き、当社コンテンツがタイアップもしくはコラボレーションした、第三者が権利を有するキャラクター・イラスト・楽曲・音楽データなどを含む投稿は対象外といたします。"}
+      official_music:
+        verdict: conditional
+        summary: "Game music may be heard in gameplay videos. Uploads mainly for listening to music are outside the guideline, and monetised posts may not contain third-party tie-up or collaboration music. Music outside gameplay video is not addressed."
+        conditions: ["inside a gameplay video only", "not mainly for listening to the music", "monetised: no third-party collaboration music"]
+        quotes:
+          - {lang: ja, text: "イラストやムービー、音楽などの鑑賞を主目的としたものなどは対象外といたします。"}
+          - {lang: ja, text: "収益化をする場合、本ガイドライン対象コンテンツ同士のコラボレーションを除き、当社コンテンツがタイアップもしくはコラボレーションした、第三者が権利を有するキャラクター・イラスト・楽曲・音楽データなどを含む投稿は対象外といたします。"}
+      corporate_use:
+        verdict: unspecified
+        summary: "Not set: the page lets companies post gameplay videos, but corporate_use is a whole-project key and this page says nothing about corporate fan works or goods."
+        related:
+          - {lang: ja, text: "個人・法人、営利・非営利を問わず著作権を行使いたしません。", why: "scoped to gameplay videos and stills of the listed titles"}
