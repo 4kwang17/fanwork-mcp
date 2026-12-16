@@ -45,20 +45,49 @@ async def resolve_alias(name: str) -> str | None:
 
 
 async def search_tags(pattern: str, category: int | None = 4, limit: int = 8) -> list[dict[str, Any]]:
+    """Tags whose name or an alias matches the wildcard pattern, most posts first.
+
+    Each result also lists "aliases" (antecedent names that redirect to it), so callers can
+    check a match word by word instead of trusting the wildcard.
+    """
     params: dict[str, Any] = {"search[name_or_alias_matches]": pattern, "search[order]": "count", "search[hide_empty]": "true",
-                              "limit": limit, "only": "name,post_count,category"}
+                              "limit": limit, "only": "name,post_count,category,consequent_aliases[antecedent_name]"}
     if category is not None:
         params["search[category]"] = category
-    return await _get("/tags.json", params) or []
+    out = []
+    for t in await _get("/tags.json", params) or []:
+        aliases = [a.get("antecedent_name") for a in t.pop("consequent_aliases", None) or [] if a.get("antecedent_name")]
+        out.append({**t, "aliases": aliases})
+    return out
+
+
+def _other_name_keys(name: str) -> list[str]:
+    """Danbooru stores other names with underscores for spaces; CJK names are often stored without them."""
+    words = name.lower().split()
+    keys = ["_".join(words)]
+    if len(words) > 1 and not name.isascii():
+        keys.append("".join(words))
+    return keys
 
 
 async def wiki_by_other_name(name: str, limit: int = 8) -> list[dict[str, Any]]:
+    """Wiki pages listing the name as an "other name". Each page gets "exact": True when one of its
+    other names equals the name; otherwise (substring fallback, used only when nothing matches
+    exactly) "exact": False and the caller must check the match itself."""
     only = "title,other_names,body"
-    key = "_".join(name.lower().split())  # Danbooru stores other names with underscores for spaces
-    exact = await _get("/wiki_pages.json", {"search[other_names_include_any_lower_array][]": key, "only": only, "limit": limit})
+    keys = _other_name_keys(name)
+    exact = await _get("/wiki_pages.json", {"search[other_names_include_any_lower_array][]": keys, "only": only, "limit": limit})
     if exact:
-        return exact
-    return await _get("/wiki_pages.json", {"search[other_names_match]": f"*{key}*", "only": only, "limit": limit}) or []
+        return [{**p, "exact": True} for p in exact]
+    fuzzy = await _get("/wiki_pages.json", {"search[other_names_match]": f"*{keys[0]}*", "only": only, "limit": limit}) or []
+    return [{**p, "exact": False} for p in fuzzy]
+
+
+async def implied_by(tag: str) -> list[str]:
+    """Tags that `tag` implies (active implications), e.g. honkai:_star_rail -> honkai_(series)."""
+    data = await _get("/tag_implications.json", {"search[antecedent_name]": tag, "search[status]": "active",
+                                                 "only": "antecedent_name,consequent_name"}, ttl=7 * DAY)
+    return [d["consequent_name"] for d in data or []]
 
 
 async def wiki_page(title: str) -> dict[str, Any] | None:
@@ -118,10 +147,24 @@ async def posts(tag: str, ratings: list[str], allow_explicit: bool = False, limi
     return out
 
 
-def copyright_from_wiki(body: str) -> str | None:
-    """Danbooru character wikis usually open with 'A character from [[Blue Archive]].'"""
-    m = re.search(r"\[\[([^\]|]+)(?:\|[^\]]*)?\]\]", body or "")
-    return to_tag(m.group(1)) if m else None
+def wiki_links(body: str) -> list[str]:
+    """Tags linked from a wiki body ([[Tag]] or [[Tag|label]]), in order, without duplicates."""
+    out: list[str] = []
+    for m in re.finditer(r"\[\[([^\]|]+)(?:\|[^\]]*)?\]\]", body or ""):
+        t = to_tag(m.group(1))
+        if t not in out:
+            out.append(t)
+    return out
+
+
+def copyright_from_wiki(body: str, categories: dict[str, int]) -> str | None:
+    """First tag linked from the wiki body whose Danbooru category is copyright (3).
+
+    `categories` maps tag name -> category (from tags_by_name). The first link alone is not enough:
+    wikis also open with general, character or artist tags ('rabbit_girl', 'electricity',
+    'doctor_(arknights)', 'yamada_kanehito').
+    """
+    return next((t for t in wiki_links(body) if categories.get(t) == 3), None)
 
 
 def wiki_excerpt(body: str, limit: int = 280) -> str:

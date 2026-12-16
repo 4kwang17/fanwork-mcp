@@ -41,6 +41,7 @@ async def talents() -> list[dict[str, Any]]:
 
 
 async def search(query: str, limit: int = 5) -> list[dict[str, Any]]:
+    """Talents whose full EN/JA name, page slug or one EN name part equals the query (no substrings)."""
     q = norm_key(query)
     if not q:
         return []
@@ -48,7 +49,7 @@ async def search(query: str, limit: int = 5) -> list[dict[str, Any]]:
     for t in await talents():
         keys = {norm_key(t["name_en"]), norm_key(t["name_ja"]), norm_key(t["slug"])}
         parts = {norm_key(p) for p in t["name_en"].split()}
-        if q in keys or q in parts or (len(q) >= 3 and any(q in k for k in keys)):
+        if q in keys or q in parts:
             found.append(t)
     return found[:limit]
 

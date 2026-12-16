@@ -7,6 +7,7 @@ extracted from the game client; this module never links or downloads those.
 from __future__ import annotations
 
 import json
+import re
 import time
 from typing import Any
 
@@ -16,6 +17,14 @@ from ..net import DAY, cache_dir, fetcher
 BASE = "https://schaledb.com"
 LANGS = ("en", "jp", "kr")
 INDEX_TTL = DAY
+# Collaboration guests carry DevName CH99xx in SchaleDB (CH9996-CH9999 on 2026-12-17: Saten Ruiko,
+# Shokuhou Misaki, Misaka Mikoto, Hatsune Miku). Their rights stay with their own franchise, so they
+# are never returned as Blue Archive characters.
+COLLAB_DEVNAME = re.compile(r"CH99\d\d")
+
+
+def is_collab_guest(rec: dict[str, Any]) -> bool:
+    return bool(COLLAB_DEVNAME.fullmatch(rec.get("dev") or ""))
 
 
 def _project(lang: str, s: dict[str, Any]) -> dict[str, Any]:
@@ -71,15 +80,17 @@ def danbooru_guess(rec: dict[str, Any]) -> str:
     return f"{personal}_(blue_archive)"
 
 
-async def search(query: str, limit: int = 5) -> list[dict[str, Any]]:
-    """Return characters (variants grouped) whose name matches in EN, JP or KR."""
+async def search(query: str, limit: int = 5, include_collab: bool = False) -> list[dict[str, Any]]:
+    """Return characters (variants grouped) whose full or given name (or a variant's display name) equals the query in EN, JP or KR.
+
+    Exact keys only: a substring fallback matched 'Rem' to Mayoi Shigure via 'shiguremayoi'.
+    Collaboration guests are left out unless include_collab is true (then flagged collab_guest).
+    """
     q = norm_key(query)
     if not q:
         return []
     students = await index()
-    hits = [s for s in students if q in s["keys"]]
-    if not hits:
-        hits = [s for s in students if any(q in k for k in s["keys"]) and len(q) >= 2]
+    hits = [s for s in students if q in s["keys"] and (include_collab or not is_collab_guest(s))]
     groups: dict[str, list[dict[str, Any]]] = {}
     for s in hits:
         groups.setdefault(s["base_key"], []).append(s)
@@ -99,5 +110,6 @@ async def search(query: str, limit: int = 5) -> list[dict[str, Any]]:
                 for v in variants
             ],
             "danbooru_tag_guess": danbooru_guess(base),
+            "collab_guest": is_collab_guest(base),
         })
     return out
