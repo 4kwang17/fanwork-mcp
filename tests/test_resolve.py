@@ -21,7 +21,7 @@ TAGS = {  # name: (post_count, category, aliases)
     "frieren": (9000, CH, []), "kazami_yuuka": (20646, CH, []), "yuuka_(blue_archive)": (19785, CH, []),
     "hoshino_(blue_archive)": (16265, CH, ["takanashi_hoshino"]), "hoshino_ai": (2431, CH, []),
     "amiya_(arknights)": (30000, CH, []), "doctor_(arknights)": (20000, CH, []), "usada_pekora": (12227, CH, []),
-    "elysia_(honkai_impact)": (14764, CH, []),
+    "elysia_(honkai_impact)": (14764, CH, []), "saber_alter": (7369, CH, []),
     "arknights": (247556, CR, []), "vocaloid": (217528, CR, []), "blue_archive": (900000, CR, []),
     "rabbit_girl": (100000, GEN, []), "electricity": (30000, GEN, []),
 }
@@ -39,9 +39,10 @@ RELATED = {  # character tag: [(copyright, frequency)]
     "usada_pekora": [("hololive", 1.0), ("hololive_english", 0.0338)],
     "amiya_(arknights)": [],  # too few posts in the sample: the wiki is the fallback
     "elysia_(honkai_impact)": [("honkai_(series)", 0.9998), ("honkai_impact_3rd", 0.9997)],
+    "saber_alter": [("fate_(series)", 0.9993), ("fate/grand_order", 0.6811), ("fate/stay_night", 0.4052)],
 }
 IMPLIES = {"honkai:_star_rail": ["honkai_(series)"], "fate/stay_night": ["fate_(series)"],
-           "honkai_impact_3rd": ["honkai_(series)"]}
+           "honkai_impact_3rd": ["honkai_(series)"], "fate/grand_order": ["fate_(series)"]}
 WIKI = [
     {"title": "misaka_mikoto", "other_names": ["御坂美琴", "超電磁砲"],
      "body": "[[electricity]] user from [[ToAru Majutsu no Index]]."},
@@ -197,3 +198,13 @@ def test_umbrella_copyright_is_not_shown_instead_of_the_work():
     _, sc = check("Elysia")
     assert sc["result"] == "not_covered" and sc["copyright"] == "honkai_impact_3rd"
     assert "Coverage%20request%3A%20honkai_impact_3rd" in sc["issue_url"]
+
+
+def test_sub_works_of_one_series_are_not_rival_franchises():
+    # Regression of the fix above, caught by the 58-name eval: naming the work made Saber (fate/stay_night)
+    # and Saber Alter (fate/grand_order) rival franchises, so 'Saber' became needs_choice. The dominance
+    # check keys on the series again; only the displayed copyright is the work.
+    _, sc = check("Saber")
+    assert sc["result"] == "not_covered" and sc["copyright"] == "fate/stay_night"
+    assert sc["evidence"]["best_other_franchise"] is None
+

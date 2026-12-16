@@ -199,8 +199,11 @@ async def franchise_from_related(rel: list[dict[str, Any]]) -> dict[str, Any] | 
     covered = [(t, kb.ip_for_danbooru_copyright(t)) for t in own]
     kb_own = [(t, ip) for t, ip in covered if ip is not None]
     other = [t for t, ip in covered if ip is None]
+    # "key" identifies the franchise for the dominance check: the most frequent own copyright (the
+    # series), so Saber (fate/stay_night) and Saber Alter (fate/grand_order) are one franchise.
+    # "copyright" is what the answer names: the most specific own copyright (the work).
     if not kb_own:
-        return {"copyright": await _most_specific(own), "copyrights": own, "ip": None, "collab_in": None}
+        return {"copyright": await _most_specific(own), "key": own[0], "copyrights": own, "ip": None, "collab_in": None}
     if other:
         kb_tags = {t for t, _ in kb_own}
         parents: set[str] = set()
@@ -214,7 +217,8 @@ async def franchise_from_related(rel: list[dict[str, Any]]) -> dict[str, Any] | 
                 continue  # sub-work of the covered work
             guest_of.append(t)
         if guest_of:
-            return {"copyright": await _most_specific(guest_of), "copyrights": own, "ip": None, "collab_in": kb_own[0][1].id}
+            return {"copyright": await _most_specific(guest_of), "key": guest_of[0], "copyrights": own, "ip": None,
+                    "collab_in": kb_own[0][1].id}
     return {"copyright": kb_own[0][0], "copyrights": own, "ip": kb_own[0][1].id, "collab_in": None}
 
 
@@ -248,7 +252,7 @@ async def _franchise(c: dict[str, Any], errors: list[str]) -> bool:
 
 
 def _fkey(c: dict[str, Any]) -> str:
-    return c.get("ip") or c.get("copyright") or f"?{c.get('danbooru_tag') or c['name']}"
+    return c.get("ip") or c.get("key") or c.get("copyright") or f"?{c.get('danbooru_tag') or c['name']}"
 
 
 def _known(c: dict[str, Any]) -> bool:
