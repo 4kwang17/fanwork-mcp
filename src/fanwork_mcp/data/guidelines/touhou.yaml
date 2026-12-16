@@ -126,9 +126,12 @@ documents:
       ai_generated_content:
         verdict: unspecified
         summary: "AI is not mentioned on the Japanese or English page (read 2026-12-17)."
-      ai_training_voice_clone:
+      ai_voice_clone:
         verdict: unspecified
-        summary: "AI training and voice cloning are not mentioned on the Japanese or English page (read 2026-12-17)."
+        summary: "Voice cloning is not mentioned on the Japanese or English page (read 2026-12-17)."
+      ai_training:
+        verdict: unspecified
+        summary: "AI training is not mentioned on the Japanese or English page (read 2026-12-17)."
 
   - id: touhou_video_posting_guideline
     regions: [ALL]

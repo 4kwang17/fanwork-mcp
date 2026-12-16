@@ -45,8 +45,8 @@ ACTIVITY_RULES: dict[str, tuple[str, ...]] = {
     "corporate_use": ("corporate_use",),
     "fan_game": ("fan_games",),
     "ai_generated_visuals": ("ai_generated_content",),
-    "ai_voice_clone": ("ai_training_voice_clone",),
-    "ai_training": ("ai_training_voice_clone",),
+    "ai_voice_clone": ("ai_voice_clone",),
+    "ai_training": ("ai_training",),
 }
 
 ACTIVITY_LABELS = {
@@ -95,22 +95,24 @@ def _quotes(doc: Document, items: list[dict[str, Any]] | None) -> list[dict[str,
     ]
 
 
-def _merch_threshold(rule: dict[str, Any], creator_type: str, units: int | None) -> tuple[str | None, str | None]:
-    """Return (verdict override, note) from a merch threshold, or (None, None)."""
+def _merch_threshold_note(rule: dict[str, Any], creator_type: str, units: int | None) -> str | None:
+    """Compare planned units with a quantity limit. Never changes the verdict: the limit only removes the
+    declaration/authorisation step, and the rule's other conditions (e.g. figures, official art) still apply."""
     th = rule.get("thresholds")
     if not th or units is None:
-        return None, None
+        return None
     limit = th.get("any")
     if limit is None:
         limit = th.get("group") if creator_type == "group" else th.get("individual")
     if limit is None:
-        return None, None
+        return None
     inclusive = th.get("inclusive", True)
     within = units <= limit if inclusive else units < limit
     sign = "≤" if inclusive else "<"
     if within:
-        return "allowed", f"{units} units per item is within the no-authorisation limit ({sign} {limit})."
-    return "conditional", f"{units} units per item exceeds the no-authorisation limit ({sign} {limit}): apply for authorisation first."
+        rest = th.get("within_note") or "The rule's other conditions still apply."
+        return f"{units} units per item is within the limit ({sign} {limit}), so no declaration or authorisation is needed for the quantity. {rest}"
+    return f"{units} units per item exceeds the limit ({sign} {limit}): apply for authorisation first."
 
 
 def evaluate_doc(
@@ -149,18 +151,18 @@ def evaluate_doc(
     if "non_commercial_only" in rule.get("flags", []) and commercial and verdict != "prohibited":
         verdict = "prohibited"
         notes.append(
-            "This material is limited to non-commercial use, but the same project includes "
-            + ", ".join(commercial)
-            + "."
+            "The guideline limits this official material, used as material in a fan work, to non-commercial use, "
+            "but the same project includes " + ", ".join(commercial) + ". Game audio that is only heard inside "
+            "gameplay footage is judged under uses_game_footage and monetized_video, not under this row."
         )
 
     if activity == "sells_merch":
-        override, note = _merch_threshold(rule, creator_type, merch_units)
-        if override:
-            verdict = override
-            notes.append(note)  # type: ignore[arg-type]
+        note = _merch_threshold_note(rule, creator_type, merch_units)
+        if note:
+            notes.append(note)
         elif rule.get("thresholds"):
-            notes.append("Pass merch_units to compare against the quantity limit: " + str(rule["thresholds"]))
+            limits = {k: v for k, v in rule["thresholds"].items() if k in ("any", "individual", "group", "inclusive")}
+            notes.append("Pass merch_units to compare against the quantity limit: " + str(limits))
 
     return {
         "document": doc.id,
@@ -251,6 +253,7 @@ def check_use_case(
                         "scope": d.scope,
                         "applicability_note": d.applicability_note,
                         "page_updated": d.page_updated,
+                        "scope_quotes": _quotes(d, d.scope_quotes),
                     }
                     for d in docs
                 ],
@@ -268,7 +271,8 @@ def check_use_case(
 
     overall = worst([r["verdict"] for r in region_reports])
     caveats = []
-    for d in ip.documents:
+    reported = {d.id: d for _, docs in region_groups(ip, region) for d in docs}  # only documents in the report
+    for d in reported.values():
         if d.scope == "publisher-wide":
             caveats.append(f"{d.id}: publisher-wide document, not specific to this title. {d.applicability_note or ''}".strip())
     return {

@@ -1,37 +1,46 @@
 # Honkai: Star Rail fan-work rules.
-# Quotes copied from the official HoYoLAB post in `sources` on the `retrieved` date.
+# Quotes copied from the official page in `sources` on the `retrieved` date. The guide is v2.0
+# (effective 2024-08-23, on the official site); v1.0 (2023, also on HoYoLAB) is linked for reference.
 # (Generated from a shared template: the Honkai: Star Rail and the sibling HoYoverse guide use identical wording.)
 id: honkai_star_rail
 names: {en: "Honkai: Star Rail", ja: "崩壊：スターレイル", ko: "붕괴: 스타레일"}
 aliases: ["hsr", "star rail", "スタレ", "崩スタ", "스타레일", "붕스", "崩坏：星穹铁道", "honkai star rail"]
 kind: game
-retrieved: "2026-12-16"
+retrieved: "2026-12-17"
 status: verified
 rights_holders:
   - "HoYoverse (the guide is issued by the Honkai: Star Rail Project Team; legal notice text reads \"© All rights reserved by miHoYo\")"
 summary: >-
   Global guide: non-commercial fan works with a legal notice; videos may earn money only through
   platform partner programs; voice/music materials stay non-commercial; merch under 300 pieces per
-  single category needs no authorisation. Japan and mainland China are excluded from this guide.
+  single category needs no authorisation (garage kits from official graphics still do), and v2.0 (2024)
+  says AI-generated images violate the guide and are not authorised for merchandise. Japan and mainland
+  China are excluded from this guide, which is therefore recorded for KR and GLOBAL.
 search:
   danbooru_copyright: [honkai:_star_rail]
   wiki_api: "https://honkai-star-rail.fandom.com/api.php"
   official_links:
-    - {label: "Fan Creations Guide v1.0 (HoYoLAB)", url: "https://www.hoyolab.com/article/17883171"}
+    - {label: "Fan Creations Guide v2.0 (official site)", url: "https://hsr.hoyoverse.com/en-us/news/125457"}
+    - {label: "Fan Creations Guide v1.0 (HoYoLAB, superseded)", url: "https://www.hoyolab.com/article/17883171"}
     - {label: "Official site", url: "https://hsr.hoyoverse.com/"}
 
 documents:
-  - id: hsr_fan_creations_guide_v1
-    regions: [GLOBAL]
-    title: "Honkai: Star Rail Fan Creations Guide v1.0"
+  - id: hsr_fan_creations_guide_v2
+    regions: [KR, GLOBAL]
+    title: "Honkai: Star Rail Fan Creations Guide v2.0"
     publisher: "Honkai: Star Rail Project Team (HoYoverse)"
     scope: title
-    page_updated: "Issued on: 04/22/2023"
-    applicability_note: "The guide states it does not apply to the Simplified Chinese version in the Chinese mainland or the Japanese version published in Japan."
+    page_updated: "Effective Date: 2024/08/23 (v2.0; v1.0 was issued on 04/22/2023)"
+    applicability_note: "The guide states it does not apply to the Simplified Chinese version in the Chinese mainland or the Japanese version published in Japan (see scope_quotes). Korea is not excluded, so it is applied to KR and GLOBAL; JP follows COGNOSPHERE's Japanese guideline. Compared with v1.0, v2.0 adds Q&A on AI-generated images (not authorised for merchandise), images with several IPs (not authorised) and figures based on official illustrations (not authorised). v2.0 is on the official site; a HoYoLAB search on 2026-12-17 found only v1.0."
+    scope_quotes:
+      - {lang: en, text: "the provisions of this announcement are not applicable to the Simplified Chinese version of Honkai: Star Rail (i.e. \"崩坏：星穹铁道\") published in the Chinese mainland or the Japanese version of Honkai: Star Rail published in Japan."}
     sources:
-      - url: "https://www.hoyolab.com/article/17883171"
+      - url: "https://hsr.hoyoverse.com/en-us/news/125457"
         lang: en
-        fetch: hoyolab
+        fetch: browser
+        wait_for_text: "Fan Creations Guide v2.0"
+        anchor_start: "Preface"
+        anchor_end_regex: "Effective Date: \\d{4}/\\d{2}/\\d{2}"
     credits:
       - text: "© All rights reserved by miHoYo. Other properties and any right, title, and interest thereof and therein (intellectual property rights included) not derived from Honkai: Star Rail belong to their respective owners."
         note: "Required 'Legal Statement' for non-commercial personal use of game materials."
@@ -70,7 +79,7 @@ documents:
         copy_verdict: prohibited
         quotes:
           - {lang: en, text: "1. Extracting (including screenshots, as defined below) or copying and selling official materials (including original paintings, models, CGs, characters, monsters, and scene elements, as defined below);"}
-          - {lang: en, text: "A. Yes. However, this kind of merchandise is limited to the purpose of gift presenting and exchanges between fellow enthusiasts, and it is not allowed to charge fees for any reason."}
+          - {lang: en, text: "Yes. However, this kind of merchandise is limited to the purpose of gift presenting and exchanges between fellow enthusiasts, and it is not allowed to charge fees for any reason."}
       official_voice:
         verdict: conditional
         summary: "Character dubbing, music and sound samples may only be used for non-commercial personal use, with the Legal Statement, and you are asked to obtain authorization from the voice actors."
@@ -90,11 +99,18 @@ documents:
       merch_sales:
         verdict: conditional
         summary: "Individuals and teams may sell original fan merchandise without authorization while each single-category product stays under 300 pieces; 300 or more requires authorization before production. Fan fiction publications need no authorization whether for profit or not."
-        conditions: ["fewer than 300 pieces per single product category", "original fan art, not official material", "not in the name of a company/studio"]
-        thresholds: {any: 300, inclusive: false}
+        conditions: ["fewer than 300 pieces per single product category", "original fan art, not official material", "not in the name of a company/studio", "garage kits/figures based on official graphics: free display, gifts and exchanges only unless authorised; figures based on official illustrations are not authorised", "no AI-generated images", "authorisation is refused for images combining several IPs"]
+        thresholds:
+          any: 300
+          inclusive: false
+          within_note: "Garage kits and figures made from official graphics may still not be sold without authorisation (figures based on official illustrations are not authorised at all), AI-generated images violate the guide, official materials may not be extracted or copied and sold, and sales in the name of a company or studio are not covered."
         quotes:
           - {lang: en, text: "with the number of single-category products sold being less than [300] (exclusive) pieces."}
           - {lang: en, text: "with the sale quantity of single-category products greater than or equal to [300] pieces."}
+          - {lang: en, text: "Yes. However, such garage kit models are limited to the purposes of free display, gift presenting, and exchanges between fellow enthusiasts only, and no fees shall be charged for any reason."}
+          - {lang: en, text: "Any commercialization involving sales shall be authorized and declared in accordance with the provisions of this announcement. Figures or models based on official illustrations will not be authorized."}
+          - {lang: en, text: "AI-generated images violate the fan creation guidelines under the rule that prohibits \"the extraction and sale of official content models for profit.\" Therefore, authorization will not be granted."}
+          - {lang: en, text: "If the product image involves multiple IPs, it cannot be authorized."}
       commissions:
         verdict: unspecified
         summary: "Paid commissions are not addressed."
@@ -107,12 +123,18 @@ documents:
         verdict: unspecified
         summary: "Fan games are not addressed (plug-ins and private servers are prohibited, which is a different matter)."
       ai_generated_content:
+        verdict: prohibited
+        summary: "In its merchandise Q&A (Q6, added in v2.0) the guide says AI-generated images violate the fan creation guidelines, under the rule against extracting and selling official content for profit, and will not be authorised for merchandise. Non-commercial AI images are not discussed separately; the stated reason is about selling."
+        quotes:
+          - {lang: en, text: "Q6: Can AI-generated images be used for merchandise production?"}
+          - {lang: en, text: "AI-generated images violate the fan creation guidelines under the rule that prohibits \"the extraction and sale of official content models for profit.\" Therefore, authorization will not be granted."}
+      ai_voice_clone:
         verdict: unspecified
-        summary: "AI generation is not mentioned in the guide text read on 2026-12-16."
-      ai_training_voice_clone:
-        verdict: unspecified
-        summary: "AI training and voice cloning are not mentioned. The voice-actor authorization and non-commercial limits on character dubbing are shown as related context."
+        summary: "Voice cloning is not mentioned. The voice-actor authorization and non-commercial limits on character dubbing are shown as related context."
         related:
           - {lang: en, text: "you are requested to confirm with the dubbing personnel and obtain adequate, legal, and valid authorization for your use of personal contents and related rights such as the voice of the dubbing personnel.", why: "rule on using character dubbing; it does not mention AI"}
+      ai_training:
+        verdict: unspecified
+        summary: "AI training is not mentioned."
 
   - include: cognosphere_jp

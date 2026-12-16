@@ -124,9 +124,14 @@ documents:
       ai_generated_content:
         verdict: unspecified
         summary: "AI-generated visuals are not mentioned in the guideline text read on 2026-12-16."
-      ai_training_voice_clone:
+      ai_voice_clone:
         verdict: prohibited
         summary: "Extracting talents' voices from COVER songs for speech generation is refused. Voice cloning from other sources (streams, clips) is not separately addressed."
         quotes:
           - {lang: en, text: "Furthermore, we do not allow extraction of our talents’ voices from our songs to be used in speech generation, and do not consider this to be derivative work."}
           - {lang: ja, text: "なお、当社楽曲から所属タレントの音声を抽出しセリフ生成をしたものは二次的楽曲著作物に該当しないものとし、お断りしております。"}
+      ai_training:
+        verdict: unspecified
+        summary: "AI training on COVER material is not addressed as such. The only AI-related clause refuses extracting talents' voices from songs for speech generation (see ai_voice_clone); it is shown as related context, not as a training ban."
+        related:
+          - {lang: en, text: "Furthermore, we do not allow extraction of our talents’ voices from our songs to be used in speech generation, and do not consider this to be derivative work.", why: "about speech generation from song vocals, not about training in general"}

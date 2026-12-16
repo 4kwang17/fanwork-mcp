@@ -36,7 +36,8 @@ RULE_KEYS = (
     "corporate_use",
     "fan_games",
     "ai_generated_content",
-    "ai_training_voice_clone",
+    "ai_voice_clone",
+    "ai_training",
 )
 
 REGIONS = ("KR", "JP", "GLOBAL")
@@ -63,6 +64,8 @@ class Document:
     prohibited_content: list[dict[str, Any]] = field(default_factory=list)
     applicability_note: str | None = None
     page_updated: str | None = None
+    # Verbatim sentences that state where the document applies (checked like every other quote).
+    scope_quotes: list[dict[str, Any]] = field(default_factory=list)
 
     @property
     def primary_url(self) -> str:
@@ -174,6 +177,7 @@ def load_all() -> dict[str, IP]:
                     prohibited_content=list(d.get("prohibited_content") or []),
                     applicability_note=(d.get("applicability_note") or None),
                     page_updated=d.get("page_updated"),
+                    scope_quotes=list(d.get("scope_quotes") or []),
                 )
             )
         ips[raw["id"]] = IP(

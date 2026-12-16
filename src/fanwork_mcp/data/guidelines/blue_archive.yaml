@@ -5,7 +5,7 @@ id: blue_archive
 names: {en: "Blue Archive", ja: "ブルーアーカイブ", ko: "블루 아카이브"}
 aliases: ["ブルアカ", "블루아카", "블아", "bluearchive", "blue archive", "ba", "蔚蓝档案", "碧藍檔案"]
 kind: game
-retrieved: "2026-12-16"
+retrieved: "2026-12-17"
 status: verified
 rights_holders:
   - "NEXON Games (developer) and NEXON Korea Corporation (KR service), per the KR operation policy at https://m.nexon.com/terms/634"
@@ -13,7 +13,9 @@ rights_holders:
 summary: >-
   Two different rule sets. Japan: Yostar's title guideline (non-profit, Japan-only fan works;
   let's-play videos free regardless of revenue). Korea/Global: no Blue Archive-specific
-  guideline was found, so the NEXON-wide Game IP Guide is the closest official text.
+  guideline was found, so NEXON Korea's Game IP Guide for all its games is used (current Korean
+  text of 2024-09-13, with the English page): ad and donation revenue on free platforms, goods only
+  at NEXON-hosted events, AI-made UGC must respect voice, portrait and publicity rights.
 search:
   danbooru_copyright: [blue_archive, blue_archive_the_animation]
   wiki_api: "https://bluearchive.fandom.com/api.php"
@@ -21,6 +23,7 @@ search:
     - {label: "Official site (Global)", url: "https://bluearchive.nexon.com/"}
     - {label: "Official community (KR)", url: "https://forum.nexon.com/bluearchive/main"}
     - {label: "Official site (JP)", url: "https://bluearchive.jp/"}
+    - {label: "넥슨 게임 IP 사용 가이드 (KR, with version history)", url: "https://member.nexon.com/policy/gameipguide.aspx"}
     - {label: "YouTube (KR, linked from the KR community)", url: "https://www.youtube.com/channel/UCj0iColXMAjPA92rH-AXVGQ"}
     - {label: "YouTube (Global, linked from the Global site)", url: "https://www.youtube.com/channel/UCsrnDYrkovQhCCE8kwKcvKQ"}
 
@@ -111,94 +114,135 @@ documents:
       ai_generated_content:
         verdict: unspecified
         summary: "The guideline text read on 2026-12-16 does not mention AI generation."
-      ai_training_voice_clone:
+      ai_voice_clone:
         verdict: unspecified
-        summary: "AI training and voice cloning are not mentioned. The general prohibition on sampling official audio is shown as related context, not as an AI rule."
+        summary: "Voice cloning is not mentioned. The general prohibition on sampling official audio is shown as related context, not as an AI rule."
         related:
           - {lang: ja, text: "直接的にコンテンツの素材（イラスト、動画、音声、楽曲等）をコピー、スキャン、サンプリング、トレース等で使用するなど、創作性が無いまたは低いもの", why: "general prohibition on sampling official audio; the guideline says nothing about AI"}
+      ai_training:
+        verdict: unspecified
+        summary: "AI training is not mentioned. The general prohibition on copying official material is shown as related context, not as an AI rule."
+        related:
+          - {lang: ja, text: "直接的にコンテンツの素材（イラスト、動画、音声、楽曲等）をコピー、スキャン、サンプリング、トレース等で使用するなど、創作性が無いまたは低いもの", why: "general prohibition on copying official material into a fan work; the guideline says nothing about AI"}
 
   - id: nexon_game_ip_guide
     regions: [KR, GLOBAL]
-    title: "Nexon Game IP Guide for content developers"
-    publisher: "Nexon Korea Corporation"
+    title: "넥슨 게임 IP 사용 가이드 (2024-09-13) / Nexon Game IP Guide for content developers (English page)"
+    publisher: "Nexon Korea Corporation (㈜넥슨코리아)"
     scope: publisher-wide
+    page_updated: "Korean text 2024-09-13 (latest of four dated versions); English page undated"
     applicability_note: >-
-      Not Blue Archive-specific. No Blue Archive fan-work guideline was found on the official KR community
-      (notices searched for 창작) or the Global site on 2026-12-16. This NEXON-wide guide is used because the
-      KR operation policy (https://m.nexon.com/terms/634) states that Blue Archive is serviced by NEXON Korea.
-      A separate NEXON America version (https://m.nexon.com/terms/1037) additionally allows selling
-      merchandise at NEXON-hosted or permitting events; it is not applied here.
+      Not Blue Archive-specific: NEXON Korea's guide for all its games, used because no Blue Archive guideline
+      was found on the KR community or Global site (2026-12-16). Verdicts follow the current Korean text
+      (2024-09-13). The English page m.nexon.com/terms/716 (undated) lacks ⑤3 (goods at events NEXON
+      officially hosts), ⑥2 (AI-made UGC) and ⑨ (NEXON Open API); read alone it would make merch prohibited
+      and AI unaddressed. Both texts are issued by Nexon Korea Corporation, so both apply to KR and GLOBAL as
+      one document, the Korean wording deciding where they differ. NEXON America's version (terms/1037, read
+      2026-12-17) also has the event exception. The KR operation policy (terms/634) says Blue Archive is
+      serviced by NEXON Korea.
     sources:
+      - url: "https://member.nexon.com/policy/policywrapper.aspx?policytype=37&date=20240913&policypage=true"
+        lang: ko
+        fetch: static
+        anchor_start: "㈜넥슨코리아(이하 넥슨)는"
+        anchor_end: "감사합니다."
       - url: "https://m.nexon.com/terms/716"
         lang: en
         fetch: static
         anchor_start: "Nexon Korea Corporation (hereafter"
         anchor_end: "Indemnification Statement"
     credits:
-      - text: "Source: NEXON / Blue Archive — https://www.youtube.com/channel/UCj0iColXMAjPA92rH-AXVGQ (KR) or https://www.youtube.com/channel/UCsrnDYrkovQhCCE8kwKcvKQ (Global)"
-        note: "Channel URLs are the ones linked from the official KR community and Global site."
-        quote: {lang: en, text: "When you publish your UGC, please attribute the source (Nexon and the title of the respective game). In particular, please be sure to include a link to the relevant game's YouTube Channel"}
-      - text: "When game soundtracks are used: link NECORD Music's YouTube channel."
-        quote: {lang: en, text: "or NECORD Music's YouTube Channel when using any soundtracks from Nexon games."}
+      - text: "출처: 넥슨, 블루 아카이브 / Source: NEXON, Blue Archive — YouTube https://www.youtube.com/channel/UCj0iColXMAjPA92rH-AXVGQ (KR) or https://www.youtube.com/channel/UCsrnDYrkovQhCCE8kwKcvKQ (Global)"
+        note: "Every UGC must name the source (NEXON and the game title). The English page also asks for a link to the game's YouTube channel. Channel URLs are the ones linked from the official KR community and Global site."
+        quote: {lang: ko, text: "UGC를 공개할 때는 반드시 그 출처(넥슨 및 해당 게임명)을 명시해 주시기 바랍니다."}
+      - text: "게임 음원 사용 시: 게임 유튜브 채널 또는 네코드뮤직(NECORD Music) 유튜브 채널 링크 / When game audio is used: link the game's YouTube channel or NECORD Music's YouTube channel."
+        quote: {lang: ko, text: "특히, 게임 음원은 관련 게임의 유튜브 채널(없을 경우 관련 해당 게임명) 또는 네코드뮤직 유튜브 채널을 링크형태로 기재해 주시기 바랍니다."}
     prohibited_content:
+      - {lang: ko, text: "특정한 정치적, 종교적 견해나 입장을 나타내는 내용"}
+      - {lang: ko, text: "음란하거나 타인에게 성적 수치심을 유발시킬 수 있는 내용"}
+      - {lang: ko, text: "모든 연령층이 볼 수 없는 내용"}
+      - {lang: ko, text: "넥슨의 공식 콘텐츠로 오인될 수 있는 내용으로 UGC를 제작하거나 배포해서는 안 됩니다."}
       - {lang: en, text: "Expression of political position or viewpoint."}
-      - {lang: en, text: "Obscenity and any explicit or implicit sexual overtones unwelcomed or considered inappropriate by others."}
       - {lang: en, text: "Content that is not appropriate for all ages."}
       - {lang: en, text: "You may not create or distribute UGC that may mislead others to believe that it is official Nexon content."}
     rules:
       non_commercial_fan_works:
         verdict: allowed
-        summary: "Fan art, fan fiction, fan films and gameplay streams are recognised UGC; publish with attribution and stay non-commercial except for the listed exceptions."
-        conditions: ["attribute NEXON and the game title"]
+        summary: "Game goods, game videos (gameplay videos, fan videos), fan art and fan fiction that add new creativity to NEXON game IP are recognised UGC. Credit the source and stay non-commercial except for the listed exceptions."
+        conditions: ["adds new creativity to the game IP", "credit NEXON and the game title"]
         quotes:
+          - {lang: ko, text: "UGC는 게임굿즈, 게임영상(게임 플레이 영상, 팬비디오 등), 팬아트, 팬소설 등 창작자 여러분이 넥슨의 게임IP에 새로운 창작성을 부가하여 제작한 2차 창작물을 말합니다."}
           - {lang: en, text: "UGC refers to derivative works generated by creators based on Nexon game IPs, including merchandise, game footage (including gameplay streams and fan films, etc.), fan art, and fan fiction."}
       monetized_video:
         verdict: allowed
-        summary: "Advertising revenue and donations are allowed when the UGC is uploaded to platforms anyone can access for free (YouTube, Twitch, Facebook...)."
-        conditions: ["free-to-access platform", "attribution with the game's YouTube channel link"]
+        summary: "Ad revenue and donations are allowed when the UGC is posted on platforms anyone can watch for free (the Korean text names YouTube, CHZZK and AfreecaTV; the English page YouTube, Twitch and Facebook). Any other way of earning money from UGC is forbidden, and so is taking production fees or sponsorship (협찬금) for making it."
+        conditions: ["free-to-view platform", "ad and donation revenue only", "no production fee or sponsorship for making it", "credit the source"]
         quotes:
+          - {lang: ko, text: "창작자는 누구나 무료로 볼 수 있는 콘텐츠 플랫폼(유튜브, 치지직, 아프리카TV 등)에 UGC를 게재하여 광고 및 후원금 수익을 얻을 수 있습니다."}
+          - {lang: ko, text: "단, UGC를 활용하여 광고 및 후원금이 아닌 다른 방식으로 수익을 얻는 행위는 금지됩니다."}
+          - {lang: ko, text: "UGC 제작 시 제작에 대한 대가로 제작비, 협찬금 등 타인에게 금전적 보상을 요구하거나 받아서는 안 됩니다."}
           - {lang: en, text: "You may collect advertising revenues or donations by uploading your UGC to content platforms (e.g., YouTube, Twitch, Facebook, etc.) that anyone can access for free."}
       game_footage:
         verdict: allowed
-        summary: "Game footage, gameplay streams and fan films are part of the UGC definition and can carry ad revenue on free platforms."
+        summary: "Game videos (gameplay videos, fan videos) are part of the UGC definition and can carry ad and donation revenue on free platforms."
         quotes:
+          - {lang: ko, text: "게임영상(게임 플레이 영상, 팬비디오 등)"}
           - {lang: en, text: "game footage (including gameplay streams and fan films, etc.)"}
       official_art:
         verdict: unspecified
-        summary: "Game IP is defined to include images, but direct reuse of official art is not addressed as such."
+        summary: "Game IP is defined to include images, but reuse of official art as-is is not addressed. UGC is defined as work that adds new creativity to the game IP."
         related:
+          - {lang: ko, text: "게임IP(Intellectual Property)란 게임의 세계관, 스토리, 캐릭터, 몬스터, 이미지, 배경음악, 영상 등 게임을 구성하는 일체의 저작물을 말합니다.", why: "definition only"}
           - {lang: en, text: "Game IP refers to all copyrighted materials and intellectual property related to and/or compsing Nexon games, including but not limited to world settings, narrative, characters, monsters, images, background music, and video.", why: "definition only"}
       official_voice:
         verdict: unspecified
-        summary: "Voice audio is not mentioned anywhere in the guide."
+        summary: "Voice audio is not named. The ad-revenue exception covers UGC that uses game audio (게임 음원) as-is, but the English page renders 음원 as 'game soundtracks', so whether character voice lines count is not stated."
+        related:
+          - {lang: ko, text: "이에는 게임 음원을 그대로 사용하여 제작한 UGC도 포함됩니다.", why: "게임 음원 (game audio / sound source) is translated as 'game soundtracks' on the English page; voice lines are not named"}
       official_music:
         verdict: allowed
-        summary: "The ad-revenue permission explicitly covers UGC that directly uses game soundtracks; credit NECORD Music's YouTube channel."
-        conditions: ["free-to-access platform", "link NECORD Music's YouTube channel"]
+        summary: "The ad-and-donation exception explicitly includes UGC that uses game audio (음원; English: soundtracks) as-is. Link the game's or NECORD Music's YouTube channel."
+        conditions: ["free-to-view platform", "ad and donation revenue only", "link the game's or NECORD Music's YouTube channel"]
         quotes:
+          - {lang: ko, text: "이에는 게임 음원을 그대로 사용하여 제작한 UGC도 포함됩니다."}
           - {lang: en, text: "This includes UGC that makes direct use of game soundtracks."}
       merch_sales:
-        verdict: prohibited
-        summary: "Selling UGC (including merchandise) for money is listed under prohibited commercial use; this Nexon Korea version has no event exception."
+        verdict: conditional
+        summary: "Selling UGC for money is prohibited (④2), with one exception in the current Korean text (⑤3): game goods may be sold at events NEXON officially hosts, such as 네코제, 마비노기 판타지파티, 사이퍼즈 한데이 and 던파 플레이마켓. The English page has no such exception."
+        conditions: ["only at an event NEXON officially hosts (check the event's own page)", "no paid sales anywhere else (online shops, other events)"]
         quotes:
-          - {lang: en, text: "Commercial use of UGC is prohibited."}
+          - {lang: ko, text: "네코제, 마비노기 판타지파티, 사이퍼즈 한데이, 던파 플레이마켓 등 넥슨이 공식적으로 개최하는 행사에서는 게임굿즈를 판매할 수 있습니다."}
+          - {lang: ko, text: "UGC를 유료로 판매하거나 공개, 배포, 사용허락 등에 대한 대가를 받을 수 없습니다."}
           - {lang: en, text: "You may not sell, display, or otherwise provide access to UGC in return for monetary compensation."}
       commissions:
         verdict: prohibited
-        summary: "Receiving payment for creating UGC is prohibited."
+        summary: "Asking for or receiving production fees, sponsorship or other payment for making UGC is prohibited."
         quotes:
+          - {lang: ko, text: "UGC 제작 시 제작에 대한 대가로 제작비, 협찬금 등 타인에게 금전적 보상을 요구하거나 받아서는 안 됩니다."}
           - {lang: en, text: "You may not demand nor receive financial compensation for creating UGC."}
       corporate_use:
         verdict: unspecified
         summary: "Companies are not addressed separately; the general ban on commercial use applies to everyone."
       fan_games:
         verdict: prohibited
-        summary: "Making games or apps with Nexon game IP is prohibited; non-profit digital content needs prior written consent."
+        summary: "Making, distributing or running games with NEXON game IP is not allowed in principle. Non-profit digital content (apps) needs an individual inquiry to the customer centre (Korean text) or prior written consent (English page)."
         quotes:
+          - {lang: ko, text: "다만, 게임IP를 활용하여 게임을 제작하고 배포 및 서비스하는 것은 원칙적으로 허용되지 않습니다."}
           - {lang: en, text: "You may not create digital contents, such as game or application, etc., using Nexon game IP."}
       ai_generated_content:
+        verdict: conditional
+        summary: "The current Korean text (⑥2) covers UGC made with AI: it must not infringe third parties' rights such as personal information, voice rights (음성권), portrait rights (초상권) and publicity rights (퍼블리시티권), and where a rights holder's consent is needed the creator must obtain it directly. All other UGC rules still apply. The English page has no AI clause."
+        conditions: ["no infringement of personal-information, voice, portrait or publicity rights", "obtain the rights holder's consent where it is needed", "all other UGC rules apply"]
+        quotes:
+          - {lang: ko, text: "인공지능(AI)을 활용하여 UGC를 제작하는 경우 타인의 개인정보, 음성권, 초상권, 퍼블리시티권 등 제3자의 권리를 침해하지 않아야 하며, 권리 주체의 동의가 필요한 경우에는 직접 그 동의 또는 허락을 받아야 합니다."}
+      ai_voice_clone:
+        verdict: conditional
+        summary: "Voice cloning is not named, but ⑥2 applies to any UGC made with AI and names voice rights (음성권): a synthetic character voice must not infringe the voice owner's (e.g. the voice actor's) rights, and their consent must be obtained where it is needed. The English page has no AI clause."
+        conditions: ["respect the voice owner's voice and publicity rights; obtain their consent where it is needed", "all other UGC rules apply"]
+        quotes:
+          - {lang: ko, text: "인공지능(AI)을 활용하여 UGC를 제작하는 경우 타인의 개인정보, 음성권, 초상권, 퍼블리시티권 등 제3자의 권리를 침해하지 않아야 하며, 권리 주체의 동의가 필요한 경우에는 직접 그 동의 또는 허락을 받아야 합니다."}
+      ai_training:
         verdict: unspecified
-        summary: "The guide text read on 2026-12-16 does not mention AI generation."
-      ai_training_voice_clone:
-        verdict: unspecified
-        summary: "AI training and voice cloning are not mentioned."
+        summary: "AI training is not mentioned. ⑥2 is about making UGC with AI and is shown as related context."
+        related:
+          - {lang: ko, text: "인공지능(AI)을 활용하여 UGC를 제작하는 경우 타인의 개인정보, 음성권, 초상권, 퍼블리시티권 등 제3자의 권리를 침해하지 않아야 하며, 권리 주체의 동의가 필요한 경우에는 직접 그 동의 또는 허락을 받아야 합니다.", why: "about making UGC with AI; training is not mentioned"}

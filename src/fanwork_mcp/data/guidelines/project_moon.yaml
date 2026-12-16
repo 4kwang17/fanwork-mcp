@@ -1,24 +1,28 @@
 # Project Moon fan-work rules (Lobotomy Corporation, Library of Ruina, Limbus Company).
-# The official guideline is four images attached to an X post. Quotes were transcribed
-# from those images on the `retrieved` date (read at full size in a browser).
+# The 2023 guideline is four images attached to an X post. Quotes were transcribed
+# from those images on 2026-12-16 (read at full size in a browser). The 2025-09-26
+# notice is a Limbus Company Steam announcement, checked through Steam's news API.
 id: project_moon
 names: {en: "Project Moon", ja: "Project Moon", ko: "프로젝트 문"}
 aliases: ["프로젝트문", "projectmoon", "projmoon", "limbus company", "림버스 컴퍼니", "림버스", "リンバスカンパニー", "library of ruina", "라이브러리 오브 루이나", "ルイナ", "lobotomy corporation", "로보토미 코퍼레이션", "ロボトミーコーポレーション", "pm"]
 kind: game
-retrieved: "2026-12-16"
+retrieved: "2026-12-17"
 status: verified
 rights_holders:
   - "Project Moon (South Korea)"
 summary: >-
   Short, fan-friendly rules: fan works and sales by individuals are fine, mass production for
   commercial purposes and direct use of official images in sold items are not; streaming and
-  monetisation of Project Moon's works are allowed.
+  monetisation of Project Moon's works are allowed. A 2025-09-26 notice names AI training and the
+  use of voice actor performances for AI training as crossing the guidelines (reportable from
+  2025-10-13) and announces updated guidelines, which had not been found by 2026-12-17.
 search:
   danbooru_copyright: [project_moon, limbus_company, library_of_ruina, lobotomy_corporation]
   wiki_api: "https://limbuscompany.wiki.gg/api.php"
   official_links:
     - {label: "Project Moon (official site)", url: "https://projectmoon.studio/"}
     - {label: "Fanwork Guidelines (X post, 4 images)", url: "https://x.com/ProjMoonStudio/status/1629085462236397573"}
+    - {label: "Notice: ProjectMoon Fanwork Guidelines will be Updated (Steam, 2025-09-26)", url: "https://store.steampowered.com/news/app/1973530/view/1811772772271621"}
 
 documents:
   - id: pm_fanwork_guidelines_2023
@@ -97,6 +101,46 @@ documents:
       ai_generated_content:
         verdict: unspecified
         summary: "AI generation is not mentioned in the 2023 guideline images."
-      ai_training_voice_clone:
+      ai_voice_clone:
         verdict: unspecified
-        summary: "AI training and voice cloning are not mentioned."
+        summary: "Voice cloning is not mentioned in the 2023 guideline images (see the 2025-09-26 notice)."
+      ai_training:
+        verdict: unspecified
+        summary: "AI training is not mentioned in the 2023 guideline images (see the 2025-09-26 notice)."
+
+  - id: pm_fanwork_notice_2025_09_26
+    regions: [ALL]
+    title: "Notice: ProjectMoon Fanwork Guidelines will be Updated"
+    publisher: "Project Moon"
+    scope: studio
+    page_updated: "posted 2025-09-26 (Limbus Company announcement on Steam)"
+    applicability_note: >-
+      Announcement, not a full guideline: it lists cases that cross the existing Fanwork Guidelines and
+      says updated guidelines will follow. No updated guideline was found on 2026-12-17 in the Steam
+      announcements of Limbus Company (to 2026-12-14), Library of Ruina and Lobotomy Corporation, or on
+      projectmoon.studio (a placeholder page); @ProjMoonStudio on X could not be read without logging in.
+    sources:
+      - url: "https://store.steampowered.com/news/app/1973530/view/1811772772271621"
+        lang: en
+        fetch: steam_news
+        published: "2025-09-26"
+    credits: []
+    prohibited_content: []
+    rules:
+      ai_training:
+        verdict: prohibited
+        summary: "AI training is named among the cases that cross the established Fanwork Guidelines; confirmed cases may be reported from 2025-10-13."
+        quotes:
+          - {lang: en, text: "However, recently, there have been an increased number of cases of crossing the established Fanwork Guidelines, including but not limited to game client modifications, unauthorized sharing of relevant resources, private servers, AI training, and the use of voice actor performances for purposes of AI training."}
+          - {lang: en, text: "Please note that any future confirmed cases may be reported, starting from Oct. 13th(MON), 2025."}
+      ai_voice_clone:
+        verdict: prohibited
+        summary: "The notice names 'the use of voice actor performances for purposes of AI training'. A character voice clone built from the games' voice performances is read as this case; the notice does not discuss other ways of synthesising a voice."
+        quotes:
+          - {lang: en, text: "However, recently, there have been an increased number of cases of crossing the established Fanwork Guidelines, including but not limited to game client modifications, unauthorized sharing of relevant resources, private servers, AI training, and the use of voice actor performances for purposes of AI training."}
+          - {lang: en, text: "Please note that any future confirmed cases may be reported, starting from Oct. 13th(MON), 2025."}
+      ai_generated_content:
+        verdict: unspecified
+        summary: "AI-generated visuals are not named. The notice is about AI training; it is shown as related context."
+        related:
+          - {lang: en, text: "Therefore, in the near future, we will be updating our Fanwork Guidelines to provide clearer guidance on the previously mentioned cases.", why: "the update is announced for the listed cases (including AI training); AI-generated output is not named"}

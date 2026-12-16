@@ -115,8 +115,44 @@ async def _fetch_x(url: str) -> str:
     return "\n".join([data.get("text", ""), data.get("created_at", ""), *media])
 
 
-async def _fetch_browser(url: str) -> str:
-    """Render JS pages with Playwright. Uses system Chrome if present, else Playwright's Chromium."""
+STEAM_NEWS_API = "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/"
+
+
+async def _fetch_steam_news(url: str, published: str | None = None) -> str:
+    """One Steam news post, from the keyless ISteamNews JSON API (the store page is JS-rendered).
+
+    `url` is the store page https://store.steampowered.com/news/app/<appid>/view/<gid>. `published`
+    (YYYY-MM-DD, from the source entry) narrows the request with `enddate`; without it, pages back
+    through the feed 100 posts at a time.
+    """
+    m = re.search(r"/news/app/(\d+)/view/(\d+)", url)
+    if not m:
+        raise RuntimeError(f"not a Steam news URL: {url}")
+    appid, gid = m.groups()
+    params: dict[str, Any] = {"appid": appid, "count": 100, "maxlength": 0}
+    if published:
+        day = dt.datetime.fromisoformat(published).replace(tzinfo=dt.timezone.utc)
+        params.update(enddate=int((day + dt.timedelta(days=2)).timestamp()), count=20)
+    for _ in range(10):
+        data = await fetcher.get(STEAM_NEWS_API, params, ttl=0)
+        items = data.get("appnews", {}).get("newsitems", [])
+        for item in items:
+            if str(item.get("gid")) == gid:
+                when = dt.datetime.fromtimestamp(item["date"], dt.timezone.utc).date().isoformat()
+                body = re.sub(r"\[/?[a-z0-9*]+(=[^\]]*)?\]", "\n", item.get("contents", ""))  # drop BBCode tags
+                return f"{item.get('title', '')}\n{when}\n{body}"
+        if not items or published:
+            break
+        params["enddate"] = min(i["date"] for i in items) - 1
+    raise RuntimeError(f"Steam news item {gid} not found for app {appid}")
+
+
+async def _fetch_browser(url: str, wait_for_text: str | None = None) -> str:
+    """Render JS pages with Playwright. Uses system Chrome if present, else Playwright's Chromium.
+
+    Default: wait for network idle. Pages that never go idle (analytics beacons) set `wait_for_text`
+    in their source entry: load the page, then wait until that text is rendered.
+    """
     from playwright.async_api import async_playwright
 
     from .browser import launch
@@ -125,18 +161,29 @@ async def _fetch_browser(url: str) -> str:
         browser = await launch(pw)
         try:
             page = await browser.new_page(user_agent=BROWSER_UA)
-            await page.goto(url, wait_until="networkidle", timeout=60000)
+            if wait_for_text:
+                await page.goto(url, wait_until="load", timeout=60000)
+                await page.get_by_text(wait_for_text).first.wait_for(timeout=30000)
+                await page.wait_for_timeout(2000)
+            else:
+                await page.goto(url, wait_until="networkidle", timeout=60000)
             return await page.inner_text("body")
         finally:
             await browser.close()
 
 
-FETCHERS = {"static": _fetch_static, "hoyolab": _fetch_hoyolab, "x_syndication": _fetch_x, "browser": _fetch_browser}
+FETCHERS = {"static": _fetch_static, "hoyolab": _fetch_hoyolab, "x_syndication": _fetch_x, "browser": _fetch_browser,
+            "steam_news": _fetch_steam_news}
 
 
 async def fetch_source(source: dict[str, Any]) -> dict[str, Any]:
     method = source.get("fetch", "static")
-    raw = await FETCHERS[method](source["url"])
+    if method == "steam_news":
+        raw = await _fetch_steam_news(source["url"], source.get("published"))
+    elif method == "browser" and source.get("wait_for_text"):
+        raw = await _fetch_browser(source["url"], source["wait_for_text"])
+    else:
+        raw = await FETCHERS[method](source["url"])
     text = normalise(raw)
     sliced, problems = slice_anchors(text, source)
     return {"text": sliced, "sha256": hashlib.sha256(sliced.encode()).hexdigest(), "chars": len(sliced), "problems": problems}
@@ -155,6 +202,7 @@ def _quotes_for(ip: kb.IP, doc: kb.Document, lang: str) -> list[str]:
         items += rule.get("quotes", []) or []
         items += rule.get("related", []) or []
     items += doc.prohibited_content
+    items += doc.scope_quotes
     items += [c["quote"] for c in doc.credits if c.get("quote")]
     return sorted({q["text"] for q in items if single or q.get("lang") == lang})
 

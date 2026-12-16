@@ -50,14 +50,51 @@ def test_caller_transformative_judgement_switches_the_copy_rule():
     assert _row(transformed, "JP", "uses_official_art")["verdict"] == "conditional"
 
 
-def test_merch_units_compared_with_quantity_limit():
-    ip = kb.find_ip("genshin_impact")
-    small = checker.check_use_case(ip, ["sells_merch"], region="GLOBAL", merch_units=500)
-    large = checker.check_use_case(ip, ["sells_merch"], region="GLOBAL", merch_units=501)
-    group = checker.check_use_case(ip, ["sells_merch"], region="GLOBAL", merch_units=300, creator_type="group")
-    assert _row(small, "GLOBAL", "sells_merch")["verdict"] == "allowed"
-    assert _row(large, "GLOBAL", "sells_merch")["verdict"] == "conditional"
-    assert _row(group, "GLOBAL", "sells_merch")["verdict"] == "conditional"
+def _merch(ip_id, units, creator_type="individual"):
+    report = checker.check_use_case(kb.find_ip(ip_id), ["sells_merch"], region="GLOBAL", merch_units=units,
+                                    creator_type=creator_type)
+    reg = next(r for r in report["regions"] if "GLOBAL" in r["region"])
+    row = next(a for a in reg["activities"] if a["activity"] == "sells_merch")
+    return row["verdict"], " ".join(n for p in row["by_document"] for n in p["engine_notes"])
+
+
+def test_merch_within_limit_is_not_allowed():
+    # Bug at 0f6b427: within the quantity limit the row became 'allowed', although the limit only removes the
+    # declaration step (Genshin figures still need authorisation; official art stays banned).
+    verdict, note = _merch("genshin_impact", 500)
+    assert verdict == "conditional" and "no declaration" in note and "Figures" in note
+    verdict, note = _merch("genshin_impact", 501)
+    assert verdict == "conditional" and "apply for authorisation" in note
+    assert _merch("genshin_impact", 300, "group")[0] == "conditional"
+    assert _merch("honkai_star_rail", 299)[0] == "conditional"
+
+
+def test_fused_ai_key_does_not_turn_hololive_voice_refusal_into_training_ban():
+    # Bug at 0f6b427: one rule key served ai_training and ai_voice_clone, so hololive's refusal of extracting
+    # talents' voices from songs read as a ban on all AI training.
+    assert "ai_training_voice_clone" not in kb.RULE_KEYS  # load_all() rejects unknown keys in any YAML
+    report = checker.check_use_case(kb.find_ip("hololive"), ["ai_voice_clone", "ai_training"])
+    assert _row(report, "ALL", "ai_voice_clone")["verdict"] == "prohibited"
+    training = _row(report, "ALL", "ai_training")
+    assert training["verdict"] == "unspecified" and training["by_document"][0]["related"]
+
+
+def test_hoyoverse_region_kr_has_documents():
+    # Bug at 0f6b427: the Global guides exclude only mainland China (and Japan for HSR/ZZZ) but were recorded
+    # for GLOBAL only, so region='KR' returned no document.
+    for ip_id in ("genshin_impact", "honkai_star_rail", "zenless_zone_zero"):
+        ip = kb.find_ip(ip_id)
+        kr = checker.check_use_case(ip, ["monetized_video"], region="KR")["regions"][0]
+        assert kr["documents"] and kr["note"] is None, ip_id
+        assert all(d["scope_quotes"] for d in kr["documents"]), ip_id
+        assert any("KR" in r["region"] for r in checker.check_use_case(ip, ["monetized_video"])["regions"]), ip_id
+
+
+def test_caveats_do_not_leak_from_unselected_regions():
+    # Bug at 0f6b427: caveats listed every publisher-wide document of the IP, even outside the requested region.
+    ip = kb.find_ip("blue_archive")
+    assert not any("nexon" in c.lower() for c in checker.check_use_case(ip, ["monetized_video"], region="JP")["caveats"])
+    assert any(c.startswith("nexon_game_ip_guide") for c in checker.check_use_case(ip, ["monetized_video"])["caveats"])
 
 
 def test_company_creator_adds_corporate_check():

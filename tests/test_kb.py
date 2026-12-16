@@ -28,7 +28,7 @@ def test_all_region_document_does_not_drop_unnamed_regions_regression():
     assert set(_groups("blue_archive")) == {"JP", "KR / GLOBAL"}
     assert _groups("hololive") == _groups("nijisanji") == _groups("project_moon") == ["ALL"]
     for hoyo in ("genshin_impact", "honkai_star_rail", "zenless_zone_zero"):
-        assert _groups(hoyo) == ["GLOBAL", "JP"]
+        assert _groups(hoyo) == ["KR / GLOBAL", "JP"]  # KR added to the Global guides (2026-12-17)
 
 
 def test_uma_jp_gameplay_video_follows_streaming_guidelines_not_whole_project_keys():
@@ -40,9 +40,9 @@ def test_uma_jp_gameplay_video_follows_streaming_guidelines_not_whole_project_ke
     # The streaming pages permit companies for gameplay video only: no whole-project permission.
     for activity in ("corporate_use", "sells_merch"):
         assert checker.check_use_case(ip, [activity], region="JP")["overall_verdict"] != "allowed"
-    everywhere = checker.check_use_case(ip, ["monetized_video"])
-    kr_global = next(r for r in everywhere["regions"] if r["region"] == "KR / GLOBAL")
-    assert [d["id"] for d in kr_global["documents"]] == ["umamusume_derivative_guidelines"]
+    everywhere = {r["region"]: [d["id"] for d in r["documents"]] for r in checker.check_use_case(ip, ["monetized_video"])["regions"]}
+    assert everywhere["KR"] == ["umamusume_derivative_guidelines", "umamusume_kr_cafe_guideline"]
+    assert everywhere["GLOBAL"] == ["umamusume_derivative_guidelines", "umamusume_global_fan_created_guidelines"]
 
 
 def test_hololive_clips_ask_for_channel_registration():
@@ -60,3 +60,25 @@ def test_touhou_record_from_both_official_documents():
     verdict, docs = _cited_docs(report, "ALL", "monetized_video")
     assert verdict == "conditional" and docs == {"touhou_video_posting_guideline"}
     assert [_cited_docs(report, "ALL", a)[0] for a in ("ai_generated_visuals", "ai_voice_clone", "ai_training")] == ["unspecified"] * 3
+
+
+def test_nexon_kr_ai_clause_and_project_moon_notice_regression():
+    # Omissions at 0f6b427: the KB read only NEXON's English page (no AI clause, no event-sales exception)
+    # and missed Project Moon's 2025-09-26 notice naming AI training.
+    ba = checker.check_use_case(kb.find_ip("blue_archive"),
+                                ["ai_voice_clone", "ai_generated_visuals", "ai_training", "sells_merch", "monetized_video"], region="KR")
+    rows = {a["activity"]: a for a in ba["regions"][0]["activities"]}
+    for activity in ("ai_voice_clone", "ai_generated_visuals"):
+        assert rows[activity]["verdict"] == "conditional"
+        assert any("음성권" in q["text"] for p in rows[activity]["by_document"] for q in p["quotes"])
+    assert rows["ai_training"]["verdict"] == "unspecified"
+    assert rows["sells_merch"]["verdict"] == "conditional"
+    assert any("넥슨이 공식적으로 개최하는 행사" in q["text"] for p in rows["sells_merch"]["by_document"] for q in p["quotes"])
+    for row in rows.values():  # no KR verdict rests on the English page alone
+        if row["verdict"] != "unspecified":
+            assert any(q["lang"] == "ko" for p in row["by_document"] for q in p["quotes"]), row["activity"]
+    pm = checker.check_use_case(kb.find_ip("project_moon"), ["ai_training", "ai_voice_clone", "ai_generated_visuals"])
+    for activity in ("ai_training", "ai_voice_clone"):
+        verdict, docs = _cited_docs(pm, "ALL", activity)
+        assert verdict == "prohibited" and docs == {"pm_fanwork_notice_2025_09_26"}
+    assert _cited_docs(pm, "ALL", "ai_generated_visuals")[0] == "unspecified"
