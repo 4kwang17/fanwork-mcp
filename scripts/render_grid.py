@@ -123,19 +123,21 @@ def palette(src: Path, dst: Path) -> None:
 
 
 async def main(dest: Path, use_palette: bool) -> None:
-    tmp = Path(tempfile.mkdtemp(prefix="fanwork-grid-"))
-    payload, wall = await call_compare(tmp)
-    rendered = payload.pop("rendered")
-    m = await measure(Path(rendered["html"]))
     dest.mkdir(parents=True, exist_ok=True)
-    png = dest / "rules-at-a-glance.png"
-    tool_bytes = Path(rendered["png"]).stat().st_size
-    if use_palette:
-        palette(Path(rendered["png"]), png)
-    else:
-        shutil.copy(rendered["png"], png)
+    tmp = Path(tempfile.mkdtemp(prefix=".fanwork-grid-", dir=dest))  # next to the output, removed even on failure
+    try:
+        payload, wall = await call_compare(tmp)
+        rendered = payload.pop("rendered")
+        m = await measure(Path(rendered["html"]))
+        png = dest / "rules-at-a-glance.png"
+        tool_bytes = Path(rendered["png"]).stat().st_size
+        if use_palette:
+            palette(Path(rendered["png"]), png)
+        else:
+            shutil.copy(rendered["png"], png)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
     (dest / "rules-at-a-glance.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    shutil.rmtree(tmp)
 
     w, h = png_size(png)
     c = payload["counts"]
