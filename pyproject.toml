@@ -1,13 +1,13 @@
 [project]
 name = "fanwork-mcp"
-version = "0.1.0"
-description = "MCP server: find subculture character resources (SchaleDB, Danbooru, wikis, hololive) and check official fan-work (二次創作 / 2차 창작) guidelines before you publish or monetise."
+version = "0.2.0"
+description = "MCP server: check a planned fan work (二次創作 / 2차 창작) against the official guidelines of JP/KR game and VTuber IPs, with one cited verdict per activity and region."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Kwanghee Choi" }]
 requires-python = ">=3.12"
-keywords = ["mcp", "fan-work", "doujin", "guidelines", "blue-archive", "hololive", "danbooru"]
+keywords = ["mcp", "fan-work", "doujin", "guidelines", "copyright", "blue-archive", "hololive", "genshin-impact", "touhou", "vtuber"]
 dependencies = [
     "beautifulsoup4>=4.15.0",
     "httpx>=0.29.0",

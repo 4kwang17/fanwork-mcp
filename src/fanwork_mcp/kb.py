@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import os
 import re
 import unicodedata
 from dataclasses import dataclass, field
@@ -42,6 +43,23 @@ RULE_KEYS = (
 
 REGIONS = ("KR", "JP", "GLOBAL")
 STALE_AFTER_DAYS = 180
+
+
+def today() -> dt.date:
+    """Today's date, or the date in FANWORK_TODAY=YYYY-MM-DD when it is set.
+
+    The one place the date is read, so staleness and rendered sheets can be pinned
+    for reproducible output (tests, README renders).
+    """
+    raw = os.environ.get("FANWORK_TODAY", "").strip()
+    if not raw:
+        return dt.date.today()
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw):
+        raise ValueError(f"FANWORK_TODAY must be YYYY-MM-DD, got {raw!r}")
+    return dt.date.fromisoformat(raw)
+
+
+_today = today  # IP.staleness has a parameter named `today`
 
 
 def norm_key(text: str) -> str:
@@ -106,7 +124,7 @@ class IP:
         return dt.date.fromisoformat(self.retrieved)
 
     def staleness(self, today: dt.date | None = None) -> dict[str, Any]:
-        today = today or dt.date.today()
+        today = today or _today()
         age = (today - self.retrieved_date).days
         out: dict[str, Any] = {"retrieved": self.retrieved, "days_since_retrieval": age, "stale": age > STALE_AFTER_DAYS}
         if out["stale"]:

@@ -13,15 +13,17 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import CallToolResult, TextContent
 from pydantic import Field
 
-from . import checker, kb, refresh, search
+from . import __version__, checker, compare, kb, refresh, search
 from .net import cache_dir
 
 INSTRUCTIONS = """\
-fanwork-mcp answers two questions for fan creators (二次創作 / 2차 창작):
-1) Where are the official and community resources for this character? (search_character,
-   character_resources, tag_info: SchaleDB, Danbooru, wikis, hololive official pages; links only)
-2) What do the rights holder's official fan-work guidelines say about my planned use?
-   (list_ips, get_guideline, check_use_case, refresh_guideline)
+fanwork-mcp checks planned fan works (二次創作 / 2차 창작) against official fan-work guidelines:
+1) What do the rights holder's official guidelines say about this planned use, per region?
+   (check_use_case for one IP or character; compare_ips for many IPs at once; get_guideline,
+   list_ips; refresh_guideline re-checks the official pages)
+2) Supporting lookups, links and metadata only: which IP a character belongs to and where its
+   official pages are (search_character, character_resources, tag_info: SchaleDB, Danbooru,
+   wikis, hololive official pages).
 
 The guideline knowledge base is hand-transcribed from official pages with verbatim excerpts and URLs.
 Anything a guideline does not address is reported as "unspecified" — never treat that as permission.
@@ -36,7 +38,7 @@ this is not legal advice.
 
 logging.getLogger("httpx").setLevel(logging.WARNING)
 
-mcp = MCPServer("fanwork", instructions=INSTRUCTIONS, version="0.1.0")
+mcp = MCPServer("fanwork", instructions=INSTRUCTIONS, version=__version__)
 
 IpId = Annotated[str, Field(description="IP id from list_ips (e.g. 'blue_archive', 'hololive', 'genshin_impact') or a name/alias in EN/JA/KO such as 'ブルアカ' or '원신'.")]
 Region = Literal["ALL", "KR", "JP", "GLOBAL"]
@@ -85,7 +87,7 @@ def get_guideline(
 ) -> dict[str, Any]:
     """Return the structured guideline record for one IP: rights holders, official URLs per region,
     and for each rule (non-commercial fan works, monetised video, game footage, official art/voice/music,
-    merch sales, commissions, corporate use, fan games, AI generation, AI training/voice cloning) a
+    merch sales, commissions, corporate use, fan games, AI-generated content, AI voice cloning, AI training) a
     verdict (allowed / conditional / prohibited / unspecified), a paraphrased summary, conditions and
     short verbatim quotes with their source URL. Also lists required credits and prohibited content.
     """
@@ -103,6 +105,7 @@ def get_guideline(
         docs.append({
             "id": d.id, "title": d.title, "publisher": d.publisher, "regions": d.regions, "scope": d.scope,
             "applicability_note": d.applicability_note, "page_updated": d.page_updated,
+            "scope_quotes": [{**q, "url": q.get("url") or d.url_for_lang(q.get("lang"))} for q in d.scope_quotes],
             "sources": [{k: s[k] for k in ("url", "lang", "fetch") if k in s} for s in d.sources],
             "credits": d.credits, "credit_note": d.credit_note, "prohibited_content": d.prohibited_content,
             "rules": rules,
@@ -303,6 +306,9 @@ async def tag_info(
     """
     return await search.tag_info(tag, ratings=list(ratings), allow_explicit=allow_explicit,
                                  related_limit=related_limit, post_limit=post_limit)
+
+
+compare.register(mcp)
 
 
 def main() -> None:

@@ -14,8 +14,10 @@ from urllib.parse import urlencode, urlsplit
 import httpx
 from platformdirs import user_cache_dir
 
-USER_AGENT = "fanwork-mcp/0.1 (open-source MCP server; fan-work guideline checker)"
-BROWSER_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36 fanwork-mcp/0.1"
+from . import __version__
+
+USER_AGENT = f"fanwork-mcp/{__version__} (open-source MCP server; fan-work guideline checker)"
+BROWSER_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36 fanwork-mcp/" + __version__
 
 # Minimum seconds between two requests to the same host.
 MIN_INTERVAL = {

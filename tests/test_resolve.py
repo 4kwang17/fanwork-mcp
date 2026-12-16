@@ -154,7 +154,9 @@ def test_m4_near_tie_needs_choice_and_dominant_match_resolves():
     result, sc = check("Yuuka", render=True)
     assert sc["result"] == "needs_choice" and sc["verdict"] is None and "overall_verdict" not in sc
     assert not any(c.type == "image" for c in result.content) and sc["rendered"] is None
-    assert {(c["ip"], c["post_count"]) for c in sc["choices"]} == {("not covered", 20646), ("blue_archive", 19785)}
+    # Touhou entered the KB after this fixture was written; the Touhou Yuuka is a choice either way.
+    touhou = "touhou" if "touhou" in kb.load_all() else "not covered"
+    assert {(c["ip"], c["post_count"]) for c in sc["choices"]} == {(touhou, 20646), ("blue_archive", 19785)}
     _, sc = check("Hoshino")  # 16,265 vs 2,431 posts: 6.7x >= R
     assert sc["ip"]["id"] == "blue_archive" and sc["character"]["danbooru_tag"] == "hoshino_(blue_archive)"
 

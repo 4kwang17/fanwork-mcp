@@ -13,6 +13,9 @@ import html
 from pathlib import Path
 from typing import Any
 
+from . import __version__
+from .kb import today as _today
+
 STAMP = {
     "allowed": {"ja": "可", "en": "ALLOWED", "ink": "#24408e", "ring": "single"},
     "conditional": {"ja": "条件付", "en": "CONDITIONAL", "ink": "#c4421f", "ring": "single"},
@@ -156,7 +159,7 @@ def report_html(report: dict[str, Any], tool_call: str | None = None) -> str:
     ip = report["ip"]
     inp = report["inputs"]
     ch = report.get("character") or {}
-    today = dt.date.today()
+    today = _today()
     case = "FW-" + today.strftime("%Y%m%d") + "-" + hashlib.sha1(repr(inp).encode() + ip["id"].encode()).hexdigest()[:4].upper()
     names = " · ".join(v for v in ip["names"].values() if v)
     char_line = ""
@@ -209,7 +212,7 @@ def report_html(report: dict[str, Any], tool_call: str | None = None) -> str:
 <table class="form">{form}</table>
 {''.join(sections)}
 <div class="foot"><div class="sign">Examined by<br><span class="hand">fanwork-mcp rule engine</span><br>
-<span class="type">deterministic rules · no LLM · v0.1</span>
+<span class="type">deterministic rules · no LLM · v{e(__version__)}</span>
 <div class="disc"><b>Not legal advice.</b> {e(report["disclaimer"].removeprefix("Not legal advice. "))}{(" " + e(report["staleness"]["warning"])) if report["staleness"].get("warning") else ""}</div></div>
 <div class="big" style="border-color:{ink};color:{ink}"><div class="j">{e(oj)}</div><div class="x">{e(oe)}</div><div class="d">OVERALL · {e(ov.upper())}</div></div></div>
 </div></body></html>"""

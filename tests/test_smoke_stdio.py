@@ -12,7 +12,7 @@ from mcp.client.session import ClientSession
 from mcp.client.stdio import StdioServerParameters, stdio_client
 
 EXPECTED_TOOLS = {"list_ips", "get_guideline", "check_use_case", "refresh_guideline",
-                  "search_character", "character_resources", "tag_info"}
+                  "search_character", "character_resources", "tag_info", "compare_ips"}
 
 
 @pytest.mark.skipif(shutil.which("ffprobe") is None, reason="ffprobe not installed")

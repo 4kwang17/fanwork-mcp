@@ -11,9 +11,8 @@ with ffmpeg (palettegen/paletteuse, no dithering) to keep the README image small
 keeps it as rendered.
 
 The SDK's stdio_client passes only a few safe variables (HOME, PATH, ...) to the server, so
-FANWORK_CACHE_DIR and FANWORK_CHROME are forwarded explicitly (FANWORK_TODAY too, for a date
-pin; nothing on this branch reads it). Until server.py registers compare_ips itself, the server
-is started with compare.register() applied.
+FANWORK_CACHE_DIR, FANWORK_CHROME and FANWORK_TODAY (YYYY-MM-DD date pin, read by kb.today())
+are forwarded explicitly.
 """
 
 import argparse
@@ -36,7 +35,6 @@ ROOT = Path(__file__).resolve().parents[1]
 FORWARD_ENV = ("FANWORK_TODAY", "FANWORK_CACHE_DIR", "FANWORK_CHROME")
 DISPLAY_W = 830  # README column width the hero is judged at
 SERVER = ["-m", "fanwork_mcp.server"]
-SERVER_WITH_COMPARE = ["-c", "import fanwork_mcp.server as s, fanwork_mcp.compare as c; c.register(s.mcp); s.main()"]
 
 
 def server_env() -> dict[str, str]:
@@ -44,20 +42,16 @@ def server_env() -> dict[str, str]:
 
 
 async def call_compare(out: Path) -> tuple[dict, float]:
-    for args in (SERVER, SERVER_WITH_COMPARE):
-        params = StdioServerParameters(command=sys.executable, args=args, env=server_env())
-        async with stdio_client(params) as (read, write):
-            async with ClientSession(read, write) as session:
-                await session.initialize()
-                if "compare_ips" not in {t.name for t in (await session.list_tools()).tools}:
-                    continue
-                t0 = time.perf_counter()
-                result = await session.call_tool("compare_ips", {"render": True, "output_dir": str(out)})
-                wall = time.perf_counter() - t0
-        if result.is_error:
-            raise SystemExit("compare_ips failed: " + result.content[0].text)
-        return json.loads(result.content[0].text), wall
-    raise SystemExit("the server exposes no compare_ips tool")
+    params = StdioServerParameters(command=sys.executable, args=SERVER, env=server_env())
+    async with stdio_client(params) as (read, write):
+        async with ClientSession(read, write) as session:
+            await session.initialize()
+            t0 = time.perf_counter()
+            result = await session.call_tool("compare_ips", {"render": True, "output_dir": str(out)})
+            wall = time.perf_counter() - t0
+    if result.is_error:
+        raise SystemExit("compare_ips failed: " + result.content[0].text)
+    return json.loads(result.content[0].text), wall
 
 
 def png_size(path: Path) -> tuple[int, int]:
