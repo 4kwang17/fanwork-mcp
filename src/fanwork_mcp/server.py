@@ -40,6 +40,8 @@ mcp = MCPServer("fanwork", instructions=INSTRUCTIONS, version="0.1.0")
 
 IpId = Annotated[str, Field(description="IP id from list_ips (e.g. 'blue_archive', 'hololive', 'genshin_impact') or a name/alias in EN/JA/KO such as 'ブルアカ' or '원신'.")]
 Region = Literal["ALL", "KR", "JP", "GLOBAL"]
+REGION_HELP = ("KR = Korea, JP = Japan, GLOBAL = every other region (US, EU, TW, SEA and so on use GLOBAL). "
+               "ALL reports every region group separately.")
 Rating = Literal["g", "s", "q", "e"]
 
 
@@ -78,7 +80,7 @@ def list_ips() -> dict[str, Any]:
 @mcp.tool(title="Get an IP's fan-work guideline")
 def get_guideline(
     ip: IpId,
-    region: Annotated[Region, Field(description="Only documents that apply to this region. ALL = every document.")] = "ALL",
+    region: Annotated[Region, Field(description="Only documents that apply to this region. " + REGION_HELP)] = "ALL",
     rule: Annotated[str | None, Field(description=f"Optional single rule key: one of {', '.join(kb.RULE_KEYS)}.")] = None,
 ) -> dict[str, Any]:
     """Return the structured guideline record for one IP: rights holders, official URLs per region,
@@ -117,15 +119,20 @@ async def check_use_case(
         "not_covered with no verdict."))],
     activities: Annotated[list[checker.Activity], Field(description=(
         "What the project does. monetized_video/monetized_shorts = ad revenue; uses_game_footage = gameplay or stream footage; "
-        "stream_clips = VTuber clip (切り抜き) channels; uses_official_art/voice/music = official assets used directly; "
+        "stream_clips = VTuber clip (切り抜き) channels; uses_official_art = official artwork/sprites used directly; "
+        "uses_official_voice/uses_official_music = official voice lines or music used as material in the work (BGM, "
+        "voice clips, remixes); game audio that is only heard inside gameplay footage is covered by uses_game_footage, "
+        "so do not add these for it; "
         "sells_merch = doujin/goods sales; commissions = paid commissions; corporate_use = made/funded by a company; "
         "fan_game; ai_generated_visuals; ai_voice_clone = synthetic voice of a character/talent; ai_training = training on official material."), min_length=1)],
-    region: Annotated[Region, Field(description="Where the work is published/sold. ALL reports every region group separately.")] = "ALL",
+    region: Annotated[Region, Field(description="Where the work is published or sold. " + REGION_HELP)] = "ALL",
     creator_type: Annotated[Literal["individual", "group", "company"], Field(description="'company' also checks corporate-use rules.")] = "individual",
     merch_units: Annotated[int | None, Field(description="Planned units per merch item, compared with quantity limits (HoYoverse titles).", ge=0)] = None,
     transformative: Annotated[bool | None, Field(description=(
-        "Your judgement: true = official material is substantially transformed with creative input; false = used as-is "
-        "or with trivial edits (crop, recolour, re-upload). null = unknown; the guideline's default reading is used."))] = None,
+        "Leave null unless the user described how official material (art, sprites, voice, music, footage) is used. "
+        "Then: true = substantially transformed with creative input; false = used as-is or with trivial edits "
+        "(crop, recolour, re-upload). null = the guideline's default reading is used. Drawing a character yourself "
+        "says nothing about this field."))] = None,
     notes: Annotated[str | None, Field(description="Free-text context echoed back in the report (not interpreted).")] = None,
     render: Annotated[bool, Field(description="Also render the report as a stamped review-sheet PNG (needs Chrome/Chromium) and return it as an image.")] = False,
     output_dir: Annotated[str | None, Field(description="Folder for rendered files (default: the fanwork-mcp cache folder /reports).")] = None,
